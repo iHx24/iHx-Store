@@ -2,7 +2,7 @@
   "name": "iHx-Store",
   "identifier": "io.github.ihx24.ihxstore",
   "subtitle": "تطبيقات مختارة من مصادرها الأصلية",
-  "description": "بيانات الحزم من ملفاتها الأصلية. التحميل من ناشر كل مشروع.",
+  "description": "التنزيل من ناشر كل مشروع. استخدم لوحة المتجر للوصول إلى المصادر المستقلة ومتابعة الإصدارات.",
   "website": "https://ihx24.github.io/iHx-Store/",
   "iconURL": "https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/icon.png",
   "headerURL": "https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/banner.png",
@@ -11,7 +11,8 @@
     "com.huami.battlab",
     "thewonderofyou.Feather",
     "com.atebits.Tweetie2",
-    "com.zhiliaoapp.musically"
+    "com.zhiliaoapp.musically",
+    "com.huami.LoadController"
   ],
   "apps": [
     {
@@ -102,6 +103,7 @@
           "com.apple.developer.usernotifications.filtering",
           "com.apple.developer.usernotifications.time-sensitive",
           "com.apple.security.application-groups",
+          "get-task-allow",
           "keychain-access-groups"
         ],
         "privacy": {
@@ -163,6 +165,7 @@
           "com.apple.developer.usernotifications.communication",
           "com.apple.developer.usernotifications.time-sensitive",
           "com.apple.security.application-groups",
+          "get-task-allow",
           "keychain-access-groups"
         ],
         "privacy": {
@@ -180,6 +183,36 @@
           "NSCalendarsFullAccessUsageDescription": "Allow Tako to create and manage events in your device calendar.",
           "NSUserTrackingUsageDescription": "This allows TikTok to provide you with a better ads experience.",
           "NSPhotoLibraryAddUsageDescription": "To upload from or download to your device, allow access to your photos in your phone settings."
+        }
+      }
+    },
+    {
+      "name": "LCSign",
+      "bundleIdentifier": "com.huami.LoadController",
+      "developerName": "huamidev",
+      "iconURL": "https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/lc.png",
+      "localizedDescription": "إدارة ملفات التطبيقات والتوقيع المحلي. رابط تنزيل الناشر العام.\nLocal signing and app management via the public publisher link.",
+      "subtitle": "إدارة ملفات التطبيقات والتوقيع المحلي",
+      "versions": [
+        {
+          "version": "1.6",
+          "buildVersion": "4",
+          "marketingVersion": "1.6",
+          "date": "2026-12-25T06:37:44Z",
+          "downloadURL": "https://res.lcsignx.com/p/LCSign.ipa?sign=AvPw1uVguTFnZgI4EUEN1CEk-JtjID6YPaY1sTxMNPU=:0",
+          "size": 24542107,
+          "sha256": "f6328e2916245003b371cafd56a1e0843256350dec3a62915c4877f67a9526a3",
+          "minOSVersion": "15.0",
+          "localizedDescription": "LCSign 1.6 · إدارة ملفات التطبيقات والتوقيع المحلي. رابط تنزيل الناشر العام."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.private.MobileGestalt.AllowedProtectedKeys",
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSPhotoLibraryUsageDescription": "Choose a photo to crop and use as the app icon."
         }
       }
     }

@@ -1,0 +1,109 @@
+{
+  "BattLab": {
+    "section": "store",
+    "provider": "github",
+    "repo": "huami1314/BattLab",
+    "bundle": "com.huami.battlab",
+    "pattern": "BattLab_[0-9.]+\\.ipa",
+    "icon": "https://raw.githubusercontent.com/huami1314/BattLab/main/Sources/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+    "ar": "قراءة تقارير البطارية المحلية ومتابعة صحتها ودورات الشحن.",
+    "en": "Battery diagnostics from local analytics.",
+    "channel": "stable"
+  },
+  "Feather": {
+    "section": "store",
+    "provider": "github",
+    "repo": "claration/feather",
+    "bundle": "thewonderofyou.Feather",
+    "pattern": "Feather\\.ipa",
+    "icon": "https://raw.githubusercontent.com/claration/feather/main/Feather/Resources/Assets.xcassets/AppIcon.appiconset/feather.png",
+    "ar": "تنظيم التطبيقات ومصادرها وإدارة التوقيع على الجهاز.",
+    "en": "On-device signing and source management.",
+    "channel": "stable"
+  },
+  "NeoFreeBird": {
+    "section": "store",
+    "provider": "github",
+    "repo": "NeoFreeBird/app",
+    "bundle": "com.atebits.Tweetie2",
+    "pattern": "NeoFreeBird-sideloaded-Twitter_[0-9._]+\\.ipa",
+    "icon": "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/icon_rounded.png",
+    "ar": "واجهة تويتر التقليدية. نسخة معدلة من طرف ثالث، تشترك مع X في معرّف التطبيق.",
+    "en": "Twitter branding. Third-party build using the X identifier.",
+    "channel": "stable"
+  },
+  "RXTikTok": {
+    "section": "store",
+    "provider": "github",
+    "repo": "RXTikTok/rxtiktok.github.io",
+    "bundle": "com.zhiliaoapp.musically",
+    "pattern": "RXTikTok-v[0-9.]+-[0-9.]+\\.ipa",
+    "icon": "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/icons/RXLogo.jpg",
+    "ar": "نسخة معدلة من طرف ثالث. تتطلب بعض المزايا ترخيص المطور.",
+    "en": "Third-party modification. Licensing may apply.",
+    "channel": "stable"
+  },
+  "LCSign": {
+    "section": "store",
+    "provider": "publisher",
+    "publisher": "huamidev",
+    "bundle": "com.huami.LoadController",
+    "icon": "https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/lc.png",
+    "ar": "إدارة ملفات التطبيقات والتوقيع المحلي. رابط تنزيل الناشر العام.",
+    "en": "Local signing and app management via the public publisher link.",
+    "channel": "stable"
+  },
+  "SideInstaller": {
+    "section": "sources",
+    "provider": "feed",
+    "repo": "FrizzleM/SideInstaller",
+    "link": "https://raw.githubusercontent.com/FrizzleM/SideInstaller/main/frizzlem.json",
+    "page": "https://sideinstaller.net/",
+    "note": "سورس المطوّر المستقل. افحصه داخل AltStore قبل الإضافة."
+  },
+  "iPadn": {
+    "section": "sources",
+    "provider": "personal",
+    "page": "https://t.me/ipadn_bot",
+    "note": "بعد ربط الترخيص، أرسل /altsource للبوت أو افتح تحديث البرنامج في التطبيق. احتفظ بالرابط على جهازك.",
+    "announcement": "3.0.5",
+    "reference": "https://t.me/s/ipadn_official"
+  },
+  "LocalDevVPN": {
+    "section": "sources",
+    "provider": "build",
+    "repo": "jkcoxson/LocalDevVPN",
+    "page": "https://github.com/jkcoxson/LocalDevVPN",
+    "note": "البناء يتطلب دخول GitHub. يلزم التحقق من صلاحية VPN بعد التوقيع. يمكن للمستخدم السابق مراجعة مشترياته في App Store."
+  },
+  "WQ Files": {
+    "section": "monitor",
+    "provider": "label",
+    "repo": "kolbicz/WQFiles"
+  },
+  "Cyanide Terminus": {
+    "section": "monitor",
+    "provider": "label",
+    "repo": "kolbicz/Cyanide-terminus"
+  },
+  "Samae": {
+    "section": "monitor",
+    "provider": "label",
+    "repo": "Mikasa-san/Samae"
+  },
+  "FilzaJailed27": {
+    "section": "monitor",
+    "provider": "label",
+    "repo": "34306/FilzaJailed27"
+  },
+  "Lara-F2": {
+    "section": "monitor",
+    "provider": "label",
+    "repo": "Ping-2o/lara-f2"
+  },
+  "Jinsb": {
+    "section": "monitor",
+    "provider": "label",
+    "repo": "34306/jinsb"
+  }
+}

@@ -1,18 +1,64 @@
 {
-  "checked": "2026-12-30T22:28:24+00:00",
-  "watch": {
-    "WQ Files": "v0.9.95",
-    "Cyanide Terminus": "beta-9",
-    "SideInstaller": "v2.7.4",
-    "Samae": "3.7.1",
-    "iPadn": "v2.3.5",
-    "FilzaJailed27": "3.9.1",
-    "Lara-F2": "v2.0.4-terminus",
-    "LocalDevVPN": "—",
-    "Jinsb": "1.0.9",
-    "Penumbra": "—",
-    "LCSign": "—"
+  "version": "2.0.0",
+  "records": {
+    "SideInstaller": {
+      "section": "sources",
+      "note": "سورس المطوّر المستقل. افحصه داخل AltStore قبل الإضافة.",
+      "link": "https://raw.githubusercontent.com/FrizzleM/SideInstaller/main/frizzlem.json",
+      "page": "https://sideinstaller.net/",
+      "value": "2.7.4",
+      "kind": "official"
+    },
+    "iPadn": {
+      "section": "sources",
+      "note": "بعد ربط الترخيص، أرسل /altsource للبوت أو افتح تحديث البرنامج في التطبيق. احتفظ بالرابط على جهازك.",
+      "page": "https://t.me/ipadn_bot",
+      "reference": "https://t.me/s/ipadn_official",
+      "value": "3.0.5",
+      "kind": "last-confirmed"
+    },
+    "LocalDevVPN": {
+      "section": "sources",
+      "note": "البناء يتطلب دخول GitHub. يلزم التحقق من صلاحية VPN بعد التوقيع. يمكن للمستخدم السابق مراجعة مشترياته في App Store.",
+      "page": "https://github.com/jkcoxson/LocalDevVPN",
+      "value": "1.4.0",
+      "kind": "code"
+    },
+    "WQ Files": {
+      "section": "monitor",
+      "value": "v0.9.95",
+      "kind": "tag"
+    },
+    "Cyanide Terminus": {
+      "section": "monitor",
+      "value": "beta-9",
+      "kind": "tag"
+    },
+    "Samae": {
+      "section": "monitor",
+      "value": "3.7.1",
+      "kind": "tag"
+    },
+    "FilzaJailed27": {
+      "section": "monitor",
+      "value": "3.9.1",
+      "kind": "tag"
+    },
+    "Lara-F2": {
+      "section": "monitor",
+      "value": "v2.0.4-terminus",
+      "kind": "tag"
+    },
+    "Jinsb": {
+      "section": "monitor",
+      "value": "1.0.10",
+      "kind": "tag"
+    }
   },
-  "issues": [],
+  "issues": {},
+  "markers": {
+    "LCSign": "2551a5b9df42b89beabb8c32f5d56722599f6d6337a0f65cdcc7a5a00c24a97d"
+  },
+  "changed": "2026-12-30T22:50:44+00:00",
   "history": []
 }
