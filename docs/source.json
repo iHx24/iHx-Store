@@ -1,0 +1,188 @@
+{
+  "name": "iHx-Store",
+  "identifier": "io.github.ihx24.ihxstore",
+  "subtitle": "تطبيقات مختارة من مصادرها الأصلية",
+  "description": "بيانات الحزم من ملفاتها الأصلية. التحميل من ناشر كل مشروع.",
+  "website": "https://ihx24.github.io/iHx-Store/",
+  "iconURL": "https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/icon.png",
+  "headerURL": "https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/banner.png",
+  "tintColor": "#20E3C2",
+  "featuredApps": [
+    "com.huami.battlab",
+    "thewonderofyou.Feather",
+    "com.atebits.Tweetie2",
+    "com.zhiliaoapp.musically"
+  ],
+  "apps": [
+    {
+      "name": "BattLab",
+      "bundleIdentifier": "com.huami.battlab",
+      "developerName": "huami1314",
+      "iconURL": "https://raw.githubusercontent.com/huami1314/BattLab/main/Sources/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+      "localizedDescription": "قراءة تقارير البطارية المحلية ومتابعة صحتها ودورات الشحن.\nBattery diagnostics from local analytics.",
+      "subtitle": "قراءة تقارير البطارية المحلية ومتابعة صحتها ودورات الشحن",
+      "versions": [
+        {
+          "version": "0.1.2",
+          "buildVersion": "3",
+          "marketingVersion": "0.1.2",
+          "date": "2026-12-16T08:41:42Z",
+          "downloadURL": "https://github.com/huami1314/BattLab/releases/download/v0.1.2/BattLab_0.1.2.ipa",
+          "size": 269082,
+          "sha256": "cddee2876d40a5f727d708b9cd42a0e19362e26cd66160d4dbcab312c01cca4c",
+          "minOSVersion": "16.0",
+          "localizedDescription": "BattLab 0.1.2 · قراءة تقارير البطارية المحلية ومتابعة صحتها ودورات الشحن."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    },
+    {
+      "name": "Feather",
+      "bundleIdentifier": "thewonderofyou.Feather",
+      "developerName": "claration",
+      "iconURL": "https://raw.githubusercontent.com/claration/feather/main/Feather/Resources/Assets.xcassets/AppIcon.appiconset/feather.png",
+      "localizedDescription": "تنظيم التطبيقات ومصادرها وإدارة التوقيع على الجهاز.\nOn-device signing and source management.",
+      "subtitle": "تنظيم التطبيقات ومصادرها وإدارة التوقيع على الجهاز",
+      "versions": [
+        {
+          "version": "2.10.0",
+          "buildVersion": "2.10.0",
+          "marketingVersion": "2.10.1 (2.10.0)",
+          "date": "2026-12-09T05:18:25Z",
+          "downloadURL": "https://github.com/claration/feather/releases/download/v2.10.1/Feather.ipa",
+          "size": 14207944,
+          "sha256": "5eae7eb0ed3050a3f0d2e212c324e6ac8b7fa3f21721414e10c6ff952222fb6d",
+          "minOSVersion": "16.0",
+          "localizedDescription": "Feather 2.10.1 · تنظيم التطبيقات ومصادرها وإدارة التوقيع على الجهاز."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
+      }
+    },
+    {
+      "name": "NeoFreeBird",
+      "bundleIdentifier": "com.atebits.Tweetie2",
+      "developerName": "NeoFreeBird",
+      "iconURL": "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/icon_rounded.png",
+      "localizedDescription": "واجهة تويتر التقليدية. نسخة معدلة من طرف ثالث، تشترك مع X في معرّف التطبيق.\nTwitter branding. Third-party build using the X identifier.",
+      "subtitle": "واجهة تويتر التقليدية",
+      "versions": [
+        {
+          "version": "12.53",
+          "buildVersion": "29",
+          "marketingVersion": "7.5.0 (12.53)",
+          "date": "2026-12-17T18:40:51Z",
+          "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.5.0/NeoFreeBird-sideloaded-Twitter_7.5.0_12.53.ipa",
+          "size": 307207635,
+          "sha256": "b42f7a585ea590832fa28b77b30c05646177eac1528db24f75938b282a8cd3b7",
+          "minOSVersion": "15.4",
+          "localizedDescription": "NeoFreeBird 7.5.0 · واجهة تويتر التقليدية. نسخة معدلة من طرف ثالث، تشترك مع X في معرّف التطبيق."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "aps-environment",
+          "com.apple.developer.applesignin",
+          "com.apple.developer.associated-appclip-app-identifiers",
+          "com.apple.developer.associated-domains",
+          "com.apple.developer.devicecheck.appattest-environment",
+          "com.apple.developer.kernel.extended-virtual-addressing",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "com.apple.developer.networking.carrier-constrained.app-optimized",
+          "com.apple.developer.networking.carrier-constrained.appcategory",
+          "com.apple.developer.pass-type-identifiers",
+          "com.apple.developer.payment-pass-provisioning",
+          "com.apple.developer.siri",
+          "com.apple.developer.usernotifications.communication",
+          "com.apple.developer.usernotifications.filtering",
+          "com.apple.developer.usernotifications.time-sensitive",
+          "com.apple.security.application-groups",
+          "keychain-access-groups"
+        ],
+        "privacy": {
+          "NSAlarmKitUsageDescription": "Grok Bot can set alarms and timers when you ask it to.",
+          "NSCalendarsFullAccessUsageDescription": "Grok Bot can read your calendar when you ask about your schedule, and add, change, or delete events when you ask it to.",
+          "NSCalendarsUsageDescription": "Add events to your calendar from X.",
+          "NSCameraUsageDescription": "Capture and post photos and videos from X.",
+          "NSContactsUsageDescription": "We will securely upload your contacts to our servers to help you connect with friends and suggest users to follow on X.",
+          "NSFaceIDUsageDescription": "Use FaceID to authenticate on X.",
+          "NSLocationUsageDescription": "Enjoy the X experience tailored to your location.",
+          "NSLocationWhenInUseUsageDescription": "Enables X to customize your experience based on your current location.",
+          "NSMicrophoneUsageDescription": "Capture and post videos with sound from X.",
+          "NSPhotoLibraryAddUsageDescription": "This lets you download photos and videos to your Photos.",
+          "NSPhotoLibraryUsageDescription": "Allow access to share photos from your camera roll.",
+          "NSRemindersFullAccessUsageDescription": "Grok Bot can read your reminders when you ask about them, and add, change, or delete reminders when you ask it to.",
+          "NSSpeechRecognitionUsageDescription": "Going forward, whenever you choose to share captions on this device, Apple will provide the service. Doing so helps make sure people of all hearing abilities can access your content.",
+          "NSUserTrackingUsageDescription": "This helps X show you more relevant ads."
+        }
+      }
+    },
+    {
+      "name": "RXTikTok",
+      "bundleIdentifier": "com.zhiliaoapp.musically",
+      "developerName": "RXTikTok",
+      "iconURL": "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/icons/RXLogo.jpg",
+      "localizedDescription": "نسخة معدلة من طرف ثالث. تتطلب بعض المزايا ترخيص المطور.\nThird-party modification. Licensing may apply.",
+      "subtitle": "نسخة معدلة من طرف ثالث",
+      "versions": [
+        {
+          "version": "48.3.0",
+          "buildVersion": "483034",
+          "marketingVersion": "2.2.2 (48.3.0)",
+          "date": "2026-12-27T18:27:36Z",
+          "downloadURL": "https://github.com/RXTikTok/rxtiktok.github.io/releases/download/2.2.2/RXTikTok-v2.2.2-48.3.0.ipa",
+          "size": 548287879,
+          "sha256": "b340f5f901f76531b9024dec30a6c7dbb10dc6e6486e99c527a5a206ca48f873",
+          "minOSVersion": "15.0",
+          "localizedDescription": "RXTikTok 2.2.2 · نسخة معدلة من طرف ثالث. تتطلب بعض المزايا ترخيص المطور."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "aps-environment",
+          "com.apple.developer.applesignin",
+          "com.apple.developer.associated-domains",
+          "com.apple.developer.avfoundation.multitasking-camera-access",
+          "com.apple.developer.declared-age-range",
+          "com.apple.developer.group-session",
+          "com.apple.developer.in-app-payments",
+          "com.apple.developer.in-app-payments-delegate",
+          "com.apple.developer.kernel.extended-virtual-addressing",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "com.apple.developer.networking.multicast",
+          "com.apple.developer.networking.wifi-info",
+          "com.apple.developer.pass-type-identifiers",
+          "com.apple.developer.payment-pass-provisioning",
+          "com.apple.developer.siri",
+          "com.apple.developer.storekit.request-data",
+          "com.apple.developer.usernotifications.communication",
+          "com.apple.developer.usernotifications.time-sensitive",
+          "com.apple.security.application-groups",
+          "keychain-access-groups"
+        ],
+        "privacy": {
+          "NSFaceIDUsageDescription": "We'll use this to unlock features that require added security.",
+          "NSLocalNetworkUsageDescription": "The TikTok app will be able to discover and connect with devices that have the TikTok app installed for camera and screen sharing.",
+          "NSMicrophoneUsageDescription": "To record audio, allow us to access your Microphone.",
+          "NSCalendarsUsageDescription": "Add events to your device calendar to get reminders when events start.",
+          "NSLocationWhenInUseUsageDescription": "If location services are enabled, TikTok will collect, store and use your device's approximate location to improve your experience.",
+          "NSPhotoLibraryUsageDescription": "To upload from or download to your device, allow access to your photos in your phone settings.",
+          "NSContactsUsageDescription": "Sync your contacts to easily find people you know on TikTok. Your contacts will only be used to help you connect with friends.",
+          "NSCameraUsageDescription": "You'll be able to record video.",
+          "NSBluetoothAlwaysUsageDescription": "This will allow \"TikTok\" to find and connect to Bluetooth accessories. This app may also use Bluetooth to connect with nearby devices.",
+          "NSAppleMusicUsageDescription": "To select sound from your library, allow us to access your Apple Music.",
+          "NSBluetoothPeripheralUsageDescription": "This will allow \"TikTok\" to find and connect to Bluetooth accessories. This app may also use Bluetooth to connect with nearby devices.",
+          "NSCalendarsFullAccessUsageDescription": "Allow Tako to create and manage events in your device calendar.",
+          "NSUserTrackingUsageDescription": "This allows TikTok to provide you with a better ads experience.",
+          "NSPhotoLibraryAddUsageDescription": "To upload from or download to your device, allow access to your photos in your phone settings."
+        }
+      }
+    }
+  ],
+  "news": []
+}

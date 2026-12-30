@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>iHx-Store | سجل التطبيقات</title><link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}body{background:#070e19;color:#f3f7ff;font:16px/1.7 system-ui;margin:auto;max-width:1050px;padding:0 5% 55px;--mint:#57efce}header,section,nav,.row,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header,footer{justify-content:space-between;margin:24px 0}header b{font-size:24px;letter-spacing:-1px}header img{width:43px;vertical-align:middle;border-radius:12px;margin-right:10px}a{color:var(--mint);text-decoration:none}small,p,time,footer{color:#a5bbd1}section{background:linear-gradient(100deg,#101f39,#122d40);padding:clamp(20px,4vw,38px);border-radius:26px;justify-content:space-between}h1{font-size:clamp(27px,4vw,40px);margin:0}p{margin:6px 0 16px}button,.btn,input{border:1px solid #385068;border-radius:12px;background:#112036;color:#ecf6ff;font:inherit;padding:9px 15px;cursor:pointer}button:hover,a:hover,button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}.btn,.btn:hover{background:var(--mint);color:#062029;font-weight:700}input{width:100%;cursor:text}nav{margin:25px 0 12px;gap:8px}nav button{font-size:14px;flex:auto}article{padding:18px 0;border-bottom:1px solid #1a2c42;display:grid;grid-template-columns:48px 1fr auto;gap:14px;align-items:center}article img,.tile{width:48px;height:48px;border-radius:14px;background:#182941;display:grid;place-items:center;font-weight:700;color:#a5c0da}strong{display:block;direction:ltr;text-align:right;font-size:17px}em{color:var(--mint);font-size:13px;font-style:normal}aside{margin:16px 0;color:#a5bbd1;font-size:14px}summary{cursor:pointer}details{margin-top:20px}#err{color:#ffbe8a}#feed{overflow-wrap:anywhere;font:13px monospace}#clock{color:var(--mint)}@media(max-width:620px){article{gap:10px;grid-template-columns:44px 1fr}article em{grid-column:2}section{display:block}.row{gap:8px}.btn,button{font-size:14px}article img,.tile{width:43px;height:43px}header{font-size:13px}}
+</style>
+<header><b dir="ltr"><img src="icon.png" alt="">iHx-Store</b><a href="https://github.com/iHx24/iHx-Store/actions/workflows/sync.yml">طلب فحص عبر GitHub ↗</a></header>
+<section><div><small>ALTSTORE CLASSIC · 01</small><h1>تطبيقاتك وإصداراتها</h1><p id="stats">جارٍ قراءة السورس…</p><div class="row"><a class="btn" id="add">إضافة إلى AltStore</a><button id="copy">نسخ الرابط</button></div></div><div><small>آخر فحص بتوقيت الرياض</small><br><time id="last"></time><br><small id="clock"></small></div></section>
+<details><summary>رابط السورس وتعليمات الإضافة</summary><p dir="ltr" id="feed"></p>في AltStore Classic افتح Sources ثم اضغط + والصق الرابط. أزل أي مصدر مكرر لنفس التطبيق بعد التأكد من هويته. زر الفحص يفتح صفحة GitHub حيث يمكن للمالك اختيار Run workflow.</details>
+<nav><button data-mode="all" aria-pressed="true">الكل</button><button data-mode="apps">السورس</button><button data-mode="watch">متابعة فقط</button><button data-mode="error">تحتاج مراجعة</button></nav>
+<input id="search" placeholder="ابحث باسم التطبيق" aria-label="بحث"><aside id="err" role="status"></aside><main></main>
+<details><summary>سجل آخر الفحوصات</summary><div id="history"></div></details>
+<aside>تعرض المتابعة وسوم الإصدارات العامة، بما فيها التجريبية. الفحص مرتين يوميًا عند ٨:١٥ صباحًا ومساءً وقد يتأخر. مطابقة البصمة تثبت تطابق الملف مع إصدار الناشر ولا تضمن سلامة التطبيق أو نجاح التوقيع.</aside>
+<footer><b dir="ltr">iHx-Store · 1.0</b><a href="source.json">بيانات السورس</a><a href="https://github.com/iHx24/iHx-Store/commits/main/">سجل التغييرات</a></footer>
+<script>
+const $=s=>document.querySelector(s),url='https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/source.json'
+$('#feed').textContent=url;$('#add').href='altstore://source?url='+encodeURIComponent(url)
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('#copy').textContent='تم النسخ'}catch{$('details').open=true;$('#copy').textContent='انسخ الرابط أدناه'}}
+const date=t=>new Date(t).toLocaleString('ar-SA-u-ca-gregory',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Riyadh'})
+function clock(){let t=Date.now(),next=new Date(t);next.setUTCHours(5,15,0,0);while(+next<=t)next.setUTCHours(next.getUTCHours()+12);let m=Math.ceil((next-t)/60000);$('#clock').textContent='الفحص القادم بعد '+Math.floor(m/60)+' س و '+m%60+' د'}
+clock();setInterval(clock,30000)
+function el(parent,tag,txt){let x=document.createElement(tag);x.textContent=txt;parent.append(x);return x}
+Promise.all(['source','status'].map(x=>fetch(url.replace('source.json',x+'.json'),{cache:'no-store'}).then(r=>r.json()))).then(([s,d])=>{
+const rows=[...s.apps,...Object.keys(d.watch).map(name=>({name}))];let mode='all'
+$('#last').textContent=date(d.checked);$('#stats').textContent=s.apps.length+' تطبيقات في السورس · '+Object.keys(d.watch).length+' للمتابعة فقط'
+for(let h of [d,...d.history])el($('#history'),'p',date(h.checked)+' · '+(h.issues.join('، ')||'اكتمل الفحص'))
+const special={'SideInstaller':['قناة المطور فقط','https://sideinstaller.net/'],'LCSign':['صفحة الناشر · يتطلب تنزيلًا تفاعليًا','https://www.sign.lc/'],'iPadn':['الأرشيف العام فقط','https://github.com/mengangs/ipadn']}
+function draw(){
+let main=$('main');main.replaceChildren()
+for(let a of rows){
+let n=a.name,v=a.versions?.[0],issue=d.issues.includes(n)
+if((mode==='apps'&&!v)||(mode==='watch'&&v)||(mode==='error'&&!issue)||!n.toLowerCase().includes($('#search').value.trim().toLowerCase()))continue
+let row=el(main,'article','')
+if(v){let img=el(row,'img','');img.alt='';img.src=a.iconURL}else el(row,'span',n.slice(0,2)).className='tile'
+let box=el(row,'div','');el(box,'strong',n+'  ·  '+(v?v.marketingVersion:d.watch[n]))
+if(v){el(box,'small',a.subtitle+' · '+(v.size/1e6).toFixed(1)+' MB · iOS '+v.minOSVersion+'+');let more=el(box,'details','');more.style.marginTop='3px';el(more,'summary','تفاصيل الملف');el(more,'small',v.version+' / '+v.buildVersion+' · '+date(v.date));el(more,'p',v.sha256).style='font:12px monospace;word-break:break-all';el(more,'a','صفحة الإصدار ↗').href=v.downloadURL.replace('/download/','/tag/').split('/').slice(0,-1).join('/')}
+else if(special[n])el(box,'a',special[n][0]+' ↗').href=special[n][1]
+else el(box,'small',d.watch[n]==='—'?'لا يوجد إصدار عام موثّق':'وسم إصدار عام')
+let flag=el(row,'em',issue?'تعذر التحديث':v?'ضمن السورس':'متابعة فقط');if(issue)flag.style.color='#ffbe8a';else if(!v)flag.style.color='#a5bbd1'
+}
+if(!main.children.length)el(main,'p',mode==='error'?'لا توجد نتائج تحتاج مراجعة':'لا توجد نتائج')
+}
+$('#search').oninput=draw;document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('nav button').forEach(t=>t.setAttribute('aria-pressed',t===b));draw()});draw()
+if(Date.now()-Date.parse(d.checked)>14*3600000)$('#err').textContent='تأخر الفحص الدوري. راجع سجل التشغيل.'
+}).catch(()=>$('#stats').textContent='تعذرت قراءة البيانات. أعد تحميل الصفحة.')
+</script></html>
