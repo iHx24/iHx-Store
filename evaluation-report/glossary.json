@@ -1,0 +1,14 @@
+{
+  "release notes": "ملاحظات الإصدار",
+  "build": "البناء",
+  "version": "الإصدار",
+  "source": "مصدر",
+  "sign-in": "تسجيل الدخول",
+  "shortcuts": "الاختصارات",
+  "cache": "ذاكرة التخزين المؤقت",
+  "backup": "نسخة احتياطية",
+  "preview release": "إصدار تجريبي",
+  "off by default": "معطّلة افتراضيًا",
+  "minimum version": "الحد الأدنى للإصدار",
+  "only visible rows are rendered": "تُعرض الصفوف المرئية فقط"
+}

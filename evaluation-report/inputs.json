@@ -1,0 +1,10 @@
+[
+  "BattLab reads daily analytics logs on your device. It does not modify them or send them to a server.",
+  "Feather 2.10.1 adds an update checker to the library and shows the minimum iOS version in app details.",
+  "SideInstaller 2.7.4 fixes a freeze when opening a source with about 11,000 apps. Only visible rows are now rendered.",
+  "This preview addresses sign-in error 503. It may not resolve all connection issues.",
+  "Back up your settings before updating. Restoring a backup replaces existing preferences, but does not delete your photos.",
+  "No release notes were provided for build 164.",
+  "The cache cleaner skips files smaller than 10 MB. The feature is off by default.",
+  "Shortcuts require iOS 16 or later. On iOS 15, you can still browse files."
+]
