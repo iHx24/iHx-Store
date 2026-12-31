@@ -12,7 +12,13 @@
     "thewonderofyou.Feather",
     "com.atebits.Tweetie2",
     "com.zhiliaoapp.musically",
-    "com.huami.LoadController"
+    "com.huami.LoadController",
+    "cz.kolbi.wqfiles",
+    "com.zeroxjf.ios-cyanide1",
+    "com.hitori.samae",
+    "com.34306.filza5",
+    "com.34306.jinsb",
+    "com.roooot.lara"
   ],
   "apps": [
     {
@@ -214,6 +220,189 @@
         "privacy": {
           "NSPhotoLibraryUsageDescription": "Choose a photo to crop and use as the app icon."
         }
+      }
+    },
+    {
+      "name": "WQ Files",
+      "bundleIdentifier": "cz.kolbi.wqfiles",
+      "developerName": "kolbicz",
+      "iconURL": "https://raw.githubusercontent.com/kolbicz/WQFiles/main/icons/AppIcon1024.png",
+      "localizedDescription": "تصفح الملفات وإدارة بيانات التطبيقات وتنظيف الذاكرة المؤقتة على iOS 15 إلى 27.\nFile browser, app data manager and cache cleaner for iOS 15 to 27.",
+      "subtitle": "تصفح الملفات وإدارة بيانات التطبيقات وتنظيف الذاكرة المؤقتة على iOS 15 إلى 27",
+      "versions": [
+        {
+          "version": "0.9.95",
+          "buildVersion": "164",
+          "marketingVersion": "0.9.95",
+          "date": "2026-12-28T20:18:12Z",
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.95/WQFiles.ipa",
+          "size": 4448155,
+          "sha256": "c177e098789f6c333f48a929fab64077e063db19c89006408602aeeef2a2d509",
+          "minOSVersion": "15.0",
+          "localizedDescription": "WQ Files 0.9.95 · تصفح الملفات وإدارة بيانات التطبيقات وتنظيف الذاكرة المؤقتة على iOS 15 إلى 27."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
+        ],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Wi-Fi Sharing lets browsers on your network open the folder you share.",
+          "NSPhotoLibraryUsageDescription": "WQ Files needs this to delete photos and videos from Photos when you choose Delete from Photos."
+        }
+      }
+    },
+    {
+      "name": "Cyanide Terminus",
+      "bundleIdentifier": "com.zeroxjf.ios-cyanide1",
+      "developerName": "kolbicz",
+      "iconURL": "https://raw.githubusercontent.com/kolbicz/Cyanide-terminus/main/Cyanide/Assets.xcassets/AppIcon.appiconset/icon-ios-60x60@3x.png",
+      "localizedDescription": "تشغيل التعديلات وتخصيص النظام على iOS 27.0 إلى 27.2.1. إصدار تجريبي.\nTweak runner and system customization toolkit for iOS 27.0-27.2.1. Beta release.",
+      "subtitle": "تشغيل التعديلات وتخصيص النظام على iOS 27",
+      "versions": [
+        {
+          "version": "2.0.11",
+          "buildVersion": "2000011",
+          "marketingVersion": "beta-9 (2.0.11)",
+          "date": "2026-12-30T19:51:04Z",
+          "downloadURL": "https://github.com/kolbicz/Cyanide-terminus/releases/download/beta-9/Cyanide-2.0.11-beta9.ipa",
+          "size": 8316444,
+          "sha256": "3358e7eff2d4896fa103dd0f3740ea5179ee44dbe01bec60263fefea9cabe0e8",
+          "minOSVersion": "17.0",
+          "localizedDescription": "Cyanide Terminus beta-9 · تشغيل التعديلات وتخصيص النظام على iOS 27.0 إلى 27.2.1. إصدار تجريبي."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocationWhenInUseUsageDescription": "Cyanide uses your location to show local weather in NiceBar Lite."
+        }
+      }
+    },
+    {
+      "name": "Samae",
+      "bundleIdentifier": "com.hitori.samae",
+      "developerName": "Mikasa-san",
+      "iconURL": "https://raw.githubusercontent.com/Mikasa-san/Samae/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "localizedDescription": "أدوات تخصيص للآيفون والآيباد على iOS 26 إلى 27.3، تشمل السمات والخلفيات وشريط الحالة.\nCustomization toolbox for iPhone and iPad on iOS 26-27.3, including themes, wallpapers and status bar.",
+      "subtitle": "أدوات تخصيص للآيفون والآيباد على iOS 26 إلى 27",
+      "versions": [
+        {
+          "version": "3.7.1",
+          "buildVersion": "22",
+          "marketingVersion": "3.7.1",
+          "date": "2026-12-30T13:28:24Z",
+          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/3.7.1/Samae_3.7.1.ipa",
+          "size": 20912520,
+          "sha256": "2ed5a57ec3d251de9742b33d107405dd8137c36b5e1df4b834a97a2d33cae2c0",
+          "minOSVersion": "26.0",
+          "localizedDescription": "Samae 3.7.1 · أدوات تخصيص للآيفون والآيباد على iOS 26 إلى 27.3، تشمل السمات والخلفيات وشريط الحالة."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.kernel.extended-virtual-addressing",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "com.apple.private.security.no-container",
+          "com.apple.private.security.no-sandbox",
+          "com.apple.private.security.storage-exempt.heritable",
+          "com.apple.private.security.storage.AppBundles",
+          "com.apple.security.application-groups",
+          "com.apple.security.exception.iokit-user-client-class",
+          "get-task-allow",
+          "jb.pmap_cs_custom_trust",
+          "platform-application",
+          "proc_info-allow",
+          "task_for_pid-allow"
+        ],
+        "privacy": {
+          "NSPhotoLibraryAddUsageDescription": "Save wallpaper snapshots to your photo library.",
+          "NSPhotoLibraryUsageDescription": "Choose a photo for a custom icon or Wallet card."
+        }
+      }
+    },
+    {
+      "name": "FilzaJailed27",
+      "bundleIdentifier": "com.34306.filza5",
+      "developerName": "34306",
+      "iconURL": "https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/filza.png",
+      "localizedDescription": "مدير ملفات Filza بدعم iOS 17.0 إلى 26.0.1 و27.0 إلى 27.2.1.\nFilza file manager supporting iOS 17.0-26.0.1 and 27.0-27.2.1.",
+      "subtitle": "مدير ملفات Filza بدعم iOS 17",
+      "versions": [
+        {
+          "version": "5.0.1",
+          "buildVersion": "8",
+          "marketingVersion": "3.9.1 (5.0.1)",
+          "date": "2026-12-30T03:04:17Z",
+          "downloadURL": "https://github.com/34306/FilzaJailed27/releases/download/3.9.1/FilzaJailed27.ipa",
+          "size": 21291580,
+          "sha256": "b49085a86fa41e5c7429614f07e69bbb1511806ce0868d34d953393263b4d377",
+          "minOSVersion": "15.0",
+          "localizedDescription": "FilzaJailed27 3.9.1 · مدير ملفات Filza بدعم iOS 17.0 إلى 26.0.1 و27.0 إلى 27.2.1."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "get-task-allow"
+        ],
+        "privacy": {
+          "NSFaceIDUsageDescription": "Filza uses Face ID to authenticate",
+          "NSLocalNetworkUsageDescription": "Filza connects to file servers on your local network (SMB, SFTP, FTP, WebDAV) and finds Windows file shares by name.",
+          "NSPhotoLibraryAddUsageDescription": "To save photos and videos to photo library.",
+          "NSPhotoLibraryUsageDescription": "To save photos and videos to photo library."
+        }
+      }
+    },
+    {
+      "name": "Jinsb",
+      "bundleIdentifier": "com.34306.jinsb",
+      "developerName": "34306",
+      "iconURL": "https://raw.githubusercontent.com/34306/jinsb/main/jinsb/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "localizedDescription": "تطبيق jinsb من المطور 34306.\njinsb by developer 34306.",
+      "subtitle": "تطبيق jinsb من المطور 34306",
+      "versions": [
+        {
+          "version": "1.0.11",
+          "buildVersion": "1",
+          "marketingVersion": "1.0.11",
+          "date": "2026-12-30T23:26:49Z",
+          "downloadURL": "https://github.com/34306/jinsb/releases/download/1.0.11/jinsb.ipa",
+          "size": 2933478,
+          "sha256": "607b61c626d7ac241c941bd821b77de7d156c86658215f7966cf39104c0ac73c",
+          "minOSVersion": "26.5",
+          "localizedDescription": "Jinsb 1.0.11 · تطبيق jinsb من المطور 34306."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "Reads a source of tweaks from a computer on your network."
+        }
+      }
+    },
+    {
+      "name": "Lara-F2",
+      "bundleIdentifier": "com.roooot.lara",
+      "developerName": "Ping-2o",
+      "iconURL": "https://raw.githubusercontent.com/Ping-2o/lara-f2/main/TweakLoader/App/Assets.xcassets/AppIcon.appiconset/out.png",
+      "localizedDescription": "أدوات تخصيص lara لإصدارات Terminus.\nlara customization toolbox, Terminus builds.",
+      "subtitle": "أدوات تخصيص lara لإصدارات Terminus",
+      "versions": [
+        {
+          "version": "2.0.4",
+          "buildVersion": "52",
+          "marketingVersion": "2.0.4-terminus (2.0.4)",
+          "date": "2026-12-28T20:35:45Z",
+          "downloadURL": "https://github.com/Ping-2o/lara-f2/releases/download/v2.0.4-terminus/lara-f2.ipa",
+          "size": 15668370,
+          "sha256": "944faf2427878e3bcefd4547c8ec4c5ccbfcf08ccfe42248ad0f21313cf10dc4",
+          "minOSVersion": "16.0",
+          "localizedDescription": "Lara-F2 2.0.4-terminus · أدوات تخصيص lara لإصدارات Terminus."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {}
       }
     }
   ],

@@ -23,44 +23,18 @@
       "page": "https://github.com/jkcoxson/LocalDevVPN",
       "value": "1.4.0",
       "kind": "code"
-    },
-    "WQ Files": {
-      "section": "monitor",
-      "value": "v0.9.95",
-      "kind": "tag"
-    },
-    "Cyanide Terminus": {
-      "section": "monitor",
-      "value": "beta-9",
-      "kind": "tag"
-    },
-    "Samae": {
-      "section": "monitor",
-      "value": "3.7.1",
-      "kind": "tag"
-    },
-    "FilzaJailed27": {
-      "section": "monitor",
-      "value": "3.9.1",
-      "kind": "tag"
-    },
-    "Lara-F2": {
-      "section": "monitor",
-      "value": "v2.0.4-terminus",
-      "kind": "tag"
-    },
-    "Jinsb": {
-      "section": "monitor",
-      "value": "1.0.11",
-      "kind": "tag"
     }
   },
   "issues": {},
   "markers": {
     "LCSign": "2551a5b9df42b89beabb8c32f5d56722599f6d6337a0f65cdcc7a5a00c24a97d"
   },
-  "changed": "2026-12-30T23:51:51+00:00",
+  "changed": "2026-12-31T00:41:27+00:00",
   "history": [
+    {
+      "date": "2026-12-30T23:51:51+00:00",
+      "issues": []
+    },
     {
       "date": "2026-12-30T22:50:44+00:00",
       "issues": []

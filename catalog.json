@@ -53,6 +53,72 @@
     "en": "Local signing and app management via the public publisher link.",
     "channel": "stable"
   },
+  "WQ Files": {
+    "section": "store",
+    "provider": "github",
+    "repo": "kolbicz/WQFiles",
+    "bundle": "cz.kolbi.wqfiles",
+    "pattern": "WQFiles\\.ipa",
+    "icon": "https://raw.githubusercontent.com/kolbicz/WQFiles/main/icons/AppIcon1024.png",
+    "ar": "تصفح الملفات وإدارة بيانات التطبيقات وتنظيف الذاكرة المؤقتة على iOS 15 إلى 27.",
+    "en": "File browser, app data manager and cache cleaner for iOS 15 to 27.",
+    "channel": "stable"
+  },
+  "Cyanide Terminus": {
+    "section": "store",
+    "provider": "github",
+    "repo": "kolbicz/Cyanide-terminus",
+    "bundle": "com.zeroxjf.ios-cyanide1",
+    "pattern": "Cyanide-[0-9.]+-beta[0-9]+\\.ipa",
+    "icon": "https://raw.githubusercontent.com/kolbicz/Cyanide-terminus/main/Cyanide/Assets.xcassets/AppIcon.appiconset/icon-ios-60x60@3x.png",
+    "ar": "تشغيل التعديلات وتخصيص النظام على iOS 27.0 إلى 27.2.1. إصدار تجريبي.",
+    "en": "Tweak runner and system customization toolkit for iOS 27.0-27.2.1. Beta release.",
+    "channel": "preview"
+  },
+  "Samae": {
+    "section": "store",
+    "provider": "github",
+    "repo": "Mikasa-san/Samae",
+    "bundle": "com.hitori.samae",
+    "pattern": "Samae_[0-9.]+\\.ipa",
+    "icon": "https://raw.githubusercontent.com/Mikasa-san/Samae/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+    "ar": "أدوات تخصيص للآيفون والآيباد على iOS 26 إلى 27.3، تشمل السمات والخلفيات وشريط الحالة.",
+    "en": "Customization toolbox for iPhone and iPad on iOS 26-27.3, including themes, wallpapers and status bar.",
+    "channel": "stable"
+  },
+  "FilzaJailed27": {
+    "section": "store",
+    "provider": "github",
+    "repo": "34306/FilzaJailed27",
+    "bundle": "com.34306.filza5",
+    "pattern": "FilzaJailed27\\.ipa",
+    "icon": "https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/filza.png",
+    "ar": "مدير ملفات Filza بدعم iOS 17.0 إلى 26.0.1 و27.0 إلى 27.2.1.",
+    "en": "Filza file manager supporting iOS 17.0-26.0.1 and 27.0-27.2.1.",
+    "channel": "stable"
+  },
+  "Jinsb": {
+    "section": "store",
+    "provider": "github",
+    "repo": "34306/jinsb",
+    "bundle": "com.34306.jinsb",
+    "pattern": "jinsb\\.ipa",
+    "icon": "https://raw.githubusercontent.com/34306/jinsb/main/jinsb/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+    "ar": "تطبيق jinsb من المطور 34306.",
+    "en": "jinsb by developer 34306.",
+    "channel": "stable"
+  },
+  "Lara-F2": {
+    "section": "store",
+    "provider": "github",
+    "repo": "Ping-2o/lara-f2",
+    "bundle": "com.roooot.lara",
+    "pattern": "lara-f2\\.ipa",
+    "icon": "https://raw.githubusercontent.com/Ping-2o/lara-f2/main/TweakLoader/App/Assets.xcassets/AppIcon.appiconset/out.png",
+    "ar": "أدوات تخصيص lara لإصدارات Terminus.",
+    "en": "lara customization toolbox, Terminus builds.",
+    "channel": "preview"
+  },
   "SideInstaller": {
     "section": "sources",
     "provider": "feed",
@@ -75,35 +141,5 @@
     "repo": "jkcoxson/LocalDevVPN",
     "page": "https://github.com/jkcoxson/LocalDevVPN",
     "note": "البناء يتطلب دخول GitHub. يلزم التحقق من صلاحية VPN بعد التوقيع. يمكن للمستخدم السابق مراجعة مشترياته في App Store."
-  },
-  "WQ Files": {
-    "section": "monitor",
-    "provider": "label",
-    "repo": "kolbicz/WQFiles"
-  },
-  "Cyanide Terminus": {
-    "section": "monitor",
-    "provider": "label",
-    "repo": "kolbicz/Cyanide-terminus"
-  },
-  "Samae": {
-    "section": "monitor",
-    "provider": "label",
-    "repo": "Mikasa-san/Samae"
-  },
-  "FilzaJailed27": {
-    "section": "monitor",
-    "provider": "label",
-    "repo": "34306/FilzaJailed27"
-  },
-  "Lara-F2": {
-    "section": "monitor",
-    "provider": "label",
-    "repo": "Ping-2o/lara-f2"
-  },
-  "Jinsb": {
-    "section": "monitor",
-    "provider": "label",
-    "repo": "34306/jinsb"
   }
 }
