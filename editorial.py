@@ -6,7 +6,7 @@ import sync as m
 def apply(s, d):
     m.validate_pair(s, d)
     for a in s["apps"]:
-        c = m.CAT[a["name"]]
+        c = m.CAT[m.appkey(a)]
         v = a["versions"][0]
         review = c.get("reviewAR") or {}
         if any(review.get(k) != v[k] for k in ("sha256", "version", "buildVersion")):

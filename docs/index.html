@@ -764,11 +764,14 @@
           return false;
         }
       }
+      function appKey(a) {
+        return names.find(n => contract.approved[n] === a?.bundleIdentifier);
+      }
       function validApp(a) {
         const p = a?.appPermissions;
         return (
-          names.includes(a?.name) &&
-          contract.approved[a.name] === a.bundleIdentifier &&
+          txt(a?.name) && names.includes(appKey(a)) &&
+          contract.approved[appKey(a)] === a.bundleIdentifier &&
           [
             a.bundleIdentifier,
             a.subtitle,
@@ -789,7 +792,7 @@
               [
                 v.version,
                 v.buildVersion,
-                v.marketingVersion,
+                v.marketingVersion ?? v.version,
                 v.localizedDescription,
               ].every(txt) &&
               hash(v.sha256) &&
@@ -874,7 +877,7 @@
           list.map(
             async (a) =>
               validApp(a) &&
-              (!appMap || (await matches(a, manifest.apps?.[a.name]))),
+              (!appMap || (await matches(a, manifest.apps?.[appKey(a)]))),
           ),
         );
         const ids = new Set(),
@@ -882,9 +885,9 @@
         const kept = list.filter(
           (a, i) =>
             good[i] &&
-            !seen.has(a.name) &&
+            !seen.has(appKey(a)) &&
             !ids.has(a.bundleIdentifier) &&
-            seen.add(a.name) &&
+            seen.add(appKey(a)) &&
             ids.add(a.bundleIdentifier),
         );
         const appsOK =
@@ -892,7 +895,7 @@
           valid &&
           header.identifier === "io.github.ihx24.ihxstore" &&
           same(
-            kept.map((a) => a.name),
+            kept.map(appKey),
             names,
           ) &&
           list.length === names.length &&
@@ -937,7 +940,7 @@
         if (!hasStatus) warn("تعذّرت قراءة حالة الفحص. حدّث الصفحة بعد قليل.");
         if (!valid) d = { issues: {}, history: [] };
         const rows = [
-          ...kept.map((a) => ({ ...a, section: "store" })),
+          ...kept.map((a) => ({ ...a, displayName: a.name, name: appKey(a), section: "store" })),
           ...records,
         ];
         for (const [name, code] of Object.entries(d.issues))
@@ -1034,7 +1037,7 @@
               ((idx % 4) * 100) / 3 + "% " + Math.floor(idx / 4) * 50 + "%",
             );
           let box = el(row, "div", "");
-          el(box, "strong", n);
+          el(box, "strong", a.displayName || n);
           if (v) {
             el(box, "small", a.subtitle);
             let more = el(box, "details", "");
@@ -1114,7 +1117,7 @@
           meta.className = "meta";
           const shortVersion =
             n === "SideStore" ? v.marketingVersion.split(" (")[0] : null;
-          el(meta, "em", shortVersion || (v ? v.marketingVersion : a.value));
+          el(meta, "em", shortVersion || (v ? v.marketingVersion || v.version : a.value));
           if (shortVersion?.endsWith("-alpha"))
             el(meta, "small", "نسخة تجريبية").className = "warn";
           let sub = el(
@@ -1160,7 +1163,7 @@
               ? !(
                   /[ء-ي]/.test(query)
                     ? searchKey(
-                        [a.name, a.subtitle, a.note, a.localizedDescription]
+                        [a.name, a.displayName, a.subtitle, a.note, a.localizedDescription]
                           .filter(Boolean)
                           .join(" "),
                       )

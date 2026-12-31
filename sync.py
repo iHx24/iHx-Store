@@ -2,6 +2,8 @@
 
 import datetime as dt
 import release_notes
+import dual
+from dual import key as appkey
 import hashlib
 import json
 import os
@@ -361,7 +363,7 @@ def guard(previous, version, build, display, name=None):
         require(match is not None, "version review")
         return (match[1].casefold(), match[3].casefold()), number(match[2])
 
-    family, then = series(previous["marketingVersion"])
+    family, then = series(dual.series(previous,name))
     new_family, now = series(display)
     require(family == new_family, "version review")
     require(now >= then, "older release")
@@ -487,7 +489,7 @@ def text_ok(value):
 def validate(s, approved=None):
     config(approved)
     require(s["identifier"] == ID and s["name"] == "iHx-Store", "source identity")
-    actual = [a["name"] for a in s["apps"]]
+    actual = [appkey(a) for a in s["apps"]]
     expected = list(store()) if approved is None else approved
     require(bool(actual) and expected == actual, "catalog mismatch")
     require([n for n in store() if n in actual] == actual, "unregistered name")
@@ -495,7 +497,7 @@ def validate(s, approved=None):
     require(len(actual) == len(set(actual)), "duplicate name")
     ids = set()
     for a in s["apps"]:
-        c = store()[a["name"]]
+        c = store()[appkey(a)]
         bid = a["bundleIdentifier"]
         require(bid not in ids and bid == c["bundle"], "identity")
         ids.add(bid)
@@ -504,7 +506,7 @@ def validate(s, approved=None):
             "version count",
         )
         require(
-            a["iconURL"] == c["icon"]
+            dual.valid(a,c)
             and isinstance(a["appPermissions"]["privacy"], dict)
             and isinstance(a["appPermissions"]["entitlements"], list),
             "metadata",
@@ -531,7 +533,7 @@ def validate(s, approved=None):
         for v in a["versions"]:
             require(
                 all(
-                    text_ok(v.get(k))
+                    text_ok(dual.field(v,k,c))
                     for k in (
                         "version",
                         "marketingVersion",
@@ -688,7 +690,7 @@ def fingerprint(row):
 def manifest(s, records):
     return {
         "header": fingerprint({k: v for k, v in s.items() if k != "apps"}),
-        "apps": {a["name"]: fingerprint(a) for a in s["apps"]},
+        "apps": {appkey(a): fingerprint(a) for a in s["apps"]},
         "records": {n: fingerprint(r) for n, r in records.items()},
     }
 
@@ -789,7 +791,7 @@ def run(seed=None):
     old = read(OUT / "source.json")
     prev = read(OUT / "status.json")
     validate_pair(old, prev)
-    existing = {a["name"]: a for a in old["apps"]}
+    existing = {appkey(a): a for a in old["apps"]}
     apps = []
     issues = {}
     records = {}
@@ -814,7 +816,7 @@ def run(seed=None):
                 else:
                     app = package(name, *asset(c, release(c)), previous)
                 if app != previous:
-                    require(app["name"] == name, "identity")
+                    require(appkey(app) == name, "identity")
                     validate(source([app]), approved=[name])
                 if c["provider"] == "publisher":
                     markers[name] = marker
@@ -863,6 +865,7 @@ def run(seed=None):
                 row = prev["records"][name]
             records[name] = row
     s = source(release_notes.fill(apps))
+    mirrors = dual.merge(s["apps"],existing,prev)
     validate(s, approved=prev["published"])
     data = {
         "schemaVersion": SCHEMA,
@@ -870,6 +873,7 @@ def run(seed=None):
         "published": prev["published"],
         "version": VERSION,
         "records": records,
+        **mirrors,
         "issues": issues,
         "markers": markers,
     }
@@ -938,7 +942,7 @@ def gate():
         if old["versions"][0]["sha256"] == new["versions"][0]["sha256"]:
             require(old["appPermissions"] == new["appPermissions"], "unchanged package")
         require(
-            new == present(old["name"], new["versions"], new["appPermissions"]),
+            dual.allowed(new, present(appkey(old), new["versions"], new["appPermissions"])),
             "modified metadata",
         )
         v = new["versions"][0]
@@ -948,8 +952,8 @@ def gate():
                 before,
                 v["version"],
                 v["buildVersion"],
-                v["marketingVersion"],
-                new["name"],
+                dual.series(v,appkey(new)),
+                appkey(new),
             )
             require(date(v["date"]) > date(before["date"]), "older release")
             require(
@@ -965,7 +969,7 @@ def gate():
                 "history changed",
             )
         else:
-            require(release_notes.copy_only(old["versions"], new["versions"]), "history changed")
+            require(dual.unchanged(old,new,release_notes.copy_only), "history changed")
     write("source.json", s)
     write("status.json", d)
 
@@ -1013,6 +1017,7 @@ def main():
         start = time.monotonic()
         if __name__ == "__main__":
             release_notes.start()
+            dual.start()
         run()
         report = read(OUT / "status.json")
         line = (

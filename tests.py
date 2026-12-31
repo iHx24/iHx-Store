@@ -90,7 +90,7 @@ class Checks(unittest.TestCase):
         apps = [
             a for a in self.s["apps"] if a["bundleIdentifier"] == "com.atebits.Tweetie2"
         ]
-        self.assertEqual([a["name"] for a in apps], ["NeoFreeBird X"])
+        self.assertEqual([m.appkey(a) for a in apps], ["NeoFreeBird X"])
         for v in apps[0]["versions"]:
             self.assertIn("/NeoFreeBird-sideloaded-X_", v["downloadURL"])
         self.assertNotIn("NeoFreeBird Twitter", self.d["published"])
@@ -536,7 +536,7 @@ class Checks(unittest.TestCase):
 
     def test_no_change_no_write(self):
         def package(name, *args):
-            return next(a for a in self.s["apps"] if a["name"] == name)
+            return next(a for a in self.s["apps"] if m.appkey(a) == name)
 
         if self.d["issues"]:
             self.d["issues"] = {}
@@ -694,7 +694,7 @@ class EditorialTests(unittest.TestCase):
             self.assertIn("أبرز المزايا", a["localizedDescription"])
             self.assertNotIn(a["subtitle"], v["localizedDescription"])
             self.assertRegex(v["localizedDescription"], "[ء-ي]")
-            self.assertEqual(a["localizedDescription"], m.CAT[a["name"]]["descriptionAR"])
+            self.assertEqual(a["localizedDescription"], m.CAT[m.appkey(a)]["descriptionAR"])
 
     def test_first_review_is_optional(self):
         import editorial
@@ -737,6 +737,42 @@ def load_tests(loader, suite, pattern):
 
     suite.addTests(loader.loadTestsFromModule(test_quality))
     return suite
+
+
+class DualSync(unittest.TestCase):
+    def test_publisher_metadata_is_independent_of_package(self):
+        a=copy.deepcopy(next(x for x in self.data() if m.appkey(x)=="Cyanide Terminus"))
+        c=m.CAT[m.appkey(a)]
+        v=a["versions"][0]
+        w=dict(v,minOSVersion="27.0",localizedDescription="unreviewed")
+        x=dict(a,name="New title",versions=[w],localizedDescription="unreviewed",appPermissions={})
+        out,row=m.dual.overlay(a,c,{"apps":[x]})
+        self.assertEqual(row["mode"],"matched")
+        self.assertEqual(out["name"],"New title")
+        self.assertEqual(m.appkey(out),"Cyanide Terminus")
+        self.assertEqual(out["localizedDescription"],a["localizedDescription"])
+        self.assertEqual(out["appPermissions"],a["appPermissions"])
+        self.assertEqual(out["versions"][0]["localizedDescription"],v["localizedDescription"])
+        self.assertTrue(m.dual.unchanged(a,out,m.release_notes.copy_only))
+        w["downloadURL"]="https://example.org/fake.ipa"
+        self.assertEqual(m.dual.overlay(a,c,{"apps":[x]})[0],a)
+        w.update(downloadURL=v["downloadURL"],size=1)
+        self.assertEqual(m.dual.overlay(a,c,{"apps":[x]})[0]["versions"],a["versions"])
+        self.assertRaises(ValueError,m.dual.overlay,a,c,{"apps":[x,x]})
+
+    def data(self):
+        return m.read(m.OUT/"source.json")["apps"]
+
+    def test_all_registered_apps(self):
+        for a in self.data():
+            c=m.CAT[m.appkey(a)]
+            self.assertEqual(c["bundle"],a["bundleIdentifier"])
+            self.assertTrue(m.dual.valid(a,c))
+            if c["provider"]=="github":
+                self.assertTrue(m.dual.feed(c))
+                self.assertIsNone(m.dual.image("https://example.net/icon.png",c))
+        self.assertEqual(m.dual.feed(dict(repo="example/new",provider="github")),
+                         "https://raw.githubusercontent.com/example/new/main/source.json")
 
 
 if __name__ == "__main__":

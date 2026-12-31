@@ -30,10 +30,10 @@ test("All sources, conditional requests, dispatch coalescing, recovery and cache
   const db={transaction:async f=>f(db),get:async k=>structuredClone(map.get(k)),put:async(k,v)=>map.set(k,structuredClone(v)),delete:async k=>map.delete(k)};
   const urls=new Map();
   for(const x of source.apps){
-    const c=catalog[x.name],v=x.versions[0];
+    const [name,c]=Object.entries(catalog).find(([,c])=>c.section==="store"&&c.bundle===x.bundleIdentifier),v=x.versions[0];
     const a={name:v.downloadURL.split("/").pop(),digest:"sha256:"+v.sha256,id:1,size:v.size,browser_download_url:v.downloadURL,state:"uploaded"};
     const d={assets:[a]};
-    urls.set(endpoint(x.name,c,"1.0"),c.channel==="preview"?[d]:d);
+    urls.set(endpoint(name,c,"1.0"),c.channel==="preview"?[d]:d);
   }
   let posted=0,hit=0,busy=false,fail=false;
   const live=(await import("../docs/status.json",{with:{type:"json"}})).default;
@@ -43,6 +43,7 @@ test("All sources, conditional requests, dispatch coalescing, recovery and cache
     assert.equal(Boolean(o.headers.Authorization),url.startsWith("https://api.github.com/"));
     if(url.endsWith("/dispatches")){assert.deepEqual(JSON.parse(o.body),{ref:"main"});posted++;return new Response(null,{status:204});}
     if(url.includes("/runs?"))return fail?new Response("",{status:500}):Response.json({workflow_runs:busy?[{status:"queued"}]:[]});
+    if(url.startsWith("https://raw.") && !url.includes("/RXTikTok/") || url.includes("sidestore.io/"))return new Response("",{status:404});
     if(url.endsWith("/main/source.json"))return Response.json({apps:[{version:"1.0"}]});
     if(o.headers["If-None-Match"]){hit++;return new Response(null,{status:304});}
     if(o.method==="HEAD") return new Response(null,{headers:{etag:"abc","last-modified":"Thu, 31 Dec 2026 05:15:00 GMT","content-length":"400"}});
@@ -151,4 +152,16 @@ test("a tested phone does not imply a requirement or a guarantee",async()=>{
     await assert.rejects(compose({run:async()=>({response})},"app","1","Tested on iPhone 11 / iOS 27.0.1."),/audit/);
   }
   assert.deepEqual(ready({x:{notes:"• تحسينات موثّقة.",sample:true,url:"test",revision:2,result:"verified"}}),{});
+});
+
+import {feedDigest} from "./worker.mjs";
+test("a rename on an unchanged release invalidates the feed fingerprint",async()=>{
+  const c=catalog["Cyanide Terminus"];
+  const x={bundleIdentifier:c.bundle,name:"Old",versions:[{version:"1.0"}]};
+  const digest=()=>feedDigest({apps:[x]},c);
+  const before=await digest();
+  x.name="New";
+  assert.notEqual(await digest(),before);
+  x.bundleIdentifier="different";
+  await assert.rejects(digest(),/identity/);
 });

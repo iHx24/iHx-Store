@@ -82,7 +82,7 @@ export function pending(records,source,status) {
   for (const [name,c] of apps) {
     const item = records[name];
     if (!item) continue;
-    const v = source.apps.find(x=>x.bundleIdentifier===c.bundle && x.name===name)?.versions[0];
+    const v = source.apps.find(x=>x.bundleIdentifier===c.bundle)?.versions[0];
     if (!v) throw Error("unknown catalog");
     if (name==="LCSign" ? status.markers.LCSign!==item.key :
       v.sha256!==item.sha || v.size!==item.size || v.downloadURL!==item.url) out.push(name);
@@ -93,6 +93,49 @@ export function pending(records,source,status) {
 function reason(e) {
   return /^(HTTP [0-9]{3}|channel|no-etag|no-date|no-size|asset|size|publisher|repository|tag|source|unknown catalog)$/.test(e.message)
     ? e.message : ["AbortError","TimeoutError","TypeError","SyntaxError","RangeError"].includes(e.name)?e.name:"other";
+}
+
+const appKey=a=>apps.find(([,c])=>c.bundle===a.bundleIdentifier)?.[0];
+
+// Same ordered fields as dual.overlay. Ignore unrelated apps and old versions.
+export async function feedDigest(doc,c){
+  const list=doc.apps.filter(x=>x.bundleIdentifier===c.bundle);
+  if(list.length!==1)throw Error("identity");
+  const x=list[0],w=x.versions?.[0]??x;
+  const data=JSON.stringify([x.name,x.developerName,x.iconURL,x.tintColor,x.headerURL,
+    x.screenshotURLs,x.screenshots,x.subtitle,x.localizedDescription,w.version,w.buildVersion,
+    w.downloadURL,w.size,w.sha256,w.minOSVersion,w.maxOSVersion,w.localizedDescription]);
+  return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(data))),
+    b=>b.toString(16).padStart(2,"0")).join("");
+}
+
+async function observeFeeds(state,env){
+  const cache=state.feedCache||={};
+  const changed={},errors={},seen=[];
+  const feeds=apps.filter(([,c])=>c.provider==="github"&&c.feed!==null);
+  for(let i=0;i<feeds.length;i+=4){
+    await Promise.all(feeds.slice(i,i+4).map(async ([n,c])=>{
+      const base=raw+c.repo+"/";
+      const url=c.feed??base+"main/source.json";
+      try {
+        if(!url.startsWith(base)&&url!=="https://sidestore.io/apps-v2.json/") throw Error("feed");
+        const old=cache[n]?.url===url?cache[n]:null;
+        const r=await query(url,{}, {},old?.etag);
+        if(r.status!==304){
+          const body=await r.arrayBuffer();
+          if(body.byteLength>limit)throw Error("size");
+          const digest=await feedDigest(JSON.parse(new TextDecoder().decode(body)),c);
+          cache[n]={url,digest,etag:r.headers.get("etag")};
+        }
+        seen.push(n);
+        if(cache[n].digest!==report.feeds?.[n]?.digest)changed[n]=cache[n].digest;
+      } catch(e){
+        if(c.feed||cache[n])errors[n]=reason(e);
+      }
+    }));
+  }
+  state.feeds={checked:seen.sort(),errors,changed:Object.keys(changed).sort()};
+  return changed;
 }
 
 export async function cycle(state,env,now) {
@@ -115,19 +158,20 @@ export async function cycle(state,env,now) {
   // Workers Builds publishes both files atomically with the production branch.
   const s=approved, d=report;
   if (s.identifier!=="io.github.ihx24.ihxstore" || s.apps.length!==apps.length ||
-      !apps.every(([n,c])=>s.apps.some(a=>a.name===n && a.bundleIdentifier===c.bundle &&
+      !apps.every(([n,c])=>s.apps.some(a=>a.bundleIdentifier===c.bundle &&
         /^[a-f0-9]{64}$/.test(a.versions[0].sha256)))) throw Error("source");
 
-  state.pending=pending(records,s,d);
+  const changed=await observeFeeds(state,env);
+  state.pending=[...new Set([...pending(records,s,d),...Object.keys(changed).sort()])];
   // A previously paused release must get a fresh attempt after the policy change.
-  const key=state.pending.map(n=>d.issues[n]==="permission change" ? "retry:"+records[n].key : records[n].key).join(",");
+  const key=state.pending.map(n=>changed[n] ? n+":"+changed[n]+":"+records[n]?.key : d.issues[n]==="permission change" ? "retry:"+records[n].key : records[n].key).join(",");
   if (!key) {state.attempts=0;state.key="";return;}
   if (key!==state.key) {state.attempts=0;state.key=key;state.next=0;}
   if (state.next>now || (state.sent && now-state.sent<180000)) return;
   const path=api+repo+"/actions/workflows/sync.yml/";
   const runs=await (await query(path+"runs?branch=main&per_page=5",env)).json();
   if (runs.workflow_runs.some(x=>x.status!=="completed")) return;
-  const paused=state.pending.every(n=>["bundle mismatch","reused version","older release","version review"].includes(d.issues[n]));
+  const paused=!Object.keys(changed).length && state.pending.every(n=>["bundle mismatch","reused version","older release","version review"].includes(d.issues[n]));
   if (paused && state.attempts) return;
   if (state.attempts>=4) return; // next full scheduled reconciliation still runs
   await query(path+"dispatches",env,{method:"POST",body:JSON.stringify({ref:"main"})});
@@ -158,7 +202,7 @@ export async function tick(storage,env,now=Date.now(),scheduled=now) {
     state.retry=e.retry || now+55000;
     throw Error("monitor cycle failed");
   } finally {
-    state.history=[{scheduled,started:now,finished:Date.now(),result,successful:state.checked===now?apps.length-state.failed.length:0},...(state.history||[])].slice(0,30);
+    state.history=[{scheduled,started:now,finished:Date.now(),result,feeds:state.checked===now?state.feeds?.checked.length:0,successful:state.checked===now?apps.length-state.failed.length:0},...(state.history||[])].slice(0,30);
     await storage.transaction(async tx=>{
       if(await tx.get("lease")!==now+90000) return;
       await tx.put("monitor",state);
@@ -176,10 +220,10 @@ export async function serve(req,storage) {
     return Response.json(ready(jobs),{headers});
   }
   if(path==="/status") {
-    const {checked,failed,failures,problem,pending,sent,error,retry,history}=await storage.get("monitor")||{};
+    const {checked,failed,failures,problem,pending,sent,error,retry,history,feeds}=await storage.get("monitor")||{};
     const drafts=await storage.get("writing")||{};
     const editor=Object.fromEntries(Object.entries(drafts).map(([n,j])=>[n,[j.result,j.attempts,j.notes?.length||0]]));
-    return Response.json({editor,checked,failed,failures,problem,pending,sent,error,retry,history},{headers});
+    return Response.json({editor,checked,failed,failures,problem,pending,sent,error,retry,history,feeds},{headers});
   }
   if(path!=="/source.json") return new Response(null,{status:404});
   return Response.json(approved,{headers});
@@ -195,7 +239,7 @@ export async function edit(storage,env,now=Date.now()){
   const jobs=await storage.get("writing")||{};
   const candidates=[];
   for(const a of approved.apps){
-    const n=a.name, v=a.versions[0], c=catalog[n], record=state.records[n];
+    const n=appKey(a), v=a.versions[0], c=catalog[n], record=state.records[n];
     if(!record||c.provider!=="github"||state.failed?.includes(n))continue;
     const fresh=record.sha!==v.sha256;
     if(!fresh&&v.localizedDescription!==placeholder)continue;
@@ -247,8 +291,8 @@ export async function followUp(storage,env,now=Date.now()){
   const state=await storage.get("monitor");
   if(!state||state.pending?.length||state.error)return;
   const drafts=ready(await storage.get("writing")||{});
-  const ids=needs.filter(a=>drafts[a.name]?.sha===a.versions[0].sha256&&
-    drafts[a.name].url===a.versions[0].downloadURL).map(a=>a.versions[0].sha256).join(",");
+  const ids=needs.filter(a=>drafts[appKey(a)]?.sha===a.versions[0].sha256&&
+    drafts[appKey(a)].url===a.versions[0].downloadURL).map(a=>a.versions[0].sha256).join(",");
   if(!ids)return;
   const last=await storage.get("delivery");
   const attempts=last?.ids===ids?last.attempts:0;

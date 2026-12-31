@@ -42,12 +42,15 @@ def initial(c):
     return "لا تتوفر ملاحظات موثّقة لهذا الإصدار في مصدر التنزيل." if c["provider"] == "publisher" else PENDING
 
 
+import dual
+
+
 def fill(apps):
     # Copy on write: the baseline may share objects with the sync result.
     out = []
     for a in apps:
         v = a["versions"][0]
-        draft = DRAFTS.get(a["name"])
+        draft = DRAFTS.get(dual.key(a))
         if (v["localizedDescription"] == PENDING and isinstance(draft, dict)
                 and draft.get("sha") == v["sha256"] and draft.get("url") == v["downloadURL"]
                 and safe(draft.get("notes")) and a["subtitle"] not in draft["notes"]):
