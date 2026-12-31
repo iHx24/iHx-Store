@@ -302,6 +302,17 @@
       "subtitle": "تخصيص مظهر النظام في نسخة تجريبية",
       "versions": [
         {
+          "version": "2.0.13",
+          "buildVersion": "2000013",
+          "marketingVersion": "beta-11 (2.0.13)",
+          "date": "2026-12-31T21:05:53Z",
+          "downloadURL": "https://github.com/kolbicz/Cyanide-terminus/releases/download/beta-11/Cyanide-2.0.13-beta11.ipa",
+          "size": 8439070,
+          "sha256": "3c4c3ba8dadf483a9a5e65798b5eddae4c1ae73933a0aa385630f45ee77a5c1c",
+          "minOSVersion": "17.0",
+          "localizedDescription": "ملاحظات هذا الإصدار قيد المراجعة."
+        },
+        {
           "version": "2.0.12",
           "buildVersion": "2000012",
           "date": "2026-12-31T14:34:40Z",
@@ -441,6 +452,17 @@
       "subtitle": "معلومات إضافية في شريط الحالة ونوافذ عائمة",
       "versions": [
         {
+          "version": "2.3.1",
+          "buildVersion": "1",
+          "marketingVersion": "2.3.1",
+          "date": "2026-12-31T21:05:03Z",
+          "downloadURL": "https://github.com/34306/jinsb/releases/download/2.3.1/jinsb.ipa",
+          "size": 3764559,
+          "sha256": "2a17926ee7d2765be0044a89aaf2a7c5c8a2c1707bfa80bb1f8003ee9cb58687",
+          "minOSVersion": "26.5",
+          "localizedDescription": "• أُصلح عطل لوحة المفاتيح الذي كان يُظهر رسائل “The keyboard could not be prepared” أو “no usable the app thread”، الآن تُظهر المظهر الصحيح.\n• تم اختبار الإصلاح على iPhone Duo بنظام iOS 27.1، ولا يزال يعمل على الأجهزة المتأثرة."
+        },
+        {
           "version": "2.3.0",
           "buildVersion": "1",
           "marketingVersion": "2.3.0",
@@ -470,17 +492,6 @@
           "downloadURL": "https://github.com/34306/jinsb/releases/download/2.2.1/jinsb.ipa",
           "size": 3713937,
           "sha256": "5567bb25dd0371d971c6398a1cff9c567191d6ebebb186d85a0535afbe821d78",
-          "minOSVersion": "26.5",
-          "localizedDescription": "ملاحظات هذا الإصدار قيد المراجعة."
-        },
-        {
-          "version": "2.2",
-          "buildVersion": "1",
-          "marketingVersion": "2.2",
-          "date": "2026-12-31T13:26:16Z",
-          "downloadURL": "https://github.com/34306/jinsb/releases/download/2.2/jinsb.ipa",
-          "size": 3708668,
-          "sha256": "476134c6130714fc809fb41410624ae48f7eb98613f17fa9e6eef956a57a2718",
           "minOSVersion": "26.5",
           "localizedDescription": "ملاحظات هذا الإصدار قيد المراجعة."
         }
