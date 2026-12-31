@@ -251,7 +251,9 @@ class Checks(unittest.TestCase):
         }
         item = {
             "digest": "sha256:" + "1" * 64,
-            "created_at": "2099-02-03T00:00:00Z",
+            "created_at": (
+                m.date(self.lcv["date"]) + m.dt.timedelta(seconds=1)
+            ).isoformat(),
             "browser_download_url": self.lcv["downloadURL"],
             "size": 100,
         }
@@ -305,7 +307,9 @@ class Checks(unittest.TestCase):
                 self.a["name"],
                 {
                     "digest": "sha256:" + "0" * 64,
-                    "created_at": "2099-02-03T00:00:00Z",
+                    "created_at": (
+                        m.date(self.v["date"]) + m.dt.timedelta(seconds=1)
+                    ).isoformat(),
                 },
                 "v99",
                 self.a,
@@ -421,7 +425,10 @@ class Checks(unittest.TestCase):
         ):
             for row in self.d["records"].values():
                 if row["kind"] in ("candidate", "last-confirmed"):
-                    row["kind"] = "announcement"
+                    row["kind"] = (
+                        "code" if row["kind"] == "candidate" else "announcement"
+                    )
+            self.d["manifest"] = m.manifest(self.s, self.d["records"])
             for n in set(m.store()) - set(self.d["published"]):
                 self.d["issues"][n] = "pending review"
             m.run()
@@ -438,6 +445,49 @@ class Checks(unittest.TestCase):
         with patch.dict(os.environ, env), patch.object(m, "write") as writer:
             m.gate()
             self.assertEqual(writer.call_count, 2)
+
+    def test_metadata_only(self):
+        self.d["history"] = (
+            [
+                {
+                    "date": self.d["changed"],
+                    "issues": list(self.d["issues"]),
+                    "reasons": self.d["issues"],
+                }
+            ]
+            + self.d["history"]
+        )[:12]
+        key = self.a["name"]
+        with patch.dict(m.CAT[key], {"ar": "عنوان تجريبي"}):
+            self.s["apps"][0] = m.present(
+                key, self.a["versions"], self.a["appPermissions"]
+            )
+            self.d["manifest"] = m.manifest(self.s, self.d["records"])
+            self.transfer()
+
+    def test_gate_transition(self):
+        self.d["history"] = (
+            [
+                {
+                    "date": self.d["changed"],
+                    "issues": list(self.d["issues"]),
+                    "reasons": self.d["issues"],
+                }
+            ]
+            + self.d["history"]
+        )[:12]
+        self.lcv.update(
+            version="99999",
+            buildVersion="99999",
+            marketingVersion="99999",
+            date=(m.date(self.lcv["date"]) + m.dt.timedelta(seconds=1)).isoformat(),
+            sha256="a" * 64,
+        )
+        self.d["manifest"] = m.manifest(self.s, self.d["records"])
+        self.transfer()
+        self.lcv["version"] = "0"
+        self.d["manifest"] = m.manifest(self.s, self.d["records"])
+        self.assertRaises(ValueError, self.transfer)
 
     def test_gate_bad_history(self):
         self.d["history"] = []
@@ -482,6 +532,13 @@ class Checks(unittest.TestCase):
         self.assertNotIn("Check publishers", publish)
         self.assertIn("sync.py gate", publish)
         self.assertNotIn("git push --force", publish)
+
+
+def load_tests(loader, suite, pattern):
+    import test_quality
+
+    suite.addTests(loader.loadTestsFromModule(test_quality))
+    return suite
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""iHx-Store 2.1 • Read published metadata. Never run downloaded packages."""
+"""iHx-Store 2.2 • Read published metadata. Never run downloaded packages."""
 
 import datetime as dt
 import hashlib
@@ -21,8 +21,8 @@ RAW = "https://raw.githubusercontent.com/"
 SITE = "https://ihx24.github.io/iHx-Store/"
 API = "https://api.github.com/repos/"
 OUT = Path("docs")
-VERSION = "2.1.0"
-SCHEMA = 1
+VERSION = "2.2.0"
+SCHEMA = 2
 METRICS = {"calls": 0, "packages": 0, "bytes": 0}
 LC_LINK_HASH = "726f334872005d5a91c3f5e8eae5705fbb765d5d64d3c7e6109cd8201cfe0e48"
 ID = "io.github.ihx24.ihxstore"
@@ -55,9 +55,15 @@ def store():
     return {k: v for k, v in CAT.items() if v["section"] == "store"}
 
 
-def config():
+def config(approved=None):
     ids = set()
-    for c in CAT.values():
+    for name, c in CAT.items():
+        if (
+            approved is not None
+            and name not in approved
+            and c.get("section") == "store"
+        ):
+            continue
         require(
             c["provider"]
             in {
@@ -289,6 +295,10 @@ def present(name, versions, perms):
 def date(s):
     d = dt.datetime.fromisoformat(s)
     require(d.tzinfo is not None, "timezone")
+    require(
+        2000 <= d.year and d <= dt.datetime.now(dt.UTC) + dt.timedelta(minutes=5),
+        "date range",
+    )
     return d
 
 
@@ -439,7 +449,7 @@ def text_ok(value):
 
 
 def validate(s, approved=None):
-    config()
+    config(approved)
     require(s["identifier"] == ID and s["name"] == "iHx-Store", "source identity")
     actual = [a["name"] for a in s["apps"]]
     expected = list(store()) if approved is None else approved
@@ -536,9 +546,13 @@ def write(file, data):
     path = OUT / file
     raw = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
     if not path.exists() or path.read_text() != raw:
-        tmp = path.with_suffix(".tmp")
-        tmp.write_text(raw)
-        tmp.replace(path)
+        with tempfile.NamedTemporaryFile(dir=OUT, delete=False) as fp:
+            tmp = Path(fp.name)
+        try:
+            tmp.write_text(raw)
+            tmp.replace(path)
+        finally:
+            tmp.unlink(missing_ok=True)
 
 
 def external(name):
@@ -596,40 +610,118 @@ def external(name):
     return row
 
 
+REASONS = {
+    "permission change",
+    "reused version",
+    "html",
+    "older release",
+    "version review",
+    "missing digest",
+    "size mismatch",
+    "digest mismatch",
+    "bundle mismatch",
+    "not stable",
+    "ambiguous asset",
+    "check failed",
+    "pending review",
+    "last-confirmed",
+    "new candidate",
+}
+KINDS = {
+    "feed": {"official"},
+    "build": {"code", "candidate"},
+    "personal": {"announcement", "last-confirmed"},
+    "label": {"tag"},
+}
+
+
+def fingerprint(row):
+    return hashlib.sha256(
+        json.dumps(row, ensure_ascii=False, separators=(",", ":")).encode()
+    ).hexdigest()
+
+
+def manifest(s, records):
+    return {
+        "header": fingerprint({k: v for k, v in s.items() if k != "apps"}),
+        "apps": {a["name"]: fingerprint(a) for a in s["apps"]},
+        "records": {n: fingerprint(r) for n, r in records.items()},
+    }
+
+
+def check_record(name, r):
+    c = CAT[name]
+    require(
+        r["section"] == c["section"]
+        and text_ok(r.get("note"))
+        and r["kind"] in KINDS[c["provider"]],
+        "record",
+    )
+    require(
+        r["value"] == "—"
+        and r["kind"] in {"tag", "candidate"}
+        or text_ok(r["value"])
+        and label(r["value"]),
+        "value",
+    )
+    for key in ("link", "page", "reference"):
+        require(r.get(key) == c.get(key), "external link")
+
+
 def validate_pair(s, status):
     require(
-        status.get("schemaVersion") == SCHEMA and status.get("version") == VERSION,
+        type(status.get("schemaVersion")) is int
+        and status["schemaVersion"] == SCHEMA
+        and re.fullmatch(r"[0-9]+[.][0-9]+[.][0-9]+", status.get("version", "")),
         "schema",
     )
     require(isinstance(status.get("published"), list), "published list")
     validate(s, approved=status["published"])
     require(set(status["records"]) == set(CAT) - set(store()), "status mismatch")
     require(
-        isinstance(status["issues"], dict) and set(status["issues"]) <= set(CAT),
+        status.get("manifest") == manifest(s, status["records"]), "snapshot mismatch"
+    )
+    require(
+        isinstance(status["issues"], dict)
+        and all(
+            text_ok(n)
+            and code in REASONS
+            and (
+                (n not in status["published"] and n not in status["records"])
+                if code == "pending review"
+                else n in CAT
+            )
+            for n, code in status["issues"].items()
+        ),
         "issues",
     )
     for name, r in status["records"].items():
-        require(
-            r["section"] == CAT[name]["section"]
-            and text_ok(r.get("value"))
-            and text_ok(r.get("kind")),
-            "record",
-        )
-        for key in ("link", "page", "reference"):
-            require(r.get(key) == CAT[name].get(key), "external link")
+        check_record(name, r)
+        if r["kind"] in ("candidate", "last-confirmed"):
+            require(name in status["issues"], "missing warning")
     date(status["changed"])
     require(
         isinstance(status.get("history"), list) and len(status["history"]) <= 12,
         "history",
     )
+    last = date(status["changed"])
     for row in status["history"]:
-        date(row["date"])
+        require(date(row["date"]) <= last, "history order")
+        last = date(row["date"])
+        if "reasons" in row:
+            require(
+                set(row["reasons"]) == set(row["issues"])
+                and set(row["reasons"].values()) <= REASONS,
+                "history codes",
+            )
         require(
             isinstance(row["issues"], list) and all(map(text_ok, row["issues"])),
             "history issues",
         )
     require(
         isinstance(status["markers"], dict)
+        and set(status["markers"])
+        == {n for n in status["published"] if CAT[n]["provider"] == "publisher"}
         and all(re.fullmatch("[a-f0-9]{64}", v) for v in status["markers"].values()),
         "markers",
     )
@@ -637,7 +729,6 @@ def validate_pair(s, status):
 
 
 def run(seed=None):
-    config()
     old = read(OUT / "source.json")
     prev = read(OUT / "status.json")
     validate_pair(old, prev)
@@ -660,11 +751,16 @@ def run(seed=None):
                 continue
             try:
                 if c["provider"] == "publisher":
-                    app, markers[name] = publisher(
+                    app, marker = publisher(
                         name, previous, prev.get("markers", {}).get(name), seed
                     )
                 else:
                     app = package(name, *asset(c, release(c)), previous)
+                if app != previous:
+                    require(app["name"] == name, "identity")
+                    validate(source([app]), approved=[name])
+                if c["provider"] == "publisher":
+                    markers[name] = marker
                 apps.append(app)
             except Exception as e:  # noqa: BLE001 — isolate one publisher, keep the validated record
                 reason = (
@@ -691,11 +787,10 @@ def run(seed=None):
         for name, j in jobs.items():
             try:
                 row = j.result()
+                check_record(name, row)
                 if row["kind"] == "last-confirmed":
                     issues[name] = "last-confirmed"
-                    prior = prev.get("records", {}).get(name, {})
-                    if prior.get("value"):
-                        row["value"] = prior["value"]
+                    row["value"] = prev["records"][name]["value"]
                 if row["kind"] == "candidate":
                     issues[name] = "new candidate"
             except (
@@ -709,19 +804,13 @@ def run(seed=None):
                 UnicodeError,
             ):
                 issues[name] = "check failed"
-                row = prev.get("records", {}).get(
-                    name,
-                    {
-                        "section": CAT[name]["section"],
-                        "value": "—",
-                        "kind": "unavailable",
-                    },
-                )
+                row = prev["records"][name]
             records[name] = row
     s = source(apps)
     validate(s, approved=prev["published"])
     data = {
         "schemaVersion": SCHEMA,
+        "manifest": manifest(s, records),
         "published": prev["published"],
         "version": VERSION,
         "records": records,
@@ -734,19 +823,15 @@ def run(seed=None):
         return
     data["changed"] = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
     data["history"] = (
-        (
-            [
-                {
-                    "date": prev["changed"],
-                    "reasons": prev["issues"],
-                    "issues": [k for k in prev["issues"] if k in CAT],
-                }
-            ]
-            + prev.get("history", [])
-        )[:12]
-        if prev.get("version") == VERSION
-        else []
-    )
+        [
+            {
+                "date": prev["changed"],
+                "reasons": prev["issues"],
+                "issues": [k for k in prev["issues"]],
+            }
+        ]
+        + prev.get("history", [])
+    )[:12]
     validate_pair(s, data)
     write("source.json", s)
     write("status.json", data)
@@ -771,6 +856,7 @@ def gate():
     require(
         d["published"] == prior["published"] and set(d) == set(prior), "snapshot drift"
     )
+    require(d["version"] == VERSION, "release mismatch")
     require(date(d["changed"]) >= date(prior["changed"]), "stale status")
     require(
         set(d["markers"]) == set(prior["markers"])
@@ -849,12 +935,13 @@ def verify():
     raise ValueError("Remote verification failed")
 
 
-if __name__ == "__main__":
+def main():
     if sys.argv[1:] == ["gate"]:
         gate()
     elif sys.argv[1:] == ["verify"]:
         verify()
     else:
+        require(not sys.argv[1:], "unknown command")
         start = time.monotonic()
         run()
         report = read(OUT / "status.json")
@@ -867,3 +954,7 @@ if __name__ == "__main__":
         if os.getenv("GITHUB_STEP_SUMMARY"):
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as report_file:
                 print(line, file=report_file)
+
+
+if __name__ == "__main__":
+    main()

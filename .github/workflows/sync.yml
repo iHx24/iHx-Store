@@ -4,7 +4,7 @@ on:
     - cron: '15 5,17 * * *'
   workflow_dispatch:
   push:
-    paths: ['sync.py', 'tests.py', 'catalog.json', '.github/workflows/sync.yml']
+    paths: ['sync.py', 'tests.py', 'test_quality.py', 'ui.cjs', 'docs/index.html', 'docs/icons22.webp', 'docs/source.json', 'docs/status.json', 'catalog.json', '.github/workflows/sync.yml']
 permissions:
   contents: read
 concurrency:
@@ -23,8 +23,32 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
-      - name: Run checks
+      - name: Offline acceptance
+        if: github.event_name != 'push'
         run: python3 tests.py
+      - name: Coverage and browser regression checks
+        if: github.event_name == 'push'
+        run: |
+          set -eu
+          python3 -m venv "$RUNNER_TEMP/qa"
+          source "$RUNNER_TEMP/qa/bin/activate"
+          pip install --disable-pip-version-check --only-binary=:all: --no-deps coverage==7.18.1
+          coverage run --branch tests.py
+          coverage json -o "$RUNNER_TEMP/report.json" sync.py
+          python3 - "$RUNNER_TEMP/report.json" <<'PYTHON'
+          import json, sys
+          f = json.load(open(sys.argv[1]))["files"]["sync.py"]
+          for key in ("percent_statements_covered", "percent_branches_covered"):
+              print(key, f["summary"][key])
+              if f["summary"][key] < 95:
+                  sys.exit("Coverage below 95%")
+          for name in ("validate", "validate_pair", "manifest", "gate", "write", "verify", "inspect_ipa", "request", "sha"):
+              result = f["functions"][name]
+              if result["missing_lines"] or result["missing_branches"]:
+                  sys.exit("Incomplete coverage for " + name)
+          PYTHON
+          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-fund --no-audit playwright-core@1.61.1
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" CHROME="$(command -v google-chrome)" node ui.cjs
       - name: Check publishers
         if: github.event_name != 'push'
         run: python3 sync.py

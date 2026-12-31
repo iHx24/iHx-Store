@@ -1,146 +1,1160 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#07131f">
-<title>iHx-Store · الإصدارات والمصادر</title><link rel="icon" href="icon.png">
-<style>
-:root{color-scheme:dark;--a:#63f5d3;--b:#a8bed1;--line:#21364a;--bg:#07111e}
-*{box-sizing:border-box}body{background:radial-gradient(ellipse at 5% 0,#0f2742 0,transparent 44%),var(--bg);font:16px/1.65 system-ui,sans-serif;color:#f1f7ff;max-width:1130px;margin:auto;padding:0 5% 40px;min-height:100vh}
-header,nav,.bar,footer,.line,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header{padding:24px 0}header b{font-size:23px;letter-spacing:-.8px}header img{width:42px;margin-right:10px;border-radius:12px;vertical-align:middle}
-a{color:var(--a);text-decoration:none}a:hover{text-decoration:underline}header a,footer,small,.hint{font-size:14px}p{margin:0}small,.hint,footer,summary{color:var(--b)}section{border-radius:26px;border:1px solid #244361;overflow:hidden;background:#102338;display:grid;grid-template-columns:1.2fr 1fr;align-items:stretch}
-.intro{padding:30px 34px}.art{background:linear-gradient(to left,#102338,transparent 26%),url(banner.png) center / cover}
-h1{font-size:clamp(25px,3.6vw,38px);line-height:1.4;margin:6px 0 9px;letter-spacing:-.6px}.minor{font-size:12px;color:var(--a);letter-spacing:1.2px}
-.buttons{justify-content:flex-start;gap:8px;margin-top:21px}button,.add,input{background:#12283c;color:inherit;font:inherit;border-radius:11px;border:1px solid #36526a;padding:9px 15px;cursor:pointer}button:hover,.add:hover,button[aria-pressed=true]{color:var(--a);border-color:var(--a);text-decoration:none}
-.add{background:var(--a);color:#061d21;font-weight:700;border-color:var(--a)}.add:hover{background:#a9ffeb;color:#061d21}
-summary{cursor:pointer;font-size:14px;padding:8px 0}#feed{display:block;word-break:break-all;user-select:all;margin-bottom:6px}
-.line{padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:22px;font-size:14px;color:var(--b)}.line span{font-variant-numeric:tabular-nums}
-nav{gap:4px;justify-content:flex-start}nav button{font-size:15px;background:transparent;border-color:transparent;padding:7px 12px}nav button[aria-pressed=true]{background:#123339;border-color:transparent}
-input{width:194px;font-size:15px;cursor:text;background:#0a1929}.hint{margin:16px 0}
-article{padding:18px 0;display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:15px;align-items:center;border-bottom:1px solid var(--line)}
-.tile,article img{width:54px;height:54px;border-radius:15px;background:#162f48;display:grid;place-items:center;font-weight:650;color:#c1d8e9}
-strong{font-size:18px;direction:ltr;text-align:right;display:block;overflow-wrap:anywhere}article small{display:block}article a{font-size:14px}em{direction:ltr;text-align:center;display:block;font:550 15px system-ui;color:var(--a)}.meta{text-align:center}article summary{padding:4px 0}article code{display:block;max-width:100%;word-break:break-all;font-size:12px;color:var(--b);user-select:all}article details p{font-size:14px;margin:5px 0}.warn{color:#ffc986}footer{margin:28px 0}#logs p{padding:5px 0}
-@media(max-width:820px){.bar input{width:100%}nav{width:100%}nav button{flex:auto;padding:8px 5px}section{grid-template-columns:1fr}.art{display:none}.intro{background:radial-gradient(circle at top left,#144b61,transparent 65%);padding:23px}header a{font-size:13px}.line{gap:3px}}
-@media(max-width:500px){header b{font-size:19px}header img{width:34px;margin-right:7px}header{gap:4px;padding:18px 0}article{grid-template-columns:44px 1fr;gap:10px;align-items:start}article img,.tile{width:44px;height:44px}.meta{grid-column:2;text-align:right;display:flex;gap:10px;flex-wrap:wrap;align-items:center}nav button{font-size:13px}.buttons>*{font-size:14px;padding:9px 12px}strong{font-size:17px}.hint,small{font-size:13px}header a{font-size:12px}}
-[hidden]{display:none!important}
-body{overflow-wrap:anywhere}article,article>div,.intro{min-width:0}
-article img{object-fit:contain}article small,.hint{line-height:1.85}
-#health{background:#0e2032;border:1px solid var(--line);border-radius:17px;padding:14px 17px;margin:0 0 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-#state{font-weight:700}#state::before{content:"";display:inline-block;border-radius:100%;width:9px;height:9px;background:currentColor;margin-left:9px}
-.good{color:var(--a)}#metric{font-variant-numeric:tabular-nums}
-#notices p{padding:0 0 14px}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:3px}
-article code{direction:ltr;text-align:left}article details{max-width:100%}
-@media(max-width:500px){article{grid-template-columns:44px minmax(0,1fr)}.buttons{align-items:stretch}.buttons>*{flex:auto;text-align:center}#health{gap:4px}.line{align-items:flex-start;flex-direction:column}}
-</style></head>
-<body>
-<header><b dir="ltr"><img src="icon.png" alt="">iHx-Store <small>2.1</small></b><a href="https://github.com/iHx24/iHx-Store/actions/workflows/sync.yml">فحص يدوي عبر GitHub ↗</a></header>
-<section><div class="intro"><b class="minor" dir="ltr">ALTSTORE CLASSIC</b><h1>تطبيقاتك ومصادرها</h1><p id="stats">جارٍ قراءة السورس…</p>
-<div class="buttons"><a class="add" id="add">إضافة إلى AltStore</a><button id="copy">نسخ الرابط</button></div>
-<details id="help"><summary>الرابط وطريقة الإضافة</summary><code id="feed" dir="ltr"></code><small>في AltStore Classic افتح Sources واضغط + والصق الرابط. إذا أضفته سابقًا، حدّثه مباشرة. للفحص اليدوي اختر Run workflow من حساب يملك صلاحية الكتابة.</small></details></div><div class="art" aria-hidden="true"></div></section>
-<div class="line"><span id="last"></span><span id="clock"></span></div>
-<div id="health" role="status"><span id="state">جارٍ التحقق من الحالة…</span><small id="metric"></small></div>
-<div id="notices" class="warn" role="alert"></div>
-<div class="bar"><nav aria-label="تصنيف التطبيقات"><button data-mode="store" aria-pressed="true">المتجر</button><button data-mode="sources">المصادر</button><button data-mode="monitor">المتابعة</button><button data-mode="all">الكل</button><button data-mode="error">للمراجعة</button></nav><input id="search" type="search" placeholder="بحث في كل الأقسام" aria-label="بحث"></div>
-<p class="hint" id="info" role="status"></p><main></main>
-<details><summary>سجل التغييرات والفحوصات</summary><div id="logs"></div><a href="https://github.com/iHx24/iHx-Store/actions/workflows/sync.yml">كل عمليات التشغيل ↗</a></details>
-<p class="hint">الفحص عند ٨:١٥ صباحًا ومساءً بتوقيت الرياض. قد يتأخر التشغيل السحابي. البصمة تتحقق من تطابق الملف ولا تضمن أمانه أو نجاح التوقيع. راجع تعارض المعرّفات إذا كنت تستخدم تطبيقات أخرى بالمعرّف نفسه.</p>
-<footer><b dir="ltr">iHx-Store 2.1</b><a id="raw">السورس العام</a><a href="https://github.com/iHx24/iHx-Store">المستودع ↗</a></footer>
-<script>
-const $=s=>document.querySelector(s),url='https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/source.json';
-const add=link=>'altstore://source?url='+encodeURIComponent(link);
-$('#raw').href=url;$('#feed').textContent=url;$('#add').href=add(url);
-$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(url);$('#copy').textContent='تم النسخ'}catch{$('#help').open=true;$('#copy').textContent='انسخ الرابط أدناه'}};
-const date=t=>new Date(t).toLocaleString('ar-SA-u-ca-gregory',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Riyadh'});
-function clock(){let t=Date.now(),next=new Date(t);next.setUTCHours(5,15,0,0);while(+next<=t)next.setUTCHours(next.getUTCHours()+12);let m=Math.ceil((next-t)/60000);$('#clock').textContent='الموعد القادم بعد '+Math.floor(m/60)+' س و '+m%60+' د'}
-clock();setInterval(clock,60000);
-function el(parent,tag,txt){const x=document.createElement(tag);x.textContent=txt;parent.append(x);return x}
-async function read(url){
- const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),9000);
- try{const r=await fetch(url,{cache:'no-store',signal:ctl.signal});if(!r.ok)throw Error();return await r.json()}finally{clearTimeout(timer)}
-}
-const kinds={official:'سورس مستقل',announcement:'إعلان المطوّر','last-confirmed':'آخر إعلان موثّق',code:'إصدار الكود فقط',candidate:'قيد التحقق',tag:'وسم إصدار',unavailable:'غير متاح'};
-const explain={store:'التنزيل داخل AltStore من ناشر كل حزمة. افتح تفاصيل الملف لمراجعة الإصدار الداخلي والبصمة.',sources:'قنوات مستقلة خارج السورس العام. لا تُدخل رابط ترخيصك الشخصي هنا.',monitor:'أرقام من سجل الإصدارات العام، وقد تشمل إصدارات تجريبية. لا تتضمن ملفات للتثبيت.',all:'جميع التطبيقات والقنوات وحالة المتابعة.',error:'تُحفظ البيانات السابقة إذا تعذر فحص تحديث أو تغيّرت الصلاحيات.'};
-const errors={'pending review':'سجل جديد ينتظر المراجعة','last-confirmed':'تعذّر تأكيد الإعلان الحالي','version review':'تغيّر نمط الإصدار','size mismatch':'الحجم غير مطابق','missing digest':'البصمة غير متاحة','bundle mismatch':'المعرّف غير مطابق','ambiguous asset':'ملف الإصدار غير محدد','not stable':'إصدار غير مستقر','permission change':'تغيّرت الصلاحيات','reused version':'أعيد استخدام رقم الإصدار والبناء','digest mismatch':'البصمة غير متطابقة','older release':'إصدار أقدم','new candidate':'يحتاج مراجعة','html':'استجابة غير صالحة'};
-function statusOK(d){
- const obj=x=>x && typeof x==='object' && !Array.isArray(x);
- return obj(d) && (d.schemaVersion===1 || (d.schemaVersion===undefined && /^2[.]0[.]/.test(d.version))) &&
- obj(d.records) && obj(d.issues) && Array.isArray(d.history) && Number.isFinite(Date.parse(d.changed)) &&
- d.history.every(h=>h && Array.isArray(h.issues) && Number.isFinite(Date.parse(h.date))) &&
- Object.values(d.records).every(x=>obj(x)&&['sources','monitor'].includes(x.section)&&typeof x.value==='string');
-}
-function safeLink(v){try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password}catch{return false}}
-function drawPage([s,d]){
- const warn=t=>el($('#notices'),'p',t);
- const appsOK=s?.identifier==='io.github.ihx24.ihxstore'&&Array.isArray(s.apps)&&s.apps.length>0&&s.apps.every(a=>a?.name&&a.versions?.[0]?.downloadURL&&typeof a.name==='string'&&typeof a.versions[0].downloadURL==='string'&&safeLink(a.versions[0].downloadURL));
- const hasStatus=statusOK(d);
- if(!appsOK){warn('تعذّرت قراءة بيانات المتجر. أعد المحاولة لاحقًا.');s={apps:[]}}
- if(!hasStatus){warn('بيانات الحالة غير متاحة أو غير متوافقة. لا يمكن تأكيد اكتمال الفحص.');d={records:{},issues:{},history:[]}}
- const rows=[...s.apps.map(a=>({...a,section:'store'})),...Object.entries(d.records).map(([name,r])=>({...r,name}))];
- const unseen=Object.keys(d.issues).filter(n=>!rows.some(a=>a.name===n));
- for(const n of unseen)warn(n+' · '+(errors[d.issues[n]]||'يحتاج مراجعة'));
- const size=m=>rows.filter(r=>r.section===m).length;
- const counts={store:size('store'),sources:size('sources'),monitor:size('monitor'),all:rows.length,error:rows.filter(r=>d.issues[r.name]).length};
- const count=Object.keys(d.issues).length;
- const state=(t,ok=false)=>{$('#state').className=ok?'good':'warn';$('#state').textContent=t};
- state(!appsOK||!hasStatus?'بيانات غير مكتملة':count?'فحص جزئي · '+count+' للمراجعة':'بانتظار تأكيد آخر تشغيل');
- $('#last').textContent=hasStatus?'آخر تغيير في البيانات · '+date(d.changed):'حالة البيانات غير معروفة';
- $('#stats').textContent=[counts.store+' في المتجر',counts.sources+' مصادر مستقلة',counts.monitor+' للمتابعة'].filter((_,i)=>[counts.store,counts.sources,counts.monitor][i]).join(' · ')||'لا توجد بيانات متاحة حاليًا';
- let mode=counts.store?'store':'all';
- for(const b of document.querySelectorAll('nav button')){
-   b.hidden=!counts[b.dataset.mode]||(b.dataset.mode==='all'&&counts.all===counts.store);
-   b.setAttribute('aria-pressed',String(mode===b.dataset.mode));
- }
- $('#search').disabled=!rows.length;
- function draw(){
-  const main=$('main'),query=$('#search').value.trim().toLowerCase();main.replaceChildren();
-  $('#info').textContent=query?'نتائج البحث في كل الأقسام':explain[mode];
-  for(let a of rows){
-   let n=a.name,v=a.versions?.[0],issue=d.issues[n];
-   if(query?!n.toLowerCase().includes(query):(mode==='error'?!issue:mode!=='all'&&a.section!==mode))continue;
-   let row=el(main,'article','');
-   if(v){let img=el(row,'img','');img.alt='';img.src=a.iconURL;img.onerror=()=>{img.remove();let b=el(row,'span',n.slice(0,2));b.className='tile';row.prepend(b)}}else el(row,'span',n.slice(0,2)).className='tile';
-   let box=el(row,'div','');el(box,'strong',n);
-   if(v){el(box,'small',a.localizedDescription?.split('\n')[0]||a.subtitle);let more=el(box,'details','');el(more,'summary','تفاصيل الملف');
-    el(more,'p','الإصدار الداخلي '+v.version+' · البناء '+v.buildVersion+' · '+(v.size/1e6).toFixed(1)+' MB · iOS '+v.minOSVersion+'+');
-    el(more,'small',date(v.date)+' · SHA-256');el(more,'code',v.sha256).dir='ltr';
-    el(more,'p','الحد الأدنى من بيانات الحزمة. قد يختلف دعم جهازك، ويتطلب التثبيت توقيعًا متوافقًا.');
-    if(a.appPermissions?.entitlements?.length)el(more,'small','صلاحيات معلنة · '+a.appPermissions.entitlements.length);
-    if(n==='LCSign')el(more,'p','رابط الناشر متغيّر المحتوى. بعض الصلاحيات خاصة بالنظام وقد تتأثر بالتوقيع.');
-    el(more,'a','صفحة الناشر ↗').href=n==='LCSign'?'https://www.sign.lc/':v.downloadURL.replace('/download/','/tag/').split('/').slice(0,-1).join('/');
-   }else{
-    el(box,'small',a.note||'متابعة الإصدار فقط');
-    if(safeLink(a.link)){
-     el(box,'a','إضافة سورس المطوّر ↗').href=add(a.link);
-     el(box,'a',' · عرض السورس الرسمي ↗').href=a.link;
-    }
-    if(safeLink(a.page))el(box,'a',a.reference?' بوت المطوّر ↗':' موقع المشروع ↗').href=a.page;
-    if(safeLink(a.reference))el(box,'a',' · الإعلانات ↗').href=a.reference;
-   }
-   let meta=el(row,'div','');meta.className='meta';el(meta,'em',v?v.marketingVersion:a.value);
-   let sub=el(meta,'small',issue?errors[issue]||'تعذر التحديث':v?'ضمن السورس':kinds[a.kind]);if(issue)sub.className='warn';
-  }
-  if(!main.children.length)el(main,'p',rows.length?'لا توجد نتائج':'تعذّرت قراءة البيانات. حدّث الصفحة أو افتح السورس العام.');
- }
- $('#search').oninput=draw;
- document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$('#search').value='';document.querySelectorAll('nav button').forEach(t=>t.setAttribute('aria-pressed',t===b));draw()});draw();
- if(hasStatus)for(const h of [{date:d.changed,issues:Object.keys(d.issues),reasons:d.issues},...d.history]){
-   const labels=h.issues.map(n=>n+' · '+(errors[h.reasons?.[n]]||'تعذر التحقق'));
-   el($('#logs'),'p',date(h.date)+' · '+(labels.join('، ')||'تحديث البيانات'));
- }
- read('https://api.github.com/repos/iHx24/iHx-Store/actions/workflows/sync.yml/runs?branch=main&per_page=5').then(r=>{
-   const latest=r.workflow_runs[0];
-   if(!latest)throw Error();
-   if(latest.status!=='completed'){state(latest.status==='queued'?'بانتظار التشغيل':'الفحص جارٍ');return}
-   const duration=Math.max(0,Math.round((Date.parse(latest.updated_at)-Date.parse(latest.run_started_at||latest.created_at))/1000));
-   $('#metric').textContent='مدة آخر تشغيل · '+duration+' ث';
-   if(latest.conclusion!=='success'){state(latest.conclusion==='cancelled'?'أُلغي آخر تشغيل':'تعثّر آخر تشغيل');return}
-   if(!hasStatus||!appsOK)return;
-   if(Date.parse(latest.updated_at)<Date.parse(d.changed)){state('بانتظار فحص البيانات الجديدة');return}
-   if(Date.now()-Date.parse(latest.updated_at)>14*3600000){state('تأخر الفحص · راجع سجل التشغيل');return}
-   if(!count)state(latest.event==='push'?'نجح التحقق من النشر':'اكتمل الفحص دون ملاحظات',true);
-   $('#last').textContent='آخر تشغيل ناجح · '+date(latest.updated_at);
- }).catch(()=>{$('#metric').textContent='سجل التشغيل غير متاح';if(hasStatus&&appsOK&&!count)state('تعذّر تأكيد آخر تشغيل')});
-}
-Promise.allSettled(['source','status'].map(x=>read(url.replace('source.json',x+'.json'))))
- .then(results=>drawPage(results.map(r=>r.value)))
- .catch(()=>{$('#state').textContent='تعذّر عرض البيانات';$('#stats').textContent='أعد المحاولة لاحقًا'});
-</script></body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07131f" />
+    <title>iHx-Store · الإصدارات والمصادر</title>
+    <link rel="icon" href="icon.png" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --a: #63f5d3;
+        --b: #a8bed1;
+        --line: #21364a;
+        --bg: #07111e;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background:
+          radial-gradient(ellipse at 5% 0, #0f2742 0, transparent 44%),
+          var(--bg);
+        font:
+          16px/1.65 system-ui,
+          sans-serif;
+        color: #f1f7ff;
+        max-width: 1130px;
+        margin: auto;
+        padding: 0 5% 40px;
+        min-height: 100vh;
+      }
+      header,
+      nav,
+      .bar,
+      footer,
+      .line,
+      .buttons {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header {
+        padding: 24px 0;
+      }
+      header b {
+        font-size: 23px;
+        letter-spacing: -0.8px;
+      }
+      header img {
+        width: 42px;
+        margin-right: 10px;
+        border-radius: 12px;
+        vertical-align: middle;
+      }
+      a {
+        color: var(--a);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      header a,
+      footer,
+      small,
+      .hint {
+        font-size: 14px;
+      }
+      p {
+        margin: 0;
+      }
+      small,
+      .hint,
+      footer,
+      summary {
+        color: var(--b);
+      }
+      section {
+        border-radius: 26px;
+        border: 1px solid #244361;
+        overflow: hidden;
+        background: #102338;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        align-items: stretch;
+      }
+      .intro {
+        padding: 30px 34px;
+      }
+      .art {
+        background:
+          linear-gradient(to left, #102338, transparent 26%),
+          url(banner.png) center / cover;
+      }
+      h1 {
+        font-size: clamp(25px, 3.6vw, 38px);
+        line-height: 1.4;
+        margin: 6px 0 9px;
+        letter-spacing: -0.6px;
+      }
+      .minor {
+        font-size: 12px;
+        color: var(--a);
+        letter-spacing: 1.2px;
+      }
+      .buttons {
+        justify-content: flex-start;
+        gap: 8px;
+        margin-top: 21px;
+      }
+      button,
+      .add,
+      input {
+        background: #12283c;
+        color: inherit;
+        font: inherit;
+        border-radius: 11px;
+        border: 1px solid #36526a;
+        padding: 9px 15px;
+        cursor: pointer;
+      }
+      button:hover,
+      .add:hover,
+      button[aria-pressed="true"] {
+        color: var(--a);
+        border-color: var(--a);
+        text-decoration: none;
+      }
+      .add {
+        background: var(--a);
+        color: #061d21;
+        font-weight: 700;
+        border-color: var(--a);
+      }
+      .add:hover {
+        background: #a9ffeb;
+        color: #061d21;
+      }
+      summary {
+        cursor: pointer;
+        font-size: 14px;
+        padding: 8px 0;
+      }
+      #feed {
+        display: block;
+        word-break: break-all;
+        user-select: all;
+        margin-bottom: 6px;
+      }
+      .line {
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 22px;
+        font-size: 14px;
+        color: var(--b);
+      }
+      .line span {
+        font-variant-numeric: tabular-nums;
+      }
+      nav {
+        gap: 4px;
+        justify-content: flex-start;
+      }
+      nav button {
+        font-size: 15px;
+        background: transparent;
+        border-color: transparent;
+        padding: 7px 12px;
+      }
+      nav button[aria-pressed="true"] {
+        background: #123339;
+        border-color: transparent;
+      }
+      input {
+        width: 194px;
+        font-size: 15px;
+        cursor: text;
+        background: #0a1929;
+      }
+      .hint {
+        margin: 16px 0;
+      }
+      article {
+        padding: 18px 0;
+        display: grid;
+        grid-template-columns: 54px minmax(0, 1fr) auto;
+        gap: 15px;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+      }
+      .tile,
+      article img {
+        width: 54px;
+        height: 54px;
+        border-radius: 15px;
+        background: #162f48;
+        display: grid;
+        place-items: center;
+        font-weight: 650;
+        color: #c1d8e9;
+      }
+      strong {
+        font-size: 18px;
+        direction: ltr;
+        text-align: right;
+        display: block;
+        overflow-wrap: anywhere;
+      }
+      article small {
+        display: block;
+      }
+      article a {
+        font-size: 14px;
+      }
+      em {
+        direction: ltr;
+        text-align: center;
+        display: block;
+        font: 550 15px system-ui;
+        color: var(--a);
+      }
+      .meta {
+        text-align: center;
+      }
+      article summary {
+        padding: 4px 0;
+      }
+      article code {
+        display: block;
+        max-width: 100%;
+        word-break: break-all;
+        font-size: 12px;
+        color: var(--b);
+        user-select: all;
+      }
+      article details p {
+        font-size: 14px;
+        margin: 5px 0;
+      }
+      .warn {
+        color: #ffc986;
+      }
+      footer {
+        margin: 28px 0;
+      }
+      #logs p {
+        padding: 5px 0;
+      }
+      @media (max-width: 820px) {
+        .bar input {
+          width: 100%;
+        }
+        nav {
+          width: 100%;
+        }
+        nav button {
+          flex: auto;
+          padding: 8px 5px;
+        }
+        section {
+          grid-template-columns: 1fr;
+        }
+        .art {
+          display: none;
+        }
+        .intro {
+          background: radial-gradient(
+            circle at top left,
+            #144b61,
+            transparent 65%
+          );
+          padding: 23px;
+        }
+        header a {
+          font-size: 13px;
+        }
+        .line {
+          gap: 3px;
+        }
+      }
+      @media (max-width: 500px) {
+        header b {
+          font-size: 19px;
+        }
+        header img {
+          width: 34px;
+          margin-right: 7px;
+        }
+        header {
+          gap: 4px;
+          padding: 18px 0;
+        }
+        article {
+          grid-template-columns: 44px 1fr;
+          gap: 10px;
+          align-items: start;
+        }
+        article img,
+        .tile {
+          width: 44px;
+          height: 44px;
+        }
+        .meta {
+          grid-column: 2;
+          text-align: right;
+          display: flex;
+          gap: 10px;
+          flex-wrap: wrap;
+          align-items: center;
+        }
+        nav button {
+          font-size: 13px;
+        }
+        .buttons > * {
+          font-size: 14px;
+          padding: 9px 12px;
+        }
+        strong {
+          font-size: 17px;
+        }
+        .hint,
+        small {
+          font-size: 13px;
+        }
+        header a {
+          font-size: 12px;
+        }
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        overflow-wrap: anywhere;
+      }
+      article,
+      article > div,
+      .intro {
+        min-width: 0;
+      }
+      article img {
+        object-fit: contain;
+      }
+      article small,
+      .hint {
+        line-height: 1.85;
+      }
+      #health {
+        background: #0e2032;
+        border: 1px solid var(--line);
+        border-radius: 17px;
+        padding: 14px 17px;
+        margin: 0 0 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      #state {
+        font-weight: 700;
+      }
+      #state::before {
+        content: "";
+        display: inline-block;
+        border-radius: 100%;
+        width: 9px;
+        height: 9px;
+        background: currentColor;
+        margin-left: 9px;
+      }
+      .good {
+        color: var(--a);
+      }
+      #metric {
+        font-variant-numeric: tabular-nums;
+      }
+      #notices p {
+        padding: 0 0 14px;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      summary:focus-visible,
+      input:focus-visible {
+        outline: 3px solid var(--a);
+        outline-offset: 3px;
+      }
+      article code {
+        direction: ltr;
+        text-align: left;
+      }
+      article details {
+        max-width: 100%;
+      }
+      @media (max-width: 500px) {
+        article {
+          grid-template-columns: 44px minmax(0, 1fr);
+        }
+        .buttons {
+          align-items: stretch;
+        }
+        .buttons > * {
+          flex: auto;
+          text-align: center;
+        }
+        #health {
+          gap: 4px;
+        }
+        .line {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+      .thumb {
+        background-image: url(icons22.webp);
+        background-size: 400% 300%;
+        background-position: var(--pos);
+        color: transparent;
+      }
+      nav button,
+      summary,
+      .buttons > * {
+        min-height: 44px;
+      }
+      summary {
+        display: list-item;
+        align-content: center;
+      }
+      input[type="search"] {
+        font-size: 16px;
+        min-height: 44px;
+      }
+      #logs p {
+        border-bottom: 1px solid var(--line);
+      }
+      article details p {
+        white-space: pre-line;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <b dir="ltr"><img src="icon.png" alt="" />iHx-Store <small>2.2</small></b
+      ><a href="https://github.com/iHx24/iHx-Store/actions/workflows/sync.yml"
+        >فحص يدوي عبر GitHub ↗</a
+      >
+    </header>
+    <section>
+      <div class="intro">
+        <b class="minor" dir="ltr">ALTSTORE CLASSIC</b>
+        <h1>تطبيقاتك ومصادرها</h1>
+        <p id="stats">جارٍ قراءة السورس…</p>
+        <div class="buttons">
+          <a class="add" id="add">إضافة إلى AltStore</a
+          ><button id="copy">نسخ الرابط</button>
+        </div>
+        <details id="help">
+          <summary>الرابط وطريقة الإضافة</summary>
+          <code id="feed" dir="ltr"></code
+          ><small
+            >في AltStore Classic افتح Sources واضغط + والصق الرابط. إذا أضفته
+            سابقًا، حدّثه مباشرة. للفحص اليدوي اختر Run workflow من حساب يملك
+            صلاحية الكتابة.</small
+          >
+        </details>
+      </div>
+      <div class="art" aria-hidden="true"></div>
+    </section>
+    <div class="line"><span id="last"></span><span id="clock"></span></div>
+    <div id="health" role="status">
+      <span id="state">جارٍ التحقق من الحالة…</span><small id="metric"></small>
+    </div>
+    <div id="notices" class="warn" role="alert"></div>
+    <div class="bar">
+      <nav aria-label="تصنيف التطبيقات">
+        <button data-mode="store" aria-pressed="true">المتجر</button
+        ><button data-mode="sources">المصادر</button
+        ><button data-mode="monitor">المتابعة</button
+        ><button data-mode="all">الكل</button
+        ><button data-mode="pending">بانتظار الاعتماد</button
+        ><button data-mode="error">للمراجعة</button>
+      </nav>
+      <input
+        id="search"
+        type="search"
+        placeholder="بحث في كل الأقسام"
+        aria-label="بحث"
+      />
+    </div>
+    <p class="hint" id="info" role="status"></p>
+    <main></main>
+    <details>
+      <summary>سجل التغييرات والفحوصات</summary>
+      <div id="logs"></div>
+      <a href="https://github.com/iHx24/iHx-Store/actions/workflows/sync.yml"
+        >كل عمليات التشغيل ↗</a
+      >
+    </details>
+    <p class="hint">
+      الفحص عند ٨:١٥ صباحًا ومساءً بتوقيت الرياض. قد يتأخر التشغيل السحابي.
+      البصمة تتحقق من تطابق الملف ولا تضمن أمانه أو نجاح التوقيع. راجع تعارض
+      المعرّفات إذا كنت تستخدم تطبيقات أخرى بالمعرّف نفسه.
+    </p>
+    <footer>
+      <b dir="ltr">iHx-Store 2.2</b><a id="raw">السورس العام</a
+      ><a href="https://github.com/iHx24/iHx-Store">المستودع ↗</a>
+    </footer>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        url =
+          "https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/source.json";
+      const add = (link) => "altstore://source?url=" + encodeURIComponent(link);
+      $("#raw").href = url;
+      $("#feed").textContent = url;
+      $("#add").href = add(url);
+      $("#copy").onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(url);
+          $("#copy").textContent = "تم النسخ";
+        } catch {
+          $("#help").open = true;
+          $("#copy").textContent = "انسخ الرابط أدناه";
+        }
+      };
+      const date = (t) =>
+        new Date(t).toLocaleString("ar-SA-u-ca-gregory", {
+          dateStyle: "medium",
+          timeStyle: "short",
+          timeZone: "Asia/Riyadh",
+        });
+      function clock() {
+        let t = Date.now(),
+          next = new Date(t);
+        next.setUTCHours(5, 15, 0, 0);
+        while (+next <= t) next.setUTCHours(next.getUTCHours() + 12);
+        let m = Math.ceil((next - t) / 60000);
+        $("#clock").textContent =
+          "الموعد القادم بعد " + Math.floor(m / 60) + " س و " + (m % 60) + " د";
+      }
+      clock();
+      setInterval(clock, 60000);
+      function el(parent, tag, txt) {
+        const x = document.createElement(tag);
+        x.textContent = txt;
+        parent.append(x);
+        return x;
+      }
+      async function read(url) {
+        const ctl = new AbortController(),
+          timer = setTimeout(() => ctl.abort(), 9000);
+        try {
+          const r = await fetch(url, { cache: "no-store", signal: ctl.signal });
+          if (!r.ok) throw Error();
+          return await r.json();
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+      const kinds = {
+        official: "سورس مستقل",
+        announcement: "إعلان المطوّر",
+        "last-confirmed": "آخر إعلان موثّق",
+        code: "إصدار الكود فقط",
+        candidate: "قيد التحقق",
+        tag: "وسم إصدار",
+        unavailable: "غير متاح",
+      };
+      const explain = {
+        pending: "سجلات تنتظر المراجعة خارج السورس المنشور.",
+        store:
+          "التنزيل داخل AltStore من ناشر كل حزمة. افتح تفاصيل الملف لمراجعة الإصدار الداخلي والبصمة.",
+        sources:
+          "قنوات مستقلة خارج السورس العام. لا تُدخل رابط ترخيصك الشخصي هنا.",
+        monitor:
+          "أرقام من سجل الإصدارات العام، وقد تشمل إصدارات تجريبية. لا تتضمن ملفات للتثبيت.",
+        all: "جميع التطبيقات والقنوات وحالة المتابعة.",
+        error: "تُحفظ البيانات السابقة إذا تعذر فحص تحديث أو تغيّرت الصلاحيات.",
+      };
+      const errors = {
+        "check failed": "تعذّر التحقق",
+        "pending review": "سجل جديد ينتظر المراجعة",
+        "last-confirmed": "تعذّر تأكيد الإعلان الحالي",
+        "version review": "تغيّر نمط الإصدار",
+        "size mismatch": "الحجم غير مطابق",
+        "missing digest": "البصمة غير متاحة",
+        "bundle mismatch": "المعرّف غير مطابق",
+        "ambiguous asset": "ملف الإصدار غير محدد",
+        "not stable": "إصدار غير مستقر",
+        "permission change": "تغيّرت الصلاحيات",
+        "reused version": "أعيد استخدام رقم الإصدار والبناء",
+        "digest mismatch": "البصمة غير متطابقة",
+        "older release": "إصدار أقدم",
+        "new candidate": "يحتاج مراجعة",
+        html: "استجابة غير صالحة",
+      };
+      const names = [
+        "BattLab",
+        "Feather",
+        "NeoFreeBird X",
+        "RXTikTok",
+        "LCSign",
+        "WQ Files",
+        "Cyanide Terminus",
+        "Samae",
+        "FilzaJailed27",
+        "Jinsb",
+        "Lara-F2",
+        "SideInstaller",
+      ];
+      const summaries = [
+        "صحة البطارية ودورات الشحن",
+        "إدارة التوقيع والمصادر",
+        "واجهة X · اخترها أو Twitter فقط",
+        "نسخة معدّلة بميزات مرخّصة",
+        "إدارة ملفات التطبيقات والتوقيع",
+        "إدارة الملفات والذاكرة المؤقتة",
+        "تخصيص النظام · تجريبي",
+        "السمات والخلفيات وشريط الحالة",
+        "مدير ملفات Filza",
+        "تطبيق من المطوّر 34306",
+        "أدوات تخصيص Lara",
+        "إدارة تثبيت SideStore",
+      ];
+      const independent = {
+        "NeoFreeBird Twitter": {
+          link: "https://raw.githubusercontent.com/NeoFreeBird/app/refs/heads/v7/resources/AltSource.json",
+        },
+        iPadn: {
+          page: "https://t.me/ipadn_bot",
+          reference: "https://t.me/s/ipadn_official",
+        },
+        LocalDevVPN: { page: "https://github.com/jkcoxson/LocalDevVPN" },
+      };
+      const obj = (x) => !!x && typeof x === "object" && !Array.isArray(x),
+        txt = (x) => typeof x === "string" && !!x.trim();
+      const timeOK = (t) =>
+        txt(t) &&
+        !Number.isNaN(Date.parse(t)) &&
+        new Date(t.slice(0, 10) + "T00:00:00Z").toJSON()?.slice(0, 10) ===
+          t.slice(0, 10) &&
+        /^20[0-9]{2}-[0-9]{2}-[0-9]{2}T.*(Z|[+-][0-9]{2}:[0-9]{2})$/.test(t) &&
+        Date.parse(t) <= Date.now() + 300000;
+      const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+      const hash = (x) => typeof x === "string" && /^[a-f0-9]{64}$/.test(x);
+      async function matches(data, want) {
+        if (!hash(want) || !window.crypto?.subtle) return false;
+        const bytes = await crypto.subtle.digest(
+          "SHA-256",
+          new TextEncoder().encode(JSON.stringify(data)),
+        );
+        return (
+          Array.from(new Uint8Array(bytes), (x) =>
+            x.toString(16).padStart(2, "0"),
+          ).join("") === want
+        );
+      }
+      function safeLink(v) {
+        try {
+          const u = new URL(v);
+          return u.protocol === "https:" && !u.username && !u.password;
+        } catch {
+          return false;
+        }
+      }
+      function validApp(a) {
+        const p = a?.appPermissions;
+        return (
+          names.includes(a?.name) &&
+          [
+            a.bundleIdentifier,
+            a.subtitle,
+            a.localizedDescription,
+            a.developerName,
+          ].every(txt) &&
+          safeLink(a.iconURL) &&
+          obj(p?.privacy) &&
+          Object.values(p.privacy).every(txt) &&
+          Array.isArray(p.entitlements) &&
+          p.entitlements.every(txt) &&
+          Array.isArray(a.versions) &&
+          a.versions.length >= 1 &&
+          a.versions.length <= 4 &&
+          a.versions.every(
+            (v, i) =>
+              obj(v) &&
+              [
+                v.version,
+                v.buildVersion,
+                v.marketingVersion,
+                v.localizedDescription,
+              ].every(txt) &&
+              hash(v.sha256) &&
+              timeOK(v.date) &&
+              (!i || Date.parse(v.date) < Date.parse(a.versions[i - 1].date)) &&
+              Number.isInteger(v.size) &&
+              v.size > 0 &&
+              v.size <= 850000000 &&
+              /^[0-9]+([.][0-9]+){0,2}$/.test(v.minOSVersion) &&
+              safeLink(v.downloadURL) &&
+              v.downloadURL.startsWith(
+                a.name === "LCSign"
+                  ? "https://res.lcsignx.com/"
+                  : "https://github.com/",
+              ),
+          )
+        );
+      }
+      function statusOK(d) {
+        let last = Date.parse(d?.changed);
+        return (
+          d?.schemaVersion === 2 &&
+          /^[0-9]+[.][0-9]+[.][0-9]+$/.test(d.version) &&
+          timeOK(d.changed) &&
+          same(d.published, names) &&
+          obj(d.records) &&
+          same(
+            Object.keys(d.records).sort(),
+            Object.keys(independent).sort(),
+          ) &&
+          obj(d.issues) &&
+          Object.entries(d.issues).every(
+            ([n, c]) =>
+              txt(n) &&
+              Object.hasOwn(errors, c) &&
+              (names.includes(n) || Object.hasOwn(independent, n)) ===
+                (c !== "pending review"),
+          ) &&
+          obj(d.markers) &&
+          same(Object.keys(d.markers), ["LCSign"]) &&
+          hash(d.markers.LCSign) &&
+          obj(d.manifest?.apps) &&
+          same(Object.keys(d.manifest.apps), names) &&
+          obj(d.manifest.records) &&
+          same(
+            Object.keys(d.manifest.records).sort(),
+            Object.keys(independent).sort(),
+          ) &&
+          Array.isArray(d.history) &&
+          d.history.length <= 12 &&
+          d.history.every((h) => {
+            if (
+              !timeOK(h?.date) ||
+              Date.parse(h.date) > last ||
+              !Array.isArray(h.issues) ||
+              !h.issues.every(txt)
+            )
+              return false;
+            last = Date.parse(h.date);
+            return (
+              !("reasons" in h) ||
+              (obj(h.reasons) &&
+                same(Object.keys(h.reasons), h.issues) &&
+                Object.values(h.reasons).every((c) => Object.hasOwn(errors, c)))
+            );
+          })
+        );
+      }
+      async function drawPage([s, d]) {
+        const warn = (t) => el($("#notices"), "p", t);
+        const valid = statusOK(d),
+          manifest = d?.schemaVersion === 2 ? d.manifest : null;
+        const { apps, ...header } = s || {},
+          list = Array.isArray(apps) ? apps : [];
+        const good = await Promise.all(
+          list.map(
+            async (a) =>
+              validApp(a) &&
+              (!manifest || (await matches(a, manifest.apps?.[a.name]))),
+          ),
+        );
+        const ids = new Set(),
+          seen = new Set();
+        const kept = list.filter(
+          (a, i) =>
+            good[i] &&
+            !seen.has(a.name) &&
+            !ids.has(a.bundleIdentifier) &&
+            seen.add(a.name) &&
+            ids.add(a.bundleIdentifier),
+        );
+        const appsOK =
+          header.identifier === "io.github.ihx24.ihxstore" &&
+          same(
+            kept.map((a) => a.name),
+            names,
+          ) &&
+          list.length === names.length &&
+          same(
+            header.featuredApps,
+            kept.map((a) => a.bundleIdentifier),
+          ) &&
+          (await matches(header, manifest?.header));
+        const records = [];
+        for (const [name, links] of Object.entries(independent)) {
+          const r = d?.records?.[name];
+          if (
+            r?.section === "sources" &&
+            txt(r.note) &&
+            txt(r.value) &&
+            Object.hasOwn(kinds, r.kind) &&
+            ["link", "page", "reference"].every((k) => r[k] === links[k]) &&
+            (!manifest || (await matches(r, manifest.records?.[name])))
+          )
+            records.push({ ...r, name });
+        }
+        const hasStatus =
+          valid &&
+          records.length === Object.keys(independent).length &&
+          records.every(
+            (r) =>
+              !["candidate", "last-confirmed"].includes(r.kind) ||
+              Object.hasOwn(d.issues, r.name),
+          );
+        if (!appsOK) {
+          warn("تعذّر تأكيد اكتمال السورس. المعروض هو ما أمكن قراءته فقط.");
+          $("#add").hidden = true;
+        }
+        if (!hasStatus)
+          warn("بيانات الحالة غير مكتملة أو غير متوافقة. لا يمكن تأكيد الفحص.");
+        if (!valid) d = { issues: {}, history: [] };
+        const rows = [
+          ...kept.map((a) => ({ ...a, section: "store" })),
+          ...records,
+        ];
+        for (const [name, code] of Object.entries(d.issues))
+          if (!rows.some((a) => a.name === name))
+            rows.push({
+              name,
+              section: "pending",
+              note: errors[code],
+              value: "—",
+            });
+        const size = (m) => rows.filter((r) => r.section === m).length;
+        const counts = {
+          pending: size("pending"),
+          store: size("store"),
+          sources: size("sources"),
+          monitor: size("monitor"),
+          all: rows.length,
+          error: rows.filter((r) => d.issues[r.name]).length,
+        };
+        const count = Object.keys(d.issues).length;
+        const state = (t, ok = false) => {
+          $("#state").className = ok ? "good" : "warn";
+          $("#state").textContent = t;
+        };
+        state(
+          !appsOK || !hasStatus
+            ? "بيانات غير مكتملة"
+            : count
+              ? "فحص جزئي · " + count + " للمراجعة"
+              : "بانتظار تأكيد آخر تشغيل",
+        );
+        $("#last").textContent = hasStatus
+          ? "آخر تغيير في البيانات · " + date(d.changed)
+          : "حالة البيانات غير معروفة";
+        $("#stats").textContent =
+          [
+            counts.store + " في المتجر",
+            counts.sources + " مصادر مستقلة",
+            counts.monitor + " للمتابعة",
+          ]
+            .filter((_, i) => [counts.store, counts.sources, counts.monitor][i])
+            .join(" · ") || "لا توجد بيانات متاحة حاليًا";
+        let mode = counts.store ? "store" : "all";
+        for (const b of document.querySelectorAll("nav button")) {
+          b.hidden =
+            !counts[b.dataset.mode] ||
+            (b.dataset.mode === "all" && counts.all === counts.store);
+          b.setAttribute("aria-pressed", String(mode === b.dataset.mode));
+        }
+        $("#search").disabled = !rows.length;
+        const main = $("main");
+        const cards = rows.map((a) => {
+          let n = a.name,
+            v = a.versions?.[0],
+            issue = Object.hasOwn(d.issues, n) ? d.issues[n] : null;
+          const row = el(main, "article", ""),
+            tile = el(row, "span", n.slice(0, 2));
+          tile.className = "tile";
+          tile.setAttribute("aria-hidden", "true");
+          const idx = names.indexOf(n);
+          if (v)
+            tile.style.setProperty(
+              "--pos",
+              ((idx % 4) * 100) / 3 + "% " + Math.floor(idx / 4) * 50 + "%",
+            );
+          let box = el(row, "div", "");
+          el(box, "strong", n);
+          if (v) {
+            el(box, "small", summaries[idx] || a.subtitle);
+            let more = el(box, "details", "");
+            el(more, "summary", "تفاصيل الملف");
+            el(more, "p", a.localizedDescription);
+            el(
+              more,
+              "p",
+              "الإصدار الداخلي " +
+                v.version +
+                " · البناء " +
+                v.buildVersion +
+                " · " +
+                (v.size / 1e6).toFixed(1) +
+                " MB · iOS " +
+                v.minOSVersion +
+                "+",
+            );
+            el(more, "small", date(v.date) + " · SHA-256");
+            el(more, "code", v.sha256).dir = "ltr";
+            el(
+              more,
+              "p",
+              "الحد الأدنى من بيانات الحزمة. قد يختلف دعم جهازك، ويتطلب التثبيت توقيعًا متوافقًا.",
+            );
+            if (a.appPermissions?.entitlements?.length)
+              el(
+                more,
+                "small",
+                "صلاحيات معلنة · " + a.appPermissions.entitlements.length,
+              );
+            if (n === "LCSign")
+              el(
+                more,
+                "p",
+                "رابط الناشر متغيّر المحتوى. بعض الصلاحيات خاصة بالنظام وقد تتأثر بالتوقيع.",
+              );
+            el(more, "a", "صفحة الناشر ↗").href =
+              n === "LCSign"
+                ? "https://www.sign.lc/"
+                : v.downloadURL
+                    .replace("/download/", "/tag/")
+                    .split("/")
+                    .slice(0, -1)
+                    .join("/");
+          } else {
+            el(box, "small", a.note || "متابعة الإصدار فقط");
+            if (safeLink(a.link)) {
+              el(box, "a", "إضافة سورس المطوّر ↗").href = add(a.link);
+              el(box, "a", " · عرض السورس الرسمي ↗").href = a.link;
+            }
+            if (safeLink(a.page))
+              el(
+                box,
+                "a",
+                a.reference ? " بوت المطوّر ↗" : " موقع المشروع ↗",
+              ).href = a.page;
+            if (safeLink(a.reference))
+              el(box, "a", " · الإعلانات ↗").href = a.reference;
+          }
+          let meta = el(row, "div", "");
+          meta.className = "meta";
+          el(meta, "em", v ? v.marketingVersion : a.value);
+          let sub = el(
+            meta,
+            "small",
+            issue
+              ? errors[issue] || "تعذر التحديث"
+              : v
+                ? "ضمن السورس"
+                : kinds[a.kind],
+          );
+          if (issue) sub.className = "warn";
+          const check = el(meta, "small", issue ? "آخر نجاح غير مؤكد" : "");
+          return { row, a, issue, check, tile, v };
+        });
+        const sprite = new Image();
+        sprite.onload = () =>
+          cards.forEach((c) => {
+            if (c.v) c.tile.classList.add("thumb");
+          });
+        sprite.src = "icons22.webp";
+        const empty = el(
+          main,
+          "p",
+          rows.length ? "لا توجد نتائج" : "تعذّرت قراءة البيانات.",
+        );
+        function draw() {
+          const query = $("#search").value.trim().toLowerCase();
+          let total = 0;
+          for (const { row, a, issue } of cards) {
+            row.hidden = query
+              ? !a.name.toLowerCase().includes(query)
+              : mode === "error"
+                ? !issue
+                : mode !== "all" && a.section !== mode;
+            if (!row.hidden) total++;
+          }
+          empty.hidden = total > 0;
+          $("#info").textContent = query
+            ? "نتائج البحث في كل الأقسام · " + total
+            : explain[mode];
+        }
+        $("#search").oninput = draw;
+        document.querySelectorAll("nav button").forEach(
+          (b) =>
+            (b.onclick = () => {
+              mode = b.dataset.mode;
+              $("#search").value = "";
+              document
+                .querySelectorAll("nav button")
+                .forEach((t) => t.setAttribute("aria-pressed", t === b));
+              draw();
+            }),
+        );
+        draw();
+        if (hasStatus)
+          for (const h of [
+            {
+              date: d.changed,
+              issues: Object.keys(d.issues),
+              reasons: d.issues,
+            },
+            ...d.history,
+          ]) {
+            const labels = h.issues.map(
+              (n) => n + " · " + (errors[h.reasons?.[n]] || "تعذر التحقق"),
+            );
+            el(
+              $("#logs"),
+              "p",
+              date(h.date) + " · " + (labels.join("، ") || "تحديث البيانات"),
+            );
+          }
+        read(
+          "https://api.github.com/repos/iHx24/iHx-Store/actions/workflows/sync.yml/runs?branch=main&per_page=30",
+        )
+          .then((r) => {
+            const runs = r.workflow_runs
+              .filter((x) =>
+                ["schedule", "workflow_dispatch", "push"].includes(x.event),
+              )
+              .sort(
+                (a, b) => Date.parse(b.created_at) - Date.parse(a.created_at),
+              );
+            const ok = (x) =>
+              x?.status === "completed" &&
+              x.conclusion === "success" &&
+              timeOK(x.updated_at);
+            for (const [key, title] of [
+              ["schedule", "مجدول"],
+              ["workflow_dispatch", "يدوي"],
+              ["push", "تحقق النشر"],
+            ]) {
+              const x = runs.find((t) => t.event === key);
+              el(
+                $("#logs"),
+                "p",
+                title +
+                  " · " +
+                  (x && timeOK(x.updated_at)
+                    ? date(x.updated_at) +
+                      " · " +
+                      (ok(x)
+                        ? "نجح"
+                        : x.status === "completed"
+                          ? "لم يكتمل بنجاح"
+                          : "قيد التشغيل")
+                    : "لا توجد نتيجة حديثة"),
+              );
+            }
+            if (!hasStatus || !appsOK) return;
+            const checks = runs.filter((x) => x.event !== "push"),
+              latest = checks[0],
+              scheduled = checks.find((x) => x.event === "schedule" && ok(x));
+            const lastGood = checks.find(
+              (x) =>
+                ok(x) &&
+                timeOK(x.created_at) &&
+                Date.parse(x.updated_at) >= Date.parse(x.created_at) &&
+                Date.parse(x.updated_at) >= Date.parse(d.changed),
+            );
+            for (const c of cards) {
+              if (!c.issue && lastGood)
+                c.check.textContent =
+                  "آخر دورة ناجحة · " + date(lastGood.updated_at);
+              if (c.issue && c.a.section !== "pending") {
+                const prior = checks.find((x) => {
+                  if (!ok(x)) return false;
+                  const at = Date.parse(x.updated_at);
+                  const h = d.history.find((h) => Date.parse(h.date) <= at);
+                  return (
+                    at < Date.parse(d.changed) &&
+                    h &&
+                    h.reasons &&
+                    !h.issues.includes(c.a.name)
+                  );
+                });
+                if (prior)
+                  c.check.textContent =
+                    "آخر دورة سليمة مسجّلة · " + date(prior.updated_at);
+              }
+            }
+            const stale =
+              !scheduled ||
+              Date.now() - Date.parse(scheduled.updated_at) > 14 * 3600000;
+            if (stale)
+              warn(
+                scheduled
+                  ? "تأخر الفحص المجدول أكثر من ١٤ ساعة"
+                  : "لا يوجد تأكيد حديث للجدولة",
+              );
+            if (!latest) {
+              state("بانتظار فحص المصادر");
+              return;
+            }
+            const start = latest.run_started_at || latest.created_at;
+            if (
+              timeOK(start) &&
+              timeOK(latest.updated_at) &&
+              Date.parse(latest.updated_at) >= Date.parse(start)
+            )
+              $("#metric").textContent =
+                "آخر فحص · " +
+                date(latest.updated_at) +
+                " · " +
+                Math.round(
+                  (Date.parse(latest.updated_at) - Date.parse(start)) / 1000,
+                ) +
+                " ث";
+            if (
+              !ok(runs[0]) ||
+              !ok(latest) ||
+              !ok(runs.find((x) => x.event === "push") || latest)
+            ) {
+              state(
+                runs[0].status !== "completed"
+                  ? "التشغيل جارٍ"
+                  : "لم ينجح آخر تشغيل أو فحص",
+              );
+              return;
+            }
+            if (stale || !ok(checks.find((x) => x.event === "schedule"))) {
+              state("تحقّق من سجل الجدولة");
+              return;
+            }
+            if (latest !== lastGood) {
+              state("بانتظار فحص البيانات الجديدة");
+              return;
+            }
+            if (!count) state("اكتمل الفحص دون ملاحظات", true);
+          })
+          .catch(() => {
+            $("#metric").textContent = "سجل التشغيل غير متاح";
+            if (hasStatus && appsOK && !count) state("تعذّر تأكيد آخر تشغيل");
+          });
+      }
+      Promise.allSettled(
+        ["source", "status"].map((x) =>
+          read(url.replace("source.json", x + ".json")),
+        ),
+      )
+        .then((results) => drawPage(results.map((r) => r.value)))
+        .catch(() => {
+          $("#state").textContent = "تعذّر عرض البيانات";
+          $("#stats").textContent = "أعد المحاولة لاحقًا";
+        });
+    </script>
+  </body>
+</html>
