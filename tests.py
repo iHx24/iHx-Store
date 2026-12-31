@@ -243,24 +243,23 @@ class Checks(unittest.TestCase):
             )
 
     def test_new_permissions(self):
-        with patch.object(
-            m,
-            "inspect_ipa",
-            return_value=(
-                {"CFBundleShortVersionString": "9000", "CFBundleVersion": "38"},
-                {"entitlements": ["new"]},
-            ),
-        ):
-            self.assertRaisesRegex(
-                ValueError,
-                "permission change",
-                m.package,
-                self.a["name"],
-                {"digest": "sha256:" + "1" * 64},
-                "v1",
-                self.a,
-                "test",
-            )
+        for perms in [
+            {"entitlements": ["new"], "privacy": {"NSCameraUsageDescription": "Scan"}},
+            {"entitlements": [], "privacy": {}},
+        ]:
+            with self.subTest(perms=perms), patch.object(
+                m, "inspect_ipa",
+                return_value=({"CFBundleShortVersionString": "9000",
+                               "CFBundleVersion": "38", "MinimumOSVersion": "16.0"}, perms),
+            ):
+                app = m.package(
+                    self.a["name"],
+                    {"digest": "sha256:" + "1" * 64, "size": 100,
+                     "created_at": (m.date(self.v["date"]) + m.dt.timedelta(seconds=1)).isoformat(),
+                     "browser_download_url": self.v["downloadURL"]},
+                    "v9000", self.a, "test",
+                )
+                self.assertEqual(app["appPermissions"], perms)
 
     def test_private_source_not_public(self):
         self.assertNotIn("/altsource?", json.dumps(self.d))
@@ -571,6 +570,10 @@ class Checks(unittest.TestCase):
             ]
             + self.d["history"]
         )[:12]
+        self.lc["appPermissions"] = {
+            "entitlements": ["example.new"],
+            "privacy": {"NSCameraUsageDescription": "Scan"},
+        }
         self.lcv.update(
             version="99999",
             buildVersion="99999",
@@ -610,9 +613,12 @@ class Checks(unittest.TestCase):
     def test_gate_snapshot(self):
         self.transfer()
 
-    def test_gate_rejects_extra_permissions(self):
+    def test_gate_rejects_rewriting_permissions_for_same_file(self):
         self.a["appPermissions"]["entitlements"].append("unknown")
-        self.assertRaises(ValueError, self.transfer)
+        self.d["manifest"] = m.manifest(self.s, self.d["records"])
+        self.d["history"] = ([{"date": self.d["changed"], "issues": list(self.d["issues"]),
+                               "reasons": self.d["issues"]}] + self.d["history"])[:12]
+        self.assertRaisesRegex(ValueError, "unchanged package", self.transfer)
 
     def test_gate_external_link(self):
         self.d["records"]["iPadn"]["page"] = "https://example.org"

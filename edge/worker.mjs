@@ -119,14 +119,15 @@ export async function cycle(state,env,now) {
         /^[a-f0-9]{64}$/.test(a.versions[0].sha256)))) throw Error("source");
 
   state.pending=pending(records,s,d);
-  const key=state.pending.map(n=>records[n].key).join(",");
+  // A previously paused release must get a fresh attempt after the policy change.
+  const key=state.pending.map(n=>d.issues[n]==="permission change" ? "retry:"+records[n].key : records[n].key).join(",");
   if (!key) {state.attempts=0;state.key="";return;}
   if (key!==state.key) {state.attempts=0;state.key=key;state.next=0;}
   if (state.next>now || (state.sent && now-state.sent<180000)) return;
   const path=api+repo+"/actions/workflows/sync.yml/";
   const runs=await (await query(path+"runs?branch=main&per_page=5",env)).json();
   if (runs.workflow_runs.some(x=>x.status!=="completed")) return;
-  const paused=state.pending.every(n=>["permission change","bundle mismatch","reused version","older release","version review"].includes(d.issues[n]));
+  const paused=state.pending.every(n=>["bundle mismatch","reused version","older release","version review"].includes(d.issues[n]));
   if (paused && state.attempts) return;
   if (state.attempts>=4) return; // next full scheduled reconciliation still runs
   await query(path+"dispatches",env,{method:"POST",body:JSON.stringify({ref:"main"})});

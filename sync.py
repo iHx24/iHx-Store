@@ -392,7 +392,6 @@ def package(name, item, tag, old=None, local=None):
             ),
             "reused version",
         )
-        require(permissions == old["appPermissions"], "permission change")
         require(date(item["created_at"]) > date(history[0]["date"]), "older release")
         guard(history[0], version, build, display, name)
     v = {
@@ -825,7 +824,6 @@ def run(seed=None):
                     if isinstance(e, ValueError)
                     and str(e)
                     in (
-                        "permission change",
                         "reused version",
                         "html",
                         "older release",
@@ -934,9 +932,12 @@ def gate():
     for old, new in zip(original["apps"], s["apps"], strict=True):
         if old == new:
             continue
-        require(old["appPermissions"] == new["appPermissions"], "permission change")
+        # Permissions describe the new package. A metadata-only edit cannot
+        # rewrite the declarations for the same binary.
+        if old["versions"][0]["sha256"] == new["versions"][0]["sha256"]:
+            require(old["appPermissions"] == new["appPermissions"], "unchanged package")
         require(
-            new == present(old["name"], new["versions"], old["appPermissions"]),
+            new == present(old["name"], new["versions"], new["appPermissions"]),
             "modified metadata",
         )
         v = new["versions"][0]

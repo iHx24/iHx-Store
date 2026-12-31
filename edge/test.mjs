@@ -66,6 +66,16 @@ test("13 sources, conditional requests, dispatch coalescing, recovery and cache"
   busy=false;
   await cycle(state,env,now+300000);assert.equal(posted,2);
   await cycle(state,env,now+360000);assert.equal(posted,2);
+  const savedIssues=live.issues;
+  live.issues={Samae:"permission change"};
+  const retry=await db.get("monitor");
+  retry.records.Samae.sha="c".repeat(64);
+  retry.key=retry.records.Samae.key;
+  retry.attempts=4;
+  retry.next=now+9999999;
+  await cycle(retry,env,now+480000);
+  assert.equal(posted,3);
+  live.issues=savedIssues;
   const bad=await db.get("monitor");
   bad.records.Jinsb.sha="b".repeat(64);
   await db.put("monitor",bad);
