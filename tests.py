@@ -39,6 +39,23 @@ class Checks(unittest.TestCase):
             new["versions"][0]["size"] += 1
             self.assertFalse(rn.copy_only(old["versions"], new["versions"]))
 
+    def test_late_notes_through_publish_gate(self):
+        import release_notes as rn
+        base = copy.deepcopy(self.s)
+        base["apps"][0]["versions"][0]["localizedDescription"] = rn.PENDING
+        previous = copy.deepcopy(self.d)
+        previous["manifest"] = m.manifest(base, previous["records"])
+        self.d["history"] = ([dict(date=previous["changed"], issues=list(previous["issues"]),
+                                    reasons=previous["issues"])] + previous["history"])[:12]
+        self.v["localizedDescription"] = "• تحسّن عرض أسماء التطبيقات."
+        self.d["manifest"] = m.manifest(self.s, self.d["records"])
+        with patch.object(m, "read", side_effect=[base,previous]):
+            self.transfer()
+        self.v["size"] += 1
+        self.d["manifest"] = m.manifest(self.s, self.d["records"])
+        with patch.object(m, "read", side_effect=[base,previous]):
+            self.assertRaises(ValueError, self.transfer)
+
     def test_notes_offline(self):
         import release_notes as rn
         with patch.dict(rn.DRAFTS, {}, clear=True), patch.object(rn.subprocess,"check_output",side_effect=OSError):
@@ -678,6 +695,11 @@ class EditorialTests(unittest.TestCase):
             self.assertNotIn(a["subtitle"], v["localizedDescription"])
             self.assertRegex(v["localizedDescription"], "[ء-ي]")
             self.assertEqual(a["localizedDescription"], m.CAT[a["name"]]["descriptionAR"])
+
+    def test_first_review_is_optional(self):
+        import editorial
+        self.c.pop("reviewAR", None)
+        self.assertFalse(editorial.apply(self.s, self.d))
 
     def test_no_rewrite(self):
         import editorial

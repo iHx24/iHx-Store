@@ -24,7 +24,7 @@ test("do not switch channels or accept multiple assets",()=>{
   assert.equal(endpoint("LCSign"),source.apps.find(a=>a.name==="LCSign").versions[0].downloadURL);
   assert.match(endpoint("SideStore",catalog.SideStore),/latest$/);
 });
-test("13 sources, conditional requests, dispatch coalescing, recovery and cache",async t=>{
+test("All sources, conditional requests, dispatch coalescing, recovery and cache",async t=>{
   const old=global.fetch;t.after(()=>global.fetch=old);
   const map=new Map(),env={GH_TOKEN:"mock-only"};
   const db={transaction:async f=>f(db),get:async k=>structuredClone(map.get(k)),put:async(k,v)=>map.set(k,structuredClone(v)),delete:async k=>map.delete(k)};
@@ -56,7 +56,7 @@ test("13 sources, conditional requests, dispatch coalescing, recovery and cache"
   assert.equal(posted,1);
   live.markers.LCSign=state.records.LCSign.key;
   await tick(db,env,now+60000);
-  assert.equal(hit,13);
+  assert.equal(hit,source.apps.length);
   assert.deepEqual((await db.get("monitor")).pending,[]);
   assert.equal(posted,1);
   state=await db.get("monitor");
@@ -85,7 +85,7 @@ test("13 sources, conditional requests, dispatch coalescing, recovery and cache"
   assert.deepEqual(await response("source.json"),source);
   const publicState=await response("status");
   assert.equal(publicState.error,true);
-  assert.equal(publicState.history[1].successful,13);
+  assert.equal(publicState.history[1].successful,source.apps.length);
   assert.deepEqual(publicState.history.map(x=>x.result),["failed","ok","ok"]);
   assert.equal(publicState.history[1].scheduled-publicState.history[2].scheduled,60000);
   assert.equal(publicState.records,undefined);

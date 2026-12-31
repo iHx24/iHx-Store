@@ -8,8 +8,8 @@ def apply(s, d):
     for a in s["apps"]:
         c = m.CAT[a["name"]]
         v = a["versions"][0]
-        review = c["reviewAR"]
-        if any(review[k] != v[k] for k in ("sha256", "version", "buildVersion")):
+        review = c.get("reviewAR") or {}
+        if any(review.get(k) != v[k] for k in ("sha256", "version", "buildVersion")):
             continue
         fields = c["ar"], c["descriptionAR"], review["notes"]
         for value in fields:

@@ -23,6 +23,7 @@ const engine = process.env.ENGINE || "chromium";
       pinned,
       requests = 0;
     const read = (n) => JSON.parse(fs.readFileSync("docs/" + n + ".json"));
+    const total = read("status").published.length;
     const run = (event, hours = 0, conclusion = "success") => {
       const time = new Date(Date.now() - hours * 3600000).toISOString();
       return {
@@ -97,10 +98,10 @@ const engine = process.env.ENGINE || "chromium";
     const count = () => p.locator("article:visible").count();
     reset();
     await show();
-    assert.equal(await count(), 13);
+    assert.equal(await count(), total);
     await p.waitForSelector(".thumb");
     await p.waitForFunction(
-      () => document.querySelectorAll(".thumb").length === 13,
+      (size) => document.querySelectorAll(".thumb").length === size, total,
     );
     await p.fill("#search", "SideStore");
     assert.equal(await count(), 1);
@@ -138,7 +139,7 @@ const engine = process.env.ENGINE || "chromium";
     for (const width of [320, 375, 430, 768, 1024, 1440]) {
       await p.setViewportSize({ width, height: 900 });
       await p.locator("[data-mode=all]").click();
-      assert.equal(await count(), 16);
+      assert.equal(await count(), total + 3);
       assert(
         await p.evaluate(() => {
           document.querySelectorAll("details").forEach((x) => (x.open = true));
@@ -167,13 +168,13 @@ const engine = process.env.ENGINE || "chromium";
     assert.ok((await count()) > 0);
     assert.equal(
       await p.locator("article details p[lang=ar][dir=rtl]").count(),
-      26,
+      2 * total,
     );
-    assert.equal(await p.locator("article dl").count(), 13);
+    assert.equal(await p.locator("article dl").count(), total);
     assert.equal(await p.locator('bdi:text-is("/altsource")').count(), 1);
     assert.equal(
       await p.locator("#stats").textContent(),
-      "١٣ تطبيقًا في المتجر · ٣ مصادر مستقلة",
+      total.toLocaleString("ar-SA-u-nu-arab") + " تطبيقًا في المتجر · ٣ مصادر مستقلة",
     );
     for (const a of s.apps) {
       const box = p
@@ -289,12 +290,12 @@ const engine = process.env.ENGINE || "chromium";
           "noStatus",
         ].includes(key)
       ) {
-        assert.equal(await count(), 13, key);
+        assert.equal(await count(), total, key);
         assert.equal(await p.locator("#add").isVisible(), false, key);
         assert.equal(await p.locator("#copy").isDisabled(), true, key);
       }
       if (key === "noSource") assert.equal(await count(), 3);
-      if (key === "noStatus") assert.equal(await count(), 13);
+      if (key === "noStatus") assert.equal(await count(), total);
       if (key === "pending") {
         await p.locator("[data-mode=pending]").click();
         assert.equal(await count(), 1);
