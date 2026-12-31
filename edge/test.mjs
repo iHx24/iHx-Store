@@ -145,3 +145,10 @@ test("truncated output cannot be used as a release note",async()=>{
   await assert.rejects(compose({run:async()=>({response:"• أضيف خيار جديد،"})},"x","1","New feature"),/length/);
   assert.deepEqual(ready({x:{notes:"• أضيف خيار جديد،",url:"test",revision:2,result:"verified"}}),{});
 });
+
+test("a tested phone does not imply a requirement or a guarantee",async()=>{
+  for(const response of ["• قبل التحديث تأكد من أن الجهاز يدعم iOS 27.0.1.","• يضمن التحديث عمل الميزة."]){
+    await assert.rejects(compose({run:async()=>({response})},"app","1","Tested on iPhone 11 / iOS 27.0.1."),/audit/);
+  }
+  assert.deepEqual(ready({x:{notes:"• تحسينات موثّقة.",sample:true,url:"test",revision:2,result:"verified"}}),{});
+});

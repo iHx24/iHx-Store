@@ -198,22 +198,20 @@ export async function edit(storage,env,now=Date.now()){
     const n=a.name, v=a.versions[0], c=catalog[n], record=state.records[n];
     if(!record||c.provider!=="github"||state.failed?.includes(n))continue;
     const fresh=record.sha!==v.sha256;
-    const sample=!fresh&&v.localizedDescription!==placeholder&&jobs[n]?.sample&&jobs[n].id===record.sha;
-    if(!fresh&&v.localizedDescription!==placeholder&&!sample)continue;
+    if(!fresh&&v.localizedDescription!==placeholder)continue;
     const id=record.sha;
-    const current=jobs[n]?.revision===2&&jobs[n].id===id&&jobs[n].url===record.url?jobs[n]:{id,attempts:0,revision:2};
+    const current=!jobs[n]?.sample&&jobs[n]?.revision===2&&jobs[n].id===id&&jobs[n].url===record.url?jobs[n]:{id,attempts:0,revision:2};
     if(current.notes&&!/[.!؟]$/u.test(current.notes)){delete current.notes;current.result="length";current.next=0;}
     if(current.notes||current.attempts>=3||current.next>now)continue;
-    candidates.push({n,c,record,job:current,sample});
+    candidates.push({n,c,record,job:current});
   }
-  const task=candidates.sort((a,b)=>Number(a.sample)-Number(b.sample)||a.job.attempts-b.job.attempts)[0];
+  const task=candidates.sort((a,b)=>a.job.attempts-b.job.attempts)[0];
   if(!task)return;
-  const {n,c,record,job,sample}=task;
+  const {n,c,record,job}=task;
   jobs[n]=job;
   job.url=record.url;
   job.next=now+[60000,180000,3600000][job.attempts++];
   job.result="editing";
-  job.sample=sample;
   await storage.put("writing",jobs);
   try{
     const tag=decodeURIComponent(record.url.split("/").at(-2));
@@ -234,7 +232,7 @@ export async function edit(storage,env,now=Date.now()){
 export function ready(jobs){
   const drafts={};
   for(const [n,j] of Object.entries(jobs)){
-    if(j.revision!==2||(j.notes&&!/[.!؟]$/u.test(j.notes)))continue;
+    if(j.sample||j.revision!==2||(j.notes&&!/[.!؟]$/u.test(j.notes)))continue;
     const url=j.url;
     if(!url||!["verified","no-details"].includes(j.result))continue;
     drafts[n]={sha:j.id,url,notes:j.notes||"لم ينشر المطوّر تفاصيل التغييرات لهذا الإصدار."};
