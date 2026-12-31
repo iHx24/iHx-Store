@@ -441,7 +441,8 @@
   </head>
   <body>
     <header>
-      <b dir="ltr"><img src="icon.png" alt="" />iHx-Store <small>2.2</small></b
+      <b dir="ltr"
+        ><img src="icon.png" alt="" />iHx-Store <small>2.2.1</small></b
       ><a href="https://github.com/iHx24/iHx-Store/actions/workflows/sync.yml"
         >فحص يدوي عبر GitHub ↗</a
       >
@@ -452,8 +453,8 @@
         <h1>تطبيقاتك ومصادرها</h1>
         <p id="stats">جارٍ قراءة السورس…</p>
         <div class="buttons">
-          <a class="add" id="add">إضافة إلى AltStore</a
-          ><button id="copy">نسخ الرابط</button>
+          <a class="add" id="add" hidden>إضافة إلى AltStore</a
+          ><button id="copy" disabled>نسخ الرابط</button>
         </div>
         <details id="help">
           <summary>الرابط وطريقة الإضافة</summary>
@@ -503,9 +504,11 @@
       المعرّفات إذا كنت تستخدم تطبيقات أخرى بالمعرّف نفسه.
     </p>
     <footer>
-      <b dir="ltr">iHx-Store 2.2</b><a id="raw">السورس العام</a
+      <b dir="ltr">iHx-Store 2.2.1</b><a id="raw">السورس العام</a
       ><a href="https://github.com/iHx24/iHx-Store">المستودع ↗</a>
     </footer>
+    <script src="contract.js?v=2.2.1"></script>
+    <script src="health221.js"></script>
     <script>
       const $ = (s) => document.querySelector(s),
         url =
@@ -513,7 +516,7 @@
       const add = (link) => "altstore://source?url=" + encodeURIComponent(link);
       $("#raw").href = url;
       $("#feed").textContent = url;
-      $("#add").href = add(url);
+
       $("#copy").onclick = async () => {
         try {
           await navigator.clipboard.writeText(url);
@@ -546,11 +549,14 @@
         parent.append(x);
         return x;
       }
-      async function read(url) {
+      async function read(url, immutable = false) {
         const ctl = new AbortController(),
           timer = setTimeout(() => ctl.abort(), 9000);
         try {
-          const r = await fetch(url, { cache: "no-store", signal: ctl.signal });
+          const r = await fetch(url, {
+            cache: immutable ? "force-cache" : "no-store",
+            signal: ctl.signal,
+          });
           if (!r.ok) throw Error();
           return await r.json();
         } finally {
@@ -594,20 +600,7 @@
         "new candidate": "يحتاج مراجعة",
         html: "استجابة غير صالحة",
       };
-      const names = [
-        "BattLab",
-        "Feather",
-        "NeoFreeBird X",
-        "RXTikTok",
-        "LCSign",
-        "WQ Files",
-        "Cyanide Terminus",
-        "Samae",
-        "FilzaJailed27",
-        "Jinsb",
-        "Lara-F2",
-        "SideInstaller",
-      ];
+      const names = Object.keys(contract.approved);
       const summaries = [
         "صحة البطارية ودورات الشحن",
         "إدارة التوقيع والمصادر",
@@ -622,16 +615,7 @@
         "أدوات تخصيص Lara",
         "إدارة تثبيت SideStore",
       ];
-      const independent = {
-        "NeoFreeBird Twitter": {
-          link: "https://raw.githubusercontent.com/NeoFreeBird/app/refs/heads/v7/resources/AltSource.json",
-        },
-        iPadn: {
-          page: "https://t.me/ipadn_bot",
-          reference: "https://t.me/s/ipadn_official",
-        },
-        LocalDevVPN: { page: "https://github.com/jkcoxson/LocalDevVPN" },
-      };
+      const independent = contract.external;
       const obj = (x) => !!x && typeof x === "object" && !Array.isArray(x),
         txt = (x) => typeof x === "string" && !!x.trim();
       const timeOK = (t) =>
@@ -667,6 +651,7 @@
         const p = a?.appPermissions;
         return (
           names.includes(a?.name) &&
+          contract.approved[a.name] === a.bundleIdentifier &&
           [
             a.bundleIdentifier,
             a.subtitle,
@@ -709,7 +694,12 @@
       function statusOK(d) {
         let last = Date.parse(d?.changed);
         return (
-          d?.schemaVersion === 2 &&
+          d?.schemaVersion === contract.schema &&
+          d.version === contract.release &&
+          obj(d.evidence) &&
+          ((d.evidence.run === "" && d.evidence.head === "") ||
+            (/^[0-9]+$/.test(d.evidence.run) &&
+              /^[0-9a-f]{40}$/.test(d.evidence.head))) &&
           /^[0-9]+[.][0-9]+[.][0-9]+$/.test(d.version) &&
           timeOK(d.changed) &&
           same(d.published, names) &&
@@ -721,10 +711,7 @@
           obj(d.issues) &&
           Object.entries(d.issues).every(
             ([n, c]) =>
-              txt(n) &&
-              Object.hasOwn(errors, c) &&
-              (names.includes(n) || Object.hasOwn(independent, n)) ===
-                (c !== "pending review"),
+              txt(n) && Object.hasOwn(errors, c) && issueFits(n, c, d.records),
           ) &&
           obj(d.markers) &&
           same(Object.keys(d.markers), ["LCSign"]) &&
@@ -759,14 +746,18 @@
       async function drawPage([s, d]) {
         const warn = (t) => el($("#notices"), "p", t);
         const valid = statusOK(d),
-          manifest = d?.schemaVersion === 2 ? d.manifest : null;
+          manifest = d?.schemaVersion === contract.schema ? d.manifest : null;
+        const appMap =
+          obj(manifest?.apps) && Object.keys(manifest.apps).length > 0;
+        const recordMap =
+          obj(manifest?.records) && Object.keys(manifest.records).length > 0;
         const { apps, ...header } = s || {},
           list = Array.isArray(apps) ? apps : [];
         const good = await Promise.all(
           list.map(
             async (a) =>
               validApp(a) &&
-              (!manifest || (await matches(a, manifest.apps?.[a.name]))),
+              (!appMap || (await matches(a, manifest.apps?.[a.name]))),
           ),
         );
         const ids = new Set(),
@@ -780,6 +771,8 @@
             ids.add(a.bundleIdentifier),
         );
         const appsOK =
+          appMap &&
+          valid &&
           header.identifier === "io.github.ihx24.ihxstore" &&
           same(
             kept.map((a) => a.name),
@@ -798,9 +791,9 @@
             r?.section === "sources" &&
             txt(r.note) &&
             txt(r.value) &&
-            Object.hasOwn(kinds, r.kind) &&
+            validExternal(name, r) &&
             ["link", "page", "reference"].every((k) => r[k] === links[k]) &&
-            (!manifest || (await matches(r, manifest.records?.[name])))
+            (!recordMap || (await matches(r, manifest.records?.[name])))
           )
             records.push({ ...r, name });
         }
@@ -812,9 +805,15 @@
               !["candidate", "last-confirmed"].includes(r.kind) ||
               Object.hasOwn(d.issues, r.name),
           );
-        if (!appsOK) {
+        if (appsOK && hasStatus) {
+          $("#add").href = add(url);
+          $("#add").hidden = false;
+          $("#copy").disabled = false;
+        } else {
           warn("تعذّر تأكيد اكتمال السورس. المعروض هو ما أمكن قراءته فقط.");
           $("#add").hidden = true;
+          $("#add").removeAttribute("href");
+          $("#copy").disabled = true;
         }
         if (!hasStatus)
           warn("بيانات الحالة غير مكتملة أو غير متوافقة. لا يمكن تأكيد الفحص.");
@@ -935,7 +934,7 @@
                     .join("/");
           } else {
             el(box, "small", a.note || "متابعة الإصدار فقط");
-            if (safeLink(a.link)) {
+            if (hasStatus && safeLink(a.link)) {
               el(box, "a", "إضافة سورس المطوّر ↗").href = add(a.link);
               el(box, "a", " · عرض السورس الرسمي ↗").href = a.link;
             }
@@ -1022,10 +1021,8 @@
               date(h.date) + " · " + (labels.join("، ") || "تحديث البيانات"),
             );
           }
-        read(
-          "https://api.github.com/repos/iHx24/iHx-Store/actions/workflows/sync.yml/runs?branch=main&per_page=30",
-        )
-          .then((r) => {
+        return recentRuns(read, d.changed)
+          .then(async (r) => {
             const runs = r.workflow_runs
               .filter((x) =>
                 ["schedule", "workflow_dispatch", "push"].includes(x.event),
@@ -1063,13 +1060,19 @@
             const checks = runs.filter((x) => x.event !== "push"),
               latest = checks[0],
               scheduled = checks.find((x) => x.event === "schedule" && ok(x));
-            const lastGood = checks.find(
+            let lastGood = checks.find(
               (x) =>
                 ok(x) &&
                 timeOK(x.created_at) &&
                 Date.parse(x.updated_at) >= Date.parse(x.created_at) &&
                 Date.parse(x.updated_at) >= Date.parse(d.changed),
             );
+            if (
+              lastGood &&
+              (lastGood !== latest ||
+                !(await confirmsSnapshot(lastGood, d, read)))
+            )
+              lastGood = null;
             for (const c of cards) {
               if (!c.issue && lastGood)
                 c.check.textContent =
@@ -1088,7 +1091,7 @@
                 });
                 if (prior)
                   c.check.textContent =
-                    "آخر دورة سليمة مسجّلة · " + date(prior.updated_at);
+                    "دورة سابقة بحسب السجل · " + date(prior.updated_at);
               }
             }
             const stale =
@@ -1138,7 +1141,16 @@
               state("بانتظار فحص البيانات الجديدة");
               return;
             }
-            if (!count) state("اكتمل الفحص دون ملاحظات", true);
+            if (!count) {
+              state("اكتمل الفحص دون ملاحظات", true);
+              setTimeout(
+                () => state("حدّث الصفحة لتأكيد آخر فحص"),
+                Math.max(
+                  0,
+                  Date.parse(scheduled.updated_at) + 14 * 3600000 - Date.now(),
+                ),
+              );
+            }
           })
           .catch(() => {
             $("#metric").textContent = "سجل التشغيل غير متاح";
@@ -1154,7 +1166,8 @@
         .catch(() => {
           $("#state").textContent = "تعذّر عرض البيانات";
           $("#stats").textContent = "أعد المحاولة لاحقًا";
-        });
+        })
+        .finally(() => (document.body.dataset.ready = "true"));
     </script>
   </body>
 </html>

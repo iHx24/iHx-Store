@@ -428,6 +428,7 @@ class Checks(unittest.TestCase):
                     row["kind"] = (
                         "code" if row["kind"] == "candidate" else "announcement"
                     )
+                    row["value"] = "1.0.0"
             self.d["manifest"] = m.manifest(self.s, self.d["records"])
             for n in set(m.store()) - set(self.d["published"]):
                 self.d["issues"][n] = "pending review"
@@ -442,7 +443,11 @@ class Checks(unittest.TestCase):
             k: base64.b64encode(json.dumps(v).encode()).decode()
             for k, v in (("SOURCE_DATA", self.s), ("STATUS_DATA", self.d))
         }
-        with patch.dict(os.environ, env), patch.object(m, "write") as writer:
+        with (
+            patch.dict(os.environ, env),
+            patch.object(m, "evidence", return_value=self.d["evidence"]),
+            patch.object(m, "write") as writer,
+        ):
             m.gate()
             self.assertEqual(writer.call_count, 2)
 
@@ -491,7 +496,7 @@ class Checks(unittest.TestCase):
 
     def test_gate_bad_history(self):
         self.d["history"] = []
-        self.d["issues"] = {"BattLab": "check failed"}
+        self.d["issues"] = {**self.d["issues"], "BattLab": "check failed"}
         self.assertRaises(ValueError, self.transfer)
 
     def test_gate_preserves_markers(self):
@@ -509,7 +514,7 @@ class Checks(unittest.TestCase):
             ]
             + self.d["history"]
         )[:12]
-        self.d["issues"] = {"BattLab": "check failed"}
+        self.d["issues"] = {**self.d["issues"], "BattLab": "check failed"}
         self.transfer()
 
     def test_gate_snapshot(self):

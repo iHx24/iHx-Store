@@ -289,3 +289,91 @@ class Quality(unittest.TestCase):
             self.assertRaisesRegex(ValueError, "unknown command"),
         ):
             runpy.run_path("sync.py", run_name="__main__")
+
+    def test_approved_snapshot_independent(self):
+        self.assertEqual(m.CONTRACT["release"], m.VERSION)
+        self.assertEqual(m.CONTRACT["schema"], m.SCHEMA)
+        short = m.source(self.s["apps"][:-1])
+        self.d.update(
+            published=self.d["published"][:-1],
+            manifest=m.manifest(short, self.d["records"]),
+        )
+        self.assertRaisesRegex(
+            ValueError, "approved snapshot", m.validate_pair, short, self.d
+        )
+
+    def test_inconsistent_issue_codes(self):
+        for n, c in [
+            ("Feather", "last-confirmed"),
+            ("iPadn", "new candidate"),
+            ("Unknown", "check failed"),
+        ]:
+            with self.subTest(n=n):
+                self.assertRaises(
+                    ValueError, m.validate_pair, self.s, dict(self.d, issues={n: c})
+                )
+
+    def test_external_version_semantics(self):
+        row = self.d["records"]["iPadn"]
+        for value in ("wrong", "1..3", "v2", "1.0\n", ""):
+            self.assertRaises(
+                ValueError, m.check_record, "iPadn", dict(row, value=value)
+            )
+
+    def test_warning_combinations(self):
+        import copy
+
+        # Fixed examples. Public status is never mutated or used to choose cases.
+        for mask in range(8):
+            with self.subTest(mask=mask):
+                d = copy.deepcopy(self.d)
+                d["issues"] = {}
+                d["records"]["iPadn"].update(kind="announcement", value="1.0.0")
+                d["records"]["LocalDevVPN"].update(kind="code", value="1.0")
+                if mask & 1:
+                    d["records"]["iPadn"]["kind"] = "last-confirmed"
+                    d["issues"]["iPadn"] = "last-confirmed"
+                if mask & 2:
+                    d["records"]["LocalDevVPN"].update(
+                        kind="candidate", value="v1.0-rc1"
+                    )
+                    d["issues"]["LocalDevVPN"] = "new candidate"
+                if mask & 4:
+                    d["issues"]["Feather"] = "check failed"
+                d["manifest"] = m.manifest(self.s, d["records"])
+                m.validate_pair(self.s, d)
+                if mask & 3:
+                    d["issues"].clear()
+                    self.assertRaisesRegex(
+                        ValueError, "missing warning", m.validate_pair, self.s, d
+                    )
+
+    def test_evidence(self):
+        import base64
+        import copy
+
+        proof = {"run": "32", "head": "a" * 40}
+        d = copy.deepcopy(self.d)
+        d["history"] = (
+            [
+                {
+                    "date": d["changed"],
+                    "issues": list(d["issues"]),
+                    "reasons": d["issues"],
+                }
+            ]
+            + d["history"]
+        )[:12]
+        d["evidence"] = proof
+        env = {
+            "SOURCE_DATA": base64.b64encode(json.dumps(self.s).encode()).decode(),
+            "STATUS_DATA": base64.b64encode(json.dumps(d).encode()).decode(),
+            "GITHUB_RUN_ID": "33",
+            "GITHUB_SHA": proof["head"],
+        }
+        with patch.dict(os.environ, env), patch.object(m, "write") as writer:
+            self.assertRaisesRegex(ValueError, "wrong run", m.gate)
+            writer.assert_not_called()
+            os.environ["GITHUB_RUN_ID"] = "32"
+            m.gate()
+            self.assertEqual(writer.call_count, 2)

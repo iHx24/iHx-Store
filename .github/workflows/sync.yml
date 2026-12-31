@@ -4,7 +4,7 @@ on:
     - cron: '15 5,17 * * *'
   workflow_dispatch:
   push:
-    paths: ['sync.py', 'tests.py', 'test_quality.py', 'ui.cjs', 'docs/index.html', 'docs/icons22.webp', 'docs/source.json', 'docs/status.json', 'catalog.json', '.github/workflows/sync.yml']
+    paths: ['sync.py', 'tests.py', 'test_quality.py', 'ui.cjs', 'qa/**', 'docs/health221.js', 'docs/contract.js', 'docs/index.html', 'docs/icons22.webp', 'docs/source.json', 'docs/status.json', 'catalog.json', '.github/workflows/sync.yml']
 permissions:
   contents: read
 concurrency:
@@ -32,7 +32,7 @@ jobs:
           set -eu
           python3 -m venv "$RUNNER_TEMP/qa"
           source "$RUNNER_TEMP/qa/bin/activate"
-          pip install --disable-pip-version-check --only-binary=:all: --no-deps coverage==7.18.1
+          pip install --disable-pip-version-check --only-binary=:all: --no-deps --require-hashes -r qa/requirements.txt
           coverage run --branch tests.py
           coverage json -o "$RUNNER_TEMP/report.json" sync.py
           python3 - "$RUNNER_TEMP/report.json" <<'PYTHON'
@@ -47,8 +47,8 @@ jobs:
               if result["missing_lines"] or result["missing_branches"]:
                   sys.exit("Incomplete coverage for " + name)
           PYTHON
-          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-fund --no-audit playwright-core@1.61.1
-          NODE_PATH="$RUNNER_TEMP/ui/node_modules" CHROME="$(command -v google-chrome)" node ui.cjs
+          npm ci --prefix qa --ignore-scripts --no-fund --no-audit
+          NODE_PATH="$GITHUB_WORKSPACE/qa/node_modules" CHROME="$(command -v google-chrome)" node ui.cjs
       - name: Check publishers
         if: github.event_name != 'push'
         run: python3 sync.py

@@ -1,4 +1,4 @@
-"""iHx-Store 2.2 • Read published metadata. Never run downloaded packages."""
+"""iHx-Store 2.2.1 • Read published metadata. Never run downloaded packages."""
 
 import datetime as dt
 import hashlib
@@ -21,7 +21,7 @@ RAW = "https://raw.githubusercontent.com/"
 SITE = "https://ihx24.github.io/iHx-Store/"
 API = "https://api.github.com/repos/"
 OUT = Path("docs")
-VERSION = "2.2.0"
+VERSION = "2.2.1"
 SCHEMA = 2
 METRICS = {"calls": 0, "packages": 0, "bytes": 0}
 LC_LINK_HASH = "726f334872005d5a91c3f5e8eae5705fbb765d5d64d3c7e6109cd8201cfe0e48"
@@ -49,6 +49,16 @@ def read(path):
 
 
 CAT = read(Path(__file__).with_name("catalog.json"))
+
+
+CONTRACT = json.loads(
+    (Path(__file__).parent / "docs/contract.js")
+    .read_text()
+    .strip()
+    .removeprefix("const contract = ")
+    .removesuffix(";"),
+    object_pairs_hook=unique,
+)
 
 
 def store():
@@ -627,12 +637,20 @@ REASONS = {
     "last-confirmed",
     "new candidate",
 }
-KINDS = {
-    "feed": {"official"},
-    "build": {"code", "candidate"},
-    "personal": {"announcement", "last-confirmed"},
-    "label": {"tag"},
-}
+
+
+def evidence():
+    return {"run": os.getenv("GITHUB_RUN_ID", ""), "head": os.getenv("GITHUB_SHA", "")}
+
+
+def valid_issue(n, code, records):
+    if n in records:
+        return code == "check failed" or code == CONTRACT["warnings"].get(
+            records[n]["kind"]
+        )
+    if n in CONTRACT["approved"]:
+        return code in REASONS - {"pending review", "new candidate", "last-confirmed"}
+    return code == "pending review"
 
 
 def fingerprint(row):
@@ -654,15 +672,20 @@ def check_record(name, r):
     require(
         r["section"] == c["section"]
         and text_ok(r.get("note"))
-        and r["kind"] in KINDS[c["provider"]],
+        and r["kind"] in CONTRACT["kinds"][name],
         "record",
     )
+    patterns = CONTRACT["versions"]
     require(
-        r["value"] == "—"
-        and r["kind"] in {"tag", "candidate"}
-        or text_ok(r["value"])
-        and label(r["value"]),
+        text_ok(r["value"])
+        and len(r["value"]) <= 64
+        and re.fullmatch(patterns.get(r["kind"], patterns["default"]), r["value"]),
         "value",
+    )
+    require(
+        {k: r[k] for k in ("link", "page", "reference") if k in r}
+        == CONTRACT["external"][name],
+        "external target",
     )
     for key in ("link", "page", "reference"):
         require(r.get(key) == c.get(key), "external link")
@@ -676,6 +699,20 @@ def validate_pair(s, status):
         "schema",
     )
     require(isinstance(status.get("published"), list), "published list")
+    require(
+        status["published"] == list(CONTRACT["approved"])
+        and all(CAT[n]["bundle"] == bid for n, bid in CONTRACT["approved"].items()),
+        "approved snapshot",
+    )
+    proof = status.get("evidence")
+    require(
+        proof == {"run": "", "head": ""}
+        or isinstance(proof, dict)
+        and set(proof) == {"run", "head"}
+        and re.fullmatch("[0-9]+", proof["run"])
+        and re.fullmatch("[0-9a-f]{40}", proof["head"]),
+        "run evidence",
+    )
     validate(s, approved=status["published"])
     require(set(status["records"]) == set(CAT) - set(store()), "status mismatch")
     require(
@@ -684,13 +721,7 @@ def validate_pair(s, status):
     require(
         isinstance(status["issues"], dict)
         and all(
-            text_ok(n)
-            and code in REASONS
-            and (
-                (n not in status["published"] and n not in status["records"])
-                if code == "pending review"
-                else n in CAT
-            )
+            text_ok(n) and code in REASONS and valid_issue(n, code, status["records"])
             for n, code in status["issues"].items()
         ),
         "issues",
@@ -821,6 +852,7 @@ def run(seed=None):
     if s == old and all(prev.get(k) == v for k, v in data.items()):
         print("No catalog or status changes.")
         return
+    data["evidence"] = evidence()
     data["changed"] = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
     data["history"] = (
         [
@@ -864,6 +896,7 @@ def gate():
         "marker",
     )
     if s != original or d != prior:
+        require(d["evidence"] == evidence(), "wrong run")
         previous = {
             "date": prior["changed"],
             "issues": list(prior["issues"]),

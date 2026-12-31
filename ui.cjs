@@ -19,12 +19,16 @@ const engine = process.env.ENGINE || "chromium";
     let s,
       d,
       runs,
-      api = true;
+      api = true,
+      pinned,
+      requests = 0;
     const read = (n) => JSON.parse(fs.readFileSync("docs/" + n + ".json"));
     const run = (event, hours = 0, conclusion = "success") => {
       const time = new Date(Date.now() - hours * 3600000).toISOString();
       return {
         event,
+        id: 102,
+        head_sha: "a".repeat(40),
         updated_at: time,
         created_at: time,
         status: "completed",
@@ -36,32 +40,64 @@ const engine = process.env.ENGINE || "chromium";
         f = u.split("?")[0].split("/").pop();
       if (u === origin)
         return r.fulfill({ path: "docs/index.html", contentType: "text/html" });
+      if (f === "runs") requests++;
       if (f === "runs")
         return api ? r.fulfill({ json: { workflow_runs: runs } }) : r.abort();
       if (f === "source.json") return s ? r.fulfill({ json: s }) : r.abort();
+      if (f === "status.json" && !u.includes("/main/"))
+        return r.fulfill({ json: pinned || d });
       if (f === "status.json") return d ? r.fulfill({ json: d }) : r.abort();
-      if (["banner.png", "icon.png", "icons22.webp"].includes(f))
+      if (
+        [
+          "contract.js",
+          "health221.js",
+          "banner.png",
+          "icon.png",
+          "icons22.webp",
+        ].includes(f)
+      )
         return r.fulfill({ path: "docs/" + f });
       return r.abort();
     });
     const reset = () => {
       s = read("source");
       d = read("status");
-      d.issues = Object.fromEntries(
-        Object.entries(d.issues).filter(([n, c]) => c !== "pending review"),
-      );
+      d.issues = {};
+      d.evidence = { run: "", head: "" };
+      for (const [n, kind] of [
+        ["iPadn", "announcement"],
+        ["LocalDevVPN", "code"],
+        ["NeoFreeBird Twitter", "official"],
+      ]) {
+        const row = d.records[n];
+        row.kind = kind;
+        row.value = "1.0.0";
+        d.manifest.records[n] = require("node:crypto")
+          .createHash("sha256")
+          .update(JSON.stringify(row))
+          .digest("hex");
+      }
       runs = [run("schedule")];
       api = true;
+      pinned = null;
+      requests = 0;
     };
-    const show = async () => {
+    const show = async (clear = true) => {
+      if (clear && p.url().startsWith(origin))
+        await p.evaluate(() => sessionStorage.clear());
       await p.goto(origin);
-      await p.waitForLoadState("networkidle");
+      await p.waitForFunction(
+        () => document.body.dataset.ready === "true",
+        null,
+        { timeout: 7000 },
+      );
       assert.deepEqual(errors, []);
     };
     const count = () => p.locator("article:visible").count();
     reset();
     await show();
     assert.equal(await count(), 12);
+    await p.waitForSelector(".thumb");
     assert.equal(await p.locator(".thumb").count(), 12);
     assert.equal(
       await p.locator("#state.good").count(),
@@ -102,7 +138,41 @@ const engine = process.env.ENGINE || "chromium";
         () => window.firstCard === document.querySelector("article"),
       ),
     );
+    await show(false);
+    assert.equal(requests, 1, "cached repeated view");
+    reset();
+    d.evidence = { run: "102", head: "a".repeat(40) };
+    runs[0].created_at = new Date(Date.parse(d.changed) - 10000).toISOString();
+    pinned = {};
+    await show();
+    assert.equal(
+      await p.locator("#state.good").count(),
+      Object.keys(d.issues).length ? 0 : 1,
+      "producing run",
+    );
     const cases = {
+      oldHead: () =>
+        (runs[0].created_at = new Date(
+          Date.parse(d.changed) - 10000,
+        ).toISOString()),
+      mismatchedHead: () => (pinned = { ...d, version: "2.2.0" }),
+      wrongRun: () => {
+        pinned = {};
+        d.evidence = { run: "103", head: runs[0].head_sha };
+      },
+      noManifest: () => delete d.manifest,
+      missingMap: () => delete d.manifest.apps,
+      emptyMap: () => (d.manifest.apps = {}),
+      missingRecords: () => delete d.manifest.records,
+      wrongReason: () => (d.issues.Feather = "last-confirmed"),
+      invalidValue: () => (d.records.iPadn.value = "wrong"),
+      invalidKind: () => (d.records.iPadn.kind = "code"),
+      pairedFailures: () => {
+        d.issues.Feather = "check failed";
+        d.issues.iPadn = "check failed";
+      },
+      mixedCache: () => (d.manifest.header = "0".repeat(64)),
+      date: () => (d.changed = "2026-02-30T00:00:00Z"),
       hash: () => delete s.apps[0].versions[0].sha256,
       url: () => delete s.apps[0].versions[0].downloadURL,
       lost: () => s.apps.pop(),
@@ -130,6 +200,20 @@ const engine = process.env.ENGINE || "chromium";
       assert.equal(await p.locator("#state.good").count(), 0, key);
       if (["hash", "url", "lost", "snapshot"].includes(key))
         assert.equal(await count(), 11, key);
+      if (
+        [
+          "missingMap",
+          "emptyMap",
+          "noManifest",
+          "missingRecords",
+          "mixedCache",
+          "noStatus",
+        ].includes(key)
+      ) {
+        assert.equal(await count(), 12, key);
+        assert.equal(await p.locator("#add").isVisible(), false, key);
+        assert.equal(await p.locator("#copy").isDisabled(), true, key);
+      }
       if (key === "noSource") assert.equal(await count(), 3);
       if (key === "noStatus") assert.equal(await count(), 12);
       if (key === "pending") {
