@@ -134,3 +134,9 @@ test("only accurate Arabic copy is released and only for the matching file",asyn
   assert.equal((await db.get("writing"))[n].result,"limit");
   assert.deepEqual(ready(await db.get("writing")),{});
 });
+
+test("respring is not a device reboot",async()=>{
+  const draft=notes=>({run:async(_,o)=>({response:o.messages[0].content.startsWith("راجع")?"PASS":notes})});
+  await assert.rejects(compose(draft("• أُصلح خلل يعيد تشغيل الجهاز."),"app","1","Fixed respring"),/terminology/);
+  assert.match(await compose(draft("• أُصلح خلل يعيد تشغيل واجهة النظام."),"app","1","Fixed respring"),/واجهة النظام/);
+});

@@ -201,7 +201,7 @@ export async function edit(storage,env,now=Date.now()){
     const sample=!fresh&&v.localizedDescription!==placeholder&&["Cyanide Terminus","Samae","Jinsb"].includes(n);
     if(!fresh&&v.localizedDescription!==placeholder&&!sample)continue;
     const id=record.sha;
-    const job=jobs[n]?.id===id&&(jobs[n].url===record.url||(!jobs[n].url&&jobs[n].notes))?jobs[n]:{id,attempts:0};
+    const job=jobs[n]?.revision===2&&jobs[n].id===id&&jobs[n].url===record.url?jobs[n]:{id,attempts:0,revision:2};
     if(job.notes||job.attempts>=3||job.next>now)continue;
     candidates.push({n,c,record,job,sample});
   }
@@ -224,7 +224,7 @@ export async function edit(storage,env,now=Date.now()){
     job.result=job.notes?"verified":"no-details";
     if(!job.notes)job.attempts=3;
   }catch(e){
-    job.result=["format","audit","empty","length","tag","asset"].includes(e.message)?e.message:
+    job.result=["format","terminology","audit","empty","length","tag","asset"].includes(e.message)?e.message:
       /limit|quota|neuron/i.test(e.message)?"limit":/model|inference|AI_|AiError/i.test(e.message)?"inference":reason(e);
   }
   await storage.put("writing",jobs);
@@ -233,8 +233,8 @@ export async function edit(storage,env,now=Date.now()){
 export function ready(jobs){
   const drafts={};
   for(const [n,j] of Object.entries(jobs)){
-    const v=approved.apps.find(a=>a.name===n)?.versions[0];
-    const url=j.url||(j.id===v?.sha256?v.downloadURL:null);
+    if(j.revision!==2)continue;
+    const url=j.url;
     if(!url||!["verified","no-details"].includes(j.result))continue;
     drafts[n]={sha:j.id,url,notes:j.notes||"لم ينشر المطوّر تفاصيل التغييرات لهذا الإصدار."};
   }
