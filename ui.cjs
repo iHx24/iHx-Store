@@ -56,6 +56,7 @@ const engine = process.env.ENGINE || "chromium";
           "icon.png",
           "icons22.webp",
           "sidestore.webp",
+          "facet.webp",
         ].includes(f)
       )
         return r.fulfill({ path: "docs/" + f });
@@ -103,6 +104,9 @@ const engine = process.env.ENGINE || "chromium";
     await p.waitForFunction(
       (size) => document.querySelectorAll(".thumb").length === size, total,
     );
+    await p.fill("#search", "Facet");
+    assert.equal(await count(), 1);
+    assert.match(await p.locator("article:visible .thumb").evaluate(el=>el.style.backgroundImage), /facet[.]webp/);
     await p.fill("#search", "SideStore");
     assert.equal(await count(), 1);
     const side = s.apps.find((a) => a.name === "SideStore");

@@ -1023,14 +1023,15 @@
           tile.className = "tile";
           tile.setAttribute("aria-hidden", "true");
           const idx = names.indexOf(n);
-          if (n === "SideStore") {
+          if (n === "SideStore" || n === "Facet") {
+            const localIcon = n === "Facet" ? "facet.webp" : "sidestore.webp";
             const icon = new Image();
             icon.onload = () => {
-              tile.style.backgroundImage = "url(sidestore.webp)";
+              tile.style.backgroundImage = "url(" + localIcon + ")";
               tile.style.backgroundSize = "cover";
               tile.classList.add("thumb");
             };
-            icon.src = "sidestore.webp";
+            icon.src = localIcon;
           } else if (v)
             tile.style.setProperty(
               "--pos",
@@ -1141,7 +1142,7 @@
         const sprite = new Image();
         sprite.onload = () =>
           cards.forEach((c) => {
-            if (c.v && c.a.name !== "SideStore") c.tile.classList.add("thumb");
+            if (c.v && !["SideStore", "Facet"].includes(c.a.name)) c.tile.classList.add("thumb");
           });
         sprite.src = "icons22.webp";
         const empty = el(

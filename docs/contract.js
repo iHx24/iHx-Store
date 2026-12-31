@@ -14,7 +14,8 @@ const contract = {
     "Jinsb": "com.34306.jinsb",
     "Lara-F2": "com.roooot.lara",
     "SideInstaller": "com.frizzlem.sideinstaller",
-    "SideStore": "com.SideStore.SideStore"
+    "SideStore": "com.SideStore.SideStore",
+    "Facet": "com.huami.facet"
   },
   "external": {
     "NeoFreeBird Twitter": {

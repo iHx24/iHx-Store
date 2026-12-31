@@ -20,7 +20,8 @@
     "com.34306.jinsb",
     "com.roooot.lara",
     "com.frizzlem.sideinstaller",
-    "com.SideStore.SideStore"
+    "com.SideStore.SideStore",
+    "com.huami.facet"
   ],
   "apps": [
     {
@@ -586,6 +587,38 @@
           "NSLocalNetworkUsageDescription": "SideStore can use local network access to discover Bonjour (mDNS) services on your network. This is not required for core functionality."
         }
       }
+    },
+    {
+      "name": "Facet",
+      "bundleIdentifier": "com.huami.facet",
+      "developerName": "huamidev",
+      "iconURL": "https://raw.githubusercontent.com/huami1314/Facet/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
+      "localizedDescription": "يتيح لك Facet تغيير مظهر آيفون وآيباد، من تصميم بطاقات المحفظة إلى التفاصيل التي تظهر في شريط الحالة.\n\nأبرز المزايا\n• اختر تصميمًا لبطاقات المحفظة أو استخدم صورتك الخاصة، واضبط موضعها وأضف نصًا قبل تطبيقها.\n• غيّر أيقونات التطبيقات وشارات الإشعارات، واستعد التخطيط الأصلي عند الحاجة.\n• خصّص عرض الساعة والبطارية ومعلومات الشبكة في شريط الحالة.\n• عدّل مظهر الخطوط وخلفيات CarPlay وتأثيرات الزجاج السائل.\n\nتختلف المزايا المتاحة بحسب الجهاز وإصدار النظام. احتفظ بنسخة احتياطية قبل إجراء تغييرات على ملفات النظام.",
+      "subtitle": "خصّص بطاقات المحفظة وأيقونات التطبيقات وخطوط النظام",
+      "versions": [
+        {
+          "version": "0.4.12",
+          "buildVersion": "13",
+          "marketingVersion": "0.4.12",
+          "date": "2026-12-31T08:22:30Z",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.12/Facet_0.4.12.ipa",
+          "size": 4251661,
+          "sha256": "01daf3bec071e8684c18cc034660e96981f3e47d2a205b8522a9e3040d96c39a",
+          "minOSVersion": "27.0",
+          "localizedDescription": "• أصبحت النقطتان في عرض الوقت أوضح بعد إصلاح تداخلهما مع الأرقام في بعض الخطوط.\n• صُحّحت محاذاة الحروف والأرقام وعلامات الترقيم ومحارف الكانا اليابانية بعد تطبيق الخط.\n• أصبحت تعديلات حجم الأحرف وتباعد الأسطر تنعكس على النصوص الإنجليزية واليابانية والأرقام.\n• أُضيف خيار لضبط المسافات حول علامات الترقيم الصينية.\n\nيدعم هذا الإصدار iOS وiPadOS من 27.0 إلى 27.2.1 بحسب المطوّر.",
+          "maxOSVersion": "27.2.1"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSPhotoLibraryUsageDescription": "Choose an image to use as a custom icon or Wallet card artwork."
+        }
+      },
+      "screenshotURLs": [
+        "https://raw.githubusercontent.com/huami1314/Facet/main/docs/facet-tools.png",
+        "https://raw.githubusercontent.com/huami1314/Facet/main/docs/statusbar-page.png"
+      ]
     }
   ],
   "news": []

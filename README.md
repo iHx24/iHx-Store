@@ -29,6 +29,7 @@ https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/source.json
 | Lara-F2 | Ping-2o | قناة تجريبية لإصدارات Terminus |
 | SideInstaller | FrizzleM | الإصدار المنشور على GitHub |
 | SideStore | SideStore Team | [الإصدار الأحدث الذي يحدده المطوّر](https://github.com/SideStore/SideStore/releases/latest) |
+| [Facet](https://github.com/huami1314/Facet) | huamidev | أحدث إصدار مستقر على GitHub، حزمة IPA فقط مع قراءة رقم الإصدار والبناء من داخلها |
 
 **ما الفرق بين SideStore وSideInstaller؟** يتيح لك SideStore إدارة التطبيقات وتجديد توقيعها، أما SideInstaller فهو أداة لتثبيت SideStore. لكل منهما معرّف مستقل. يتابع المتجر ملف `SideStore.ipa` الذي يختاره المطوّر ضمن فئة `Latest` على GitHub. لا يتابع المتجر قناة `Nightly`. كان الإصدار المختار عند الإضافة هو `0.7.0-alpha`، وهو إصدار تجريبي. تعرض اللوحة وسم المطوّر وتُظهر التفاصيل رقم الإصدار الداخلي ورقم البناء. راجع [تعليمات المطوّر](https://sidestore.io/) لمعرفة متطلّبات الإعداد والإقران.
 

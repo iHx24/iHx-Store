@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "manifest": {
-    "header": "1cc50a76e8acf2204bdb361c940b8104fe97d00e1aa5df505c73d4757a725c12",
+    "header": "385c14b6ef86323e851b7d3c1618af89da3d2f82c797669edfe4ffb6538c565a",
     "apps": {
       "BattLab": "e5b772f2bc6cc904a8d8c86f6c9c2cf4416421786edcdc3e1c73cf8c09728a4e",
       "Feather": "bfc2e051edf04548e2bd175f20692160fc1ff6fb66c3d54e5031cf5a72ef3e87",
@@ -15,7 +15,8 @@
       "Jinsb": "7a724317b495700c981c237f056bd0bfce625bd7db5c12aeb2ad99c41b5b6d63",
       "Lara-F2": "bcff2ed29a1d2d92531df5b7c96af11c5bdb9cc81e3f9ec15a690951eb45ef13",
       "SideInstaller": "8d76a3ae19a136592118423be39509ec78b467161c17da8cd09903b750adcd8c",
-      "SideStore": "fcb22b543c916077f002eefd40f47e21d52feb09775e00d94187f7c0eda71d7c"
+      "SideStore": "fcb22b543c916077f002eefd40f47e21d52feb09775e00d94187f7c0eda71d7c",
+      "Facet": "a55de4af10295d37732a8e72d7adecdb91ebf5f6230be4bd8c418901add5d5d1"
     },
     "records": {
       "NeoFreeBird Twitter": "d6f0586b5531e1624c76d3aabbb21a5094a83cbb7a21b6fcb309db3245237d9e",
@@ -36,7 +37,8 @@
     "Jinsb",
     "Lara-F2",
     "SideInstaller",
-    "SideStore"
+    "SideStore",
+    "Facet"
   ],
   "version": "3.0.0",
   "records": {
@@ -106,11 +108,16 @@
     "LCSign": "2551a5b9df42b89beabb8c32f5d56722599f6d6337a0f65cdcc7a5a00c24a97d"
   },
   "evidence": {
-    "run": "53050110820",
-    "head": "9828c99d73ea21e47fd4cb0c8003bc6b08878d9e"
+    "run": "",
+    "head": ""
   },
-  "changed": "2026-12-31T22:41:47+00:00",
+  "changed": "2026-12-31T23:18:30+00:00",
   "history": [
+    {
+      "date": "2026-12-31T22:41:47+00:00",
+      "issues": [],
+      "reasons": {}
+    },
     {
       "date": "2026-12-31T22:40:37+00:00",
       "reasons": {
@@ -221,11 +228,6 @@
       "date": "2026-12-31T17:58:35+00:00",
       "reasons": {},
       "issues": []
-    },
-    {
-      "date": "2026-12-31T17:25:02+00:00",
-      "issues": [],
-      "reasons": {}
     }
   ]
 }
