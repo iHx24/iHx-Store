@@ -495,9 +495,9 @@
   <body>
     <header>
       <b dir="ltr"
-        ><img src="icon.png" alt="" />iHx-Store <small>2.2.1</small></b
+        ><img src="icon.png" alt="" />iHx-Store <small>3.0.0</small></b
       ><a href="https://github.com/iHx24/iHx-Store/actions/workflows/sync.yml"
-        >الفحص اليدوي عبر GitHub ↗</a
+        >الفحص عند الطلب عبر GitHub ↗</a
       >
     </header>
     <section>
@@ -556,17 +556,17 @@
       >
     </details>
     <p class="hint">
-      يفحص المتجر المصادر يوميًا عند الساعة <bdi dir="ltr">٨:١٥</bdi> صباحًا
+      موعدا الفحص الشامل يوميًا عند الساعة <bdi dir="ltr">٨:١٥</bdi> صباحًا
       و<bdi dir="ltr">٨:١٥</bdi> مساءً بتوقيت الرياض. قد يتأخر بدء الفحص قليلًا.
       يؤكّد تطابق البصمة أن الملف يطابق النسخة المرجعية، لكنه لا يضمن أمان الملف
       أو نجاح توقيعه. إذا اشتركت نسختان في معرّف التطبيق، فاختر إحداهما فقط.
     </p>
     <footer>
-      <b dir="ltr">iHx-Store 2.2.1</b><a id="raw">ملف المصدر الرئيسي</a
+      <b dir="ltr">iHx-Store 3.0.0</b><a id="raw">ملف المصدر الرئيسي</a
       ><a href="https://github.com/iHx24/iHx-Store">المستودع ↗</a>
     </footer>
-    <script src="contract.js?v=2.2.1-side1"></script>
-    <script src="health221.js"></script>
+    <script src="contract.js?v=3.0.0-side1"></script>
+    <script src="health221.js?v=3"></script>
     <script>
       const $ = (s) => document.querySelector(s),
         url =
@@ -605,11 +605,18 @@
         );
       }
       const plural = new Intl.PluralRules("ar");
+      let slotRuns;
       function clock() {
-        const now = Date.now(),
-          next = new Date(now);
-        next.setUTCHours(5, 15, 0, 0);
-        while (+next <= now) next.setUTCHours(next.getUTCHours() + 12);
+        const now=Date.now(), {label,next}=slotInfo(now,slotRuns);
+        if (slotRuns===null) { $("#clock").textContent="تعذّر التحقق من موعد الفحص"; return; }
+        if (label) {
+          if ($("#state").className==="good"){
+            $("#state").className="warn";
+            $("#state").textContent="بانتظار تأكيد الفحص الشامل";
+          }
+          $("#clock").textContent=label;
+          return;
+        }
         const mins = Math.ceil((next - now) / 60000),
           h = Math.floor(mins / 60),
           m = mins % 60;
@@ -623,11 +630,35 @@
           "دقيقة",
         );
         $("#clock").textContent =
-          "الفحص التالي بعد " +
+          "الفحص الشامل التالي بعد " +
           [h && hours, m && minutes].filter(Boolean).join(" و");
       }
       clock();
-      setInterval(clock, 60000);
+      setInterval(clock, 10000);
+      let polling=false;
+      async function refreshClock(){
+        if(document.hidden || polling) return;
+        polling=true;
+        try {
+          const result=await recentRuns(read,"clock",true);
+          sessionStorage.removeItem("ihx221.runs");
+          slotRuns=result.workflow_runs;
+          clock();
+          if (slotRuns.some(x=>x.event!=="push" && x.status!=="completed")){
+            $("#state").className="";
+            $("#state").textContent="عملية مزامنة قيد الانتظار أو التنفيذ";
+          } else if (slotRuns[0] && window.lastRunState &&
+            window.lastRunState!==slotRuns[0].id+"-"+slotRuns[0].status){
+            location.reload();
+          }
+        } catch {
+          slotRuns=null;
+          $("#state").className="warn";
+          $("#state").textContent="تعذّر تحديث سجل التشغيل";
+        } finally {polling=false;}
+      }
+      setInterval(refreshClock,180000);
+      document.addEventListener("visibilitychange",refreshClock);
       function mixed(node, text) {
         for (const part of text.split(
           /(\/altsource|[A-Za-z0-9]+(?:[.#+_-][a-zA-Z0-9]+)*\+?)/g,
@@ -1185,13 +1216,16 @@
               .sort(
                 (a, b) => Date.parse(b.created_at) - Date.parse(a.created_at),
               );
+            slotRuns=runs;
+            clock();
+            if(runs[0]) window.lastRunState=runs[0].id+"-"+runs[0].status;
             const ok = (x) =>
               x?.status === "completed" &&
               x.conclusion === "success" &&
               timeOK(x.updated_at);
             for (const [key, title] of [
               ["schedule", "الفحص المجدول"],
-              ["workflow_dispatch", "الفحص اليدوي"],
+              ["workflow_dispatch", "الفحص عند الطلب"],
               ["push", "التحقّق من النشر"],
             ]) {
               const x = runs.find((t) => t.event === key);
@@ -1294,7 +1328,7 @@
               );
               return;
             }
-            if (stale || !ok(checks.find((x) => x.event === "schedule"))) {
+            if (!slotInfo(Date.now(),runs).next || stale || !ok(checks.find((x) => x.event === "schedule"))) {
               state("راجع سجلّ الفحوصات المجدولة");
               return;
             }
@@ -1314,6 +1348,7 @@
             }
           })
           .catch(() => {
+            slotRuns=null; clock();
             $("#metric").textContent = "سجلّ التشغيل غير متاح";
             if (hasStatus && appsOK && !count)
               state("تعذّر تأكيد نتيجة الفحص الأخير");

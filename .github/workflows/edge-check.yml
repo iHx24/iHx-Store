@@ -1,0 +1,21 @@
+name: Monitor regression
+on:
+  push:
+    branches: [monitor-free, main]
+    paths: ['edge/**','wrangler.toml','docs/index.html','docs/health221.js','ui.cjs','catalog.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 tests.py
+      - run: node --test edge/test.mjs
+      - run: |
+          npm ci --prefix qa --ignore-scripts --no-fund --no-audit
+          NODE_PATH="$GITHUB_WORKSPACE/qa/node_modules" CHROME="$(command -v google-chrome)" node ui.cjs

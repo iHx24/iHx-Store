@@ -1,5 +1,5 @@
 const contract = {
-  "release": "2.2.1",
+  "release": "3.0.0",
   "schema": 2,
   "approved": {
     "BattLab": "com.huami.battlab",

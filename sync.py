@@ -1,4 +1,4 @@
-"""iHx-Store 2.2.1 • Read published metadata. Never run downloaded packages."""
+"""iHx-Store 3.0.0 • Read published metadata. Never run downloaded packages."""
 
 import datetime as dt
 import hashlib
@@ -21,7 +21,7 @@ RAW = "https://raw.githubusercontent.com/"
 SITE = "https://ihx24.github.io/iHx-Store/"
 API = "https://api.github.com/repos/"
 OUT = Path("docs")
-VERSION = "2.2.1"
+VERSION = "3.0.0"
 SCHEMA = 2
 METRICS = {"calls": 0, "packages": 0, "bytes": 0}
 LC_LINK_HASH = "726f334872005d5a91c3f5e8eae5705fbb765d5d64d3c7e6109cd8201cfe0e48"

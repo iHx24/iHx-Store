@@ -216,7 +216,9 @@ const engine = process.env.ENGINE || "chromium";
     assert.equal(requests, 1, "cached repeated view");
     reset();
     d.evidence = { run: "102", head: "a".repeat(40) };
-    runs[0].created_at = new Date(Date.parse(d.changed) - 10000).toISOString();
+    d.changed = new Date().toISOString();
+    runs[0].created_at = d.changed;
+    runs[0].updated_at = d.changed;
     pinned = {};
     await show();
     assert.equal(

@@ -1,12 +1,13 @@
 "use strict";
 // Cache only the small public run summary. Never cache source data or errors.
-async function recentRuns(read, snapshot) {
+async function recentRuns(read, snapshot, fresh = false) {
   const key = "ihx221.runs",
     now = Date.now();
   try {
     const hit = JSON.parse(sessionStorage.getItem(key));
     if (
-      hit?.snapshot === snapshot &&
+      !fresh && hit?.snapshot === snapshot &&
+      slotInfo(now,hit.rows).next &&
       now >= hit.saved &&
       now - hit.saved < 90000 &&
       Array.isArray(hit.rows)
@@ -14,7 +15,7 @@ async function recentRuns(read, snapshot) {
       return { workflow_runs: hit.rows };
   } catch {}
   const result = await read(
-    "https://api.github.com/repos/iHx24/iHx-Store/actions/workflows/sync.yml/runs?branch=main&per_page=8",
+    "https://api.github.com/repos/iHx24/iHx-Store/actions/workflows/sync.yml/runs?branch=main&per_page=50",
   );
   const rows = result.workflow_runs.map(
     ({
@@ -37,7 +38,7 @@ async function recentRuns(read, snapshot) {
       conclusion,
     }),
   );
-  if (rows.length && rows.every((r) => r.status === "completed")) {
+  if (!fresh && rows.length && rows.every((r) => r.status === "completed")) {
     try {
       sessionStorage.setItem(
         key,
@@ -96,4 +97,21 @@ function validExternal(name, row) {
         ")$",
     ).test(row.value)
   );
+}
+
+// A missed slot must remain visible until a real scheduled run is recorded.
+function slotInfo(now, runs) {
+  const period = 43200000, offset = 315 * 60000;
+  const start = Math.floor((now-offset)/period)*period+offset;
+  const current = runs?.find(x => x.event==="schedule" &&
+    Date.parse(x.created_at)>=start && Date.parse(x.created_at)<=now+5000);
+  const minutes = Math.floor((now-start)/60000);
+  if (!runs) return {label:"جارٍ التحقق من موعد الفحص الشامل"};
+  if (!current) return {label: minutes ?
+    "لم يُسجَّل بدء الفحص الشامل منذ الموعد · "+minutes.toLocaleString("ar-SA-u-nu-arab")+" د" :
+    "حان موعد الفحص الشامل · بانتظار تسجيل البدء"};
+  if (current.status!=="completed")
+    return {label:current.status==="in_progress"?"الفحص المجدول قيد التنفيذ":"الفحص المجدول في الانتظار"};
+  if (current.conclusion!=="success") return {label:"لم ينجح الفحص المجدول الأخير"};
+  return {next:start+period};
 }
