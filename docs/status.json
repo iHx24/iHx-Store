@@ -3,14 +3,14 @@
   "records": {
     "NeoFreeBird Twitter": {
       "section": "sources",
-      "note": "واجهة Twitter من سورس مطوّر NeoFreeBird. تشترك مع نسخة X في معرّف التطبيق. اختر نسخة واحدة فقط.",
+      "note": "تتوفّر واجهة Twitter عبر مصدر مطوّر NeoFreeBird. تتشارك نسختا Twitter وX معرّف التطبيق نفسه، لذا اختر إحداهما فقط.",
       "link": "https://raw.githubusercontent.com/NeoFreeBird/app/refs/heads/v7/resources/AltSource.json",
       "value": "12.53",
       "kind": "official"
     },
     "iPadn": {
       "section": "sources",
-      "note": "بعد ربط الترخيص، أرسل /altsource للبوت أو افتح تحديث البرنامج في التطبيق. احتفظ بالرابط على جهازك.",
+      "note": "بعد ربط الترخيص، أرسل الأمر /altsource إلى بوت المطوّر، أو افتح خيار تحديث البرنامج داخل التطبيق. احتفظ برابط مصدرك الشخصي على جهازك ولا تشاركه مع الآخرين.",
       "page": "https://t.me/ipadn_bot",
       "reference": "https://t.me/s/ipadn_official",
       "value": "3.0.5",
@@ -18,7 +18,7 @@
     },
     "LocalDevVPN": {
       "section": "sources",
-      "note": "البناء يتطلب دخول GitHub. يلزم التحقق من صلاحية VPN بعد التوقيع. يمكن للمستخدم السابق مراجعة مشترياته في App Store.",
+      "note": "يتطلّب إنشاء نسخة من التطبيق تسجيل الدخول إلى GitHub. تحقّق من صلاحية استخدام الشبكة الخاصة الافتراضية (VPN) بعد التوقيع. إذا سبق لك تنزيل التطبيق، فراجع مشترياتك في App Store.",
       "page": "https://github.com/jkcoxson/LocalDevVPN",
       "value": "1.4.0",
       "kind": "code"
@@ -28,8 +28,13 @@
   "markers": {
     "LCSign": "2551a5b9df42b89beabb8c32f5d56722599f6d6337a0f65cdcc7a5a00c24a97d"
   },
-  "changed": "2026-12-31T02:16:32+00:00",
+  "changed": "2026-12-31T02:26:38+00:00",
   "history": [
+    {
+      "date": "2026-12-31T02:16:32+00:00",
+      "issues": [],
+      "reasons": {}
+    },
     {
       "date": "2026-12-31T02:07:26+00:00",
       "issues": [],
@@ -80,26 +85,26 @@
     "SideStore"
   ],
   "manifest": {
-    "header": "73dc7bdcb49e42683cbaeb3e5485a5e7767e4eae2cdc804bc54014a08bf7c0d7",
+    "header": "1cc50a76e8acf2204bdb361c940b8104fe97d00e1aa5df505c73d4757a725c12",
     "apps": {
-      "BattLab": "125206e3aa0f27db2d8e1ca90bad9945fb6b831b6f8ce769e330cc4d57d81c07",
-      "Feather": "7dbe85086dee47a9a43a616e527c6e21a7158860a887864e8247024074047338",
-      "NeoFreeBird X": "c0bfb8b2d564f1b0bf97b36a9becd9bb317b624d4c14c7a3abd005cf018981c5",
-      "RXTikTok": "73d1a46a699b2b0403f28b13d0c3555a68e58332938f5a084c5407fa4ebd213e",
-      "LCSign": "513d27e1b098ed36f2277121eedf3ba815727dad48a3224856c591ddc6e733ca",
-      "WQ Files": "997c80eaefe8f87bb42cdec91c302e775ee4727f94d138e7eaffb71642f7b50b",
-      "Cyanide Terminus": "4eb37cf6e703ba53c45def0b611842f0e5fb82642168b8e94123c8d677859f22",
-      "Samae": "289ce19862e7375be9fb82c32262ff3d85dc7f5045df3051d298c1cdb118dbc2",
-      "FilzaJailed27": "ff7c9561befc55f23615e723cca56d2de11478de83877bbc4f06237105354b49",
-      "Jinsb": "ac36ceec676cd915dbb305481700f18664348adfdcc1e0a3060dd1da42196f04",
-      "Lara-F2": "58c7f946bd47d766d8700df98d979385d6ba252f1bb2460a6683c65417593f7a",
-      "SideInstaller": "a37a076f58eae46e4c9be7ebacda9bb7ddc3698f07310a8894f10c402169ba99",
-      "SideStore": "3463e57289d7b043af6e0481ca262820ec679f62762200ab65e6a9fcacaeb888"
+      "BattLab": "366ed1c3d9a9ca7094cda212684dbb0d73e32b97a248167d8fa95dcb6fc4088b",
+      "Feather": "a6da46d5a88bc62e57b159e8f3ac6e340d90e3b341a9cf943614625ae785e59a",
+      "NeoFreeBird X": "2dd2f0739532116e34217ad78800c00838aa3007502e3ab8db68e8d23cb75688",
+      "RXTikTok": "e5463bac9cc40ef1d169fd44763ac2a2f3214ea7d0dff1356783ba22e0500006",
+      "LCSign": "ad912ad74dbdc864a43ec9b9ace1acdd8bb002c9c5e7988a3e87b709653f858d",
+      "WQ Files": "e8d4f0bcd0c8c7f22339eec843f8ad5352384494538cd5739025d87bb7c2259a",
+      "Cyanide Terminus": "8af3111accf66cda2a9035f2f58c6752e0986e5537a71236457ebcb567a83578",
+      "Samae": "769647bfa6a52ad0f176e873807c74bf9cfc6162ef477fee37b848805169ee54",
+      "FilzaJailed27": "4f18a8d01562c0d04cb95a7ef40ef9c07ba1b609fdb5ec103097073b4f9f475d",
+      "Jinsb": "2792088d1e35912e0460275a556a5d973db90a679caebadd7aa8ff3def309ada",
+      "Lara-F2": "d31fdd7f00fed35cd566bf7486003851152542a8176b4e190148d7a61738606c",
+      "SideInstaller": "6316020a4a6040d6d9ae0430ac60524627bbc1bb9e1d6cd7858b3f117d55d0fd",
+      "SideStore": "9850595e12ef094a1cc63a71b96e9204a1956be5e8a4db8b50c44c972be18d39"
     },
     "records": {
-      "NeoFreeBird Twitter": "c1a792c0a660c42f211840b2ab04692c74860e53b94841d53d9a083ce95e38a7",
-      "iPadn": "20230464d9d232b36a8a51fe1e8cdd2a56f3bdef96046220a59cc7a8bdca81f1",
-      "LocalDevVPN": "37a3dec965f4b4bacc163661c046ca551677adf47e4df3d21c2b4647095798de"
+      "NeoFreeBird Twitter": "1d8cc9463df163f3d63c2496a3e1b7852d5c12f6604d8ddbd4c0483e37e8db64",
+      "iPadn": "da58ccdd8839b21c1fb390308b6a066a47e1e78aa70e0fa93bbdbb279e3e113a",
+      "LocalDevVPN": "fad0f1f6196ec14d4155bb4c2acca9b8146c1af682a39d77a8bf70f5b4f67c27"
     }
   },
   "evidence": {

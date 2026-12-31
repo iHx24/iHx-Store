@@ -441,7 +441,9 @@ class Checks(unittest.TestCase):
 
     def test_arabic_decimals(self):
         c = m.CAT[self.a["name"]]
-        with patch.dict(c, ar="متوافق مع 16.0 حتى 17.2.1. تحقق من النسخة."):
+        with patch.dict(
+            c, ar="يدعم الإصدارات من 16.0 إلى 17.2.1. تحقّق من إصدار النظام."
+        ):
             self.assertEqual(m.present(self.a["name"], [], {})["subtitle"], c["ar"])
 
     def test_required_fields(self):

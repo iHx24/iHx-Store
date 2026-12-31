@@ -6,9 +6,10 @@
     "bundle": "com.huami.battlab",
     "pattern": "BattLab_[0-9.]+\\.ipa",
     "icon": "https://raw.githubusercontent.com/huami1314/BattLab/main/Sources/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
-    "ar": "قراءة تقارير البطارية المحلية ومتابعة صحتها ودورات الشحن.",
+    "ar": "صحة البطارية ودورات الشحن",
     "en": "Battery diagnostics from local analytics.",
-    "channel": "stable"
+    "channel": "stable",
+    "descriptionAR": "يعرض حالة البطارية وعدد دورات الشحن استنادًا إلى تقارير التحليل المحفوظة على جهازك."
   },
   "Feather": {
     "section": "store",
@@ -17,9 +18,10 @@
     "bundle": "thewonderofyou.Feather",
     "pattern": "Feather\\.ipa",
     "icon": "https://raw.githubusercontent.com/claration/feather/main/Feather/Resources/Assets.xcassets/AppIcon.appiconset/feather.png",
-    "ar": "تنظيم التطبيقات ومصادرها وإدارة التوقيع على الجهاز.",
+    "ar": "إدارة مصادر التطبيقات وتوقيعها",
     "en": "On-device signing and source management.",
-    "channel": "stable"
+    "channel": "stable",
+    "descriptionAR": "يتيح لك تنظيم التطبيقات وإدارة مصادرها وتوقيع ملفاتها على جهازك."
   },
   "NeoFreeBird Twitter": {
     "section": "sources",
@@ -27,7 +29,7 @@
     "link": "https://raw.githubusercontent.com/NeoFreeBird/app/refs/heads/v7/resources/AltSource.json",
     "bundle": "com.atebits.Tweetie2",
     "variant": "Twitter",
-    "note": "واجهة Twitter من سورس مطوّر NeoFreeBird. تشترك مع نسخة X في معرّف التطبيق. اختر نسخة واحدة فقط."
+    "note": "تتوفّر واجهة Twitter عبر مصدر مطوّر NeoFreeBird. تتشارك نسختا Twitter وX معرّف التطبيق نفسه، لذا اختر إحداهما فقط."
   },
   "NeoFreeBird X": {
     "section": "store",
@@ -36,9 +38,10 @@
     "bundle": "com.atebits.Tweetie2",
     "pattern": "NeoFreeBird-sideloaded-X_[0-9._]+\\.ipa",
     "icon": "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/x_icon_rounded.png",
-    "ar": "واجهة X الحالية. نسخة معدلة من طرف ثالث، تشترك مع نسخة Twitter في معرّف التطبيق فلا تثبّت معها معًا.",
+    "ar": "نسخة معدّلة بواجهة X",
     "en": "X branding. Third-party build sharing the Twitter variant identifier, so install one variant only.",
-    "channel": "stable"
+    "channel": "stable",
+    "descriptionAR": "نسخة عدّلها طرف ثالث لتعرض واجهة X. تشترك هذه النسخة مع نسخة Twitter في معرّف التطبيق، لذا اختر إحداهما فقط."
   },
   "RXTikTok": {
     "section": "store",
@@ -47,9 +50,10 @@
     "bundle": "com.zhiliaoapp.musically",
     "pattern": "RXTikTok-v[0-9.]+-[0-9.]+\\.ipa",
     "icon": "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/icons/RXLogo.jpg",
-    "ar": "نسخة معدلة من طرف ثالث. تتطلب بعض المزايا ترخيص المطور.",
+    "ar": "نسخة معدّلة من TikTok",
     "en": "Third-party modification. Licensing may apply.",
-    "channel": "stable"
+    "channel": "stable",
+    "descriptionAR": "نسخة من TikTok عدّلها طرف ثالث. تتطلّب بعض المزايا ترخيصًا من المطوّر."
   },
   "LCSign": {
     "section": "store",
@@ -57,9 +61,10 @@
     "publisher": "huamidev",
     "bundle": "com.huami.LoadController",
     "icon": "https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/lc.png",
-    "ar": "إدارة ملفات التطبيقات والتوقيع المحلي. رابط تنزيل الناشر العام.",
+    "ar": "إدارة ملفات التطبيقات وتوقيعها",
     "en": "Local signing and app management via the public publisher link.",
-    "channel": "stable"
+    "channel": "stable",
+    "descriptionAR": "يتيح لك إدارة ملفات التطبيقات وتوقيعها على جهازك. يوفّر الناشر رابطًا مباشرًا للتنزيل، وقد يتغيّر الملف المتاح عبر الرابط نفسه."
   },
   "WQ Files": {
     "section": "store",
@@ -68,9 +73,10 @@
     "bundle": "cz.kolbi.wqfiles",
     "pattern": "WQFiles\\.ipa",
     "icon": "https://raw.githubusercontent.com/kolbicz/WQFiles/main/icons/AppIcon1024.png",
-    "ar": "تصفح الملفات وإدارة بيانات التطبيقات وتنظيف الذاكرة المؤقتة على iOS 15 إلى 27.",
+    "ar": "إدارة الملفات وبيانات التطبيقات",
     "en": "File browser, app data manager and cache cleaner for iOS 15 to 27.",
-    "channel": "stable"
+    "channel": "stable",
+    "descriptionAR": "يتيح تصفّح الملفات وإدارة بيانات التطبيقات ومسح ذاكرة التخزين المؤقت. يشمل نطاق التوافق المعلن إصدارات iOS من 15 إلى 27."
   },
   "Cyanide Terminus": {
     "section": "store",
@@ -79,9 +85,10 @@
     "bundle": "com.zeroxjf.ios-cyanide1",
     "pattern": "Cyanide-[0-9.]+-beta[0-9]+\\.ipa",
     "icon": "https://raw.githubusercontent.com/kolbicz/Cyanide-terminus/main/Cyanide/Assets.xcassets/AppIcon.appiconset/icon-ios-60x60@3x.png",
-    "ar": "تشغيل التعديلات وتخصيص النظام على iOS 27.0 إلى 27.2.1. إصدار تجريبي.",
+    "ar": "تخصيص النظام · إصدار تجريبي",
     "en": "Tweak runner and system customization toolkit for iOS 27.0-27.2.1. Beta release.",
-    "channel": "preview"
+    "channel": "preview",
+    "descriptionAR": "إصدار تجريبي لتخصيص النظام وتشغيل التعديلات. يشمل نطاق التوافق المعلن إصدارات iOS من 27.0 إلى 27.2.1."
   },
   "Samae": {
     "section": "store",
@@ -90,9 +97,10 @@
     "bundle": "com.hitori.samae",
     "pattern": "Samae_[0-9.]+\\.ipa",
     "icon": "https://raw.githubusercontent.com/Mikasa-san/Samae/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
-    "ar": "أدوات تخصيص للآيفون والآيباد على iOS 26 إلى 27.3، تشمل السمات والخلفيات وشريط الحالة.",
+    "ar": "تخصيص المظهر وشريط الحالة",
     "en": "Customization toolbox for iPhone and iPad on iOS 26-27.3, including themes, wallpapers and status bar.",
-    "channel": "stable"
+    "channel": "stable",
+    "descriptionAR": "يتيح تخصيص السمات والخلفيات وشريط الحالة على آيفون وآيباد. يمتد نطاق التوافق المعلن من الإصدار 26 إلى 27.3."
   },
   "FilzaJailed27": {
     "section": "store",
@@ -101,9 +109,10 @@
     "bundle": "com.34306.filza5",
     "pattern": "FilzaJailed27\\.ipa",
     "icon": "https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/filza.png",
-    "ar": "مدير ملفات Filza بدعم iOS 17.0 إلى 26.0.1 و27.0 إلى 27.2.1.",
+    "ar": "إدارة الملفات باستخدام Filza",
     "en": "Filza file manager supporting iOS 17.0-26.0.1 and 27.0-27.2.1.",
-    "channel": "stable"
+    "channel": "stable",
+    "descriptionAR": "مدير ملفات يدعم مجموعتين من إصدارات iOS، من 17.0 إلى 26.0.1، ومن 27.0 إلى 27.2.1."
   },
   "Jinsb": {
     "section": "store",
@@ -112,9 +121,10 @@
     "bundle": "com.34306.jinsb",
     "pattern": "jinsb\\.ipa",
     "icon": "https://raw.githubusercontent.com/34306/jinsb/main/jinsb/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
-    "ar": "تطبيق jinsb من المطور 34306.",
+    "ar": "تطبيق Jinsb من المطوّر 34306",
     "en": "jinsb by developer 34306.",
-    "channel": "stable"
+    "channel": "stable",
+    "descriptionAR": "تطبيق يطوّره 34306. يمكنك مراجعة تفاصيل كل إصدار في صفحة المطوّر."
   },
   "Lara-F2": {
     "section": "store",
@@ -123,9 +133,10 @@
     "bundle": "com.roooot.lara",
     "pattern": "lara-f2\\.ipa",
     "icon": "https://raw.githubusercontent.com/Ping-2o/lara-f2/main/TweakLoader/App/Assets.xcassets/AppIcon.appiconset/out.png",
-    "ar": "أدوات تخصيص lara لإصدارات Terminus.",
+    "ar": "أدوات التخصيص لإصدارات Terminus",
     "en": "lara customization toolbox, Terminus builds.",
-    "channel": "preview"
+    "channel": "preview",
+    "descriptionAR": "تضمّ هذه النسخة من Lara مجموعة أدوات للتخصيص ضمن إصدارات Terminus."
   },
   "SideInstaller": {
     "section": "store",
@@ -134,15 +145,16 @@
     "bundle": "com.frizzlem.sideinstaller",
     "pattern": "SideInstaller\\.ipa",
     "icon": "https://raw.githubusercontent.com/FrizzleM/SideInstaller/main/ios-app/Assets.xcassets/AppIcon.appiconset/AppIcon~ios-marketing.png",
-    "ar": "تثبيت SideStore على iOS 27 بالكامل من الجهاز نفسه.",
+    "ar": "تثبيت SideStore من الجهاز",
     "en": "Installs SideStore on iOS 27, fully on-device.",
-    "channel": "stable"
+    "channel": "stable",
+    "descriptionAR": "يتيح لك تثبيت SideStore مباشرةً من جهازك على نظام iOS 27. هذا التطبيق أداة للتثبيت، وله سجلّ منفصل عن متجر SideStore."
   },
   "iPadn": {
     "section": "sources",
     "provider": "personal",
     "page": "https://t.me/ipadn_bot",
-    "note": "بعد ربط الترخيص، أرسل /altsource للبوت أو افتح تحديث البرنامج في التطبيق. احتفظ بالرابط على جهازك.",
+    "note": "بعد ربط الترخيص، أرسل الأمر /altsource إلى بوت المطوّر، أو افتح خيار تحديث البرنامج داخل التطبيق. احتفظ برابط مصدرك الشخصي على جهازك ولا تشاركه مع الآخرين.",
     "announcement": "3.0.5",
     "reference": "https://t.me/s/ipadn_official"
   },
@@ -151,7 +163,7 @@
     "provider": "build",
     "repo": "jkcoxson/LocalDevVPN",
     "page": "https://github.com/jkcoxson/LocalDevVPN",
-    "note": "البناء يتطلب دخول GitHub. يلزم التحقق من صلاحية VPN بعد التوقيع. يمكن للمستخدم السابق مراجعة مشترياته في App Store."
+    "note": "يتطلّب إنشاء نسخة من التطبيق تسجيل الدخول إلى GitHub. تحقّق من صلاحية استخدام الشبكة الخاصة الافتراضية (VPN) بعد التوقيع. إذا سبق لك تنزيل التطبيق، فراجع مشترياتك في App Store."
   },
   "SideStore": {
     "section": "store",
@@ -161,8 +173,9 @@
     "bundle": "com.SideStore.SideStore",
     "pattern": "SideStore\\.ipa",
     "icon": "https://raw.githubusercontent.com/SideStore/SideStore/0.7.0-alpha/AltStore/Resources/Icons.xcassets/AppIcon.appiconset/1024.png",
-    "ar": "تثبيت التطبيقات وتجديد توقيعها على الجهاز.",
+    "ar": "تثبيت التطبيقات وتجديد توقيعها",
     "en": "SideStore Team’s GitHub Latest release. An alpha label indicates experimental software. Initial pairing and a local VPN may be required.",
-    "channel": "latest"
+    "channel": "latest",
+    "descriptionAR": "يتيح لك تثبيت التطبيقات وتجديد توقيعها على جهازك. قد يتطلّب الإعداد الأولي إقران الجهاز واستخدام شبكة خاصة افتراضية محلية (VPN)."
   }
 }

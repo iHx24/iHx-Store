@@ -150,6 +150,51 @@ const engine = process.env.ENGINE || "chromium";
     await p.evaluate(
       () => (window.firstCard = document.querySelector("article")),
     );
+    for (const word of ["البطارية", "البَطَّارِيَّة", "البطـارية"]) {
+      await p.fill("#search", word);
+      assert.equal(await count(), 1);
+      assert.equal(
+        await p.locator("article:visible strong").textContent(),
+        "BattLab",
+      );
+      assert.equal(
+        await p.locator("#info").textContent(),
+        "عدد نتائج البحث · ١",
+      );
+    }
+
+    await p.fill("#search", "ادارة الملفات");
+    assert.ok((await count()) > 0);
+    assert.equal(
+      await p.locator("article details p[lang=en][dir=ltr]").count(),
+      13,
+    );
+    assert.equal(await p.locator("article dl").count(), 13);
+    assert.equal(await p.locator('bdi:text-is("/altsource")').count(), 1);
+    assert.equal(
+      await p.locator("#stats").textContent(),
+      "١٣ تطبيقًا في المتجر · ٣ مصادر مستقلة",
+    );
+    for (const a of s.apps) {
+      const box = p
+        .locator("article")
+        .filter({
+          has: p.locator("strong").and(p.getByText(a.name, { exact: true })),
+        })
+        .first();
+      assert.equal(
+        await box.locator("div > small").first().textContent(),
+        a.subtitle,
+      );
+      assert.equal(
+        await box.locator("details p").first().textContent(),
+        a.localizedDescription.split("\n")[0],
+      );
+      assert.equal(
+        await box.locator("dd").first().textContent(),
+        a.versions[0].version,
+      );
+    }
     await p.fill("#search", "Twitter");
     assert.equal(await count(), 1);
     const link = d.records["NeoFreeBird Twitter"].link;

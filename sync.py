@@ -299,7 +299,7 @@ def present(name, versions, perms):
         if "publisher" in c
         else c["repo"].split("/")[0],
         "iconURL": c["icon"],
-        "localizedDescription": c["ar"] + "\n" + c["en"],
+        "localizedDescription": c["descriptionAR"] + "\n" + c["en"],
         "subtitle": c["ar"].strip(),
         "versions": versions,
         "appPermissions": perms,
@@ -406,7 +406,7 @@ def package(name, item, tag, old=None, local=None):
         "size": item["size"],
         "sha256": item["digest"][7:],
         "minOSVersion": p["MinimumOSVersion"],
-        "localizedDescription": name + " " + display + " · " + c["ar"],
+        "localizedDescription": "الإصدار " + display + " · " + c["ar"],
     }
     return present(
         name,
@@ -468,8 +468,8 @@ def source(apps):
     return {
         "name": "iHx-Store",
         "identifier": ID,
-        "subtitle": "تطبيقات مختارة من مصادرها الأصلية",
-        "description": "التنزيل من ناشر كل مشروع. استخدم لوحة المتجر للوصول إلى المصادر المستقلة ومتابعة الإصدارات.",
+        "subtitle": "تطبيقات مختارة من مصادر ناشريها",
+        "description": "تُنزَّل ملفات التطبيقات مباشرةً من ناشريها. افتح لوحة المتجر لمتابعة الإصدارات والاطّلاع على المصادر المستقلة.",
         "website": SITE,
         "iconURL": ROOT + "icon.png",
         "headerURL": ROOT + "banner.png",
@@ -636,7 +636,7 @@ def external(name):
             ):
                 row.update(
                     kind="candidate",
-                    note="ظهر إصدار عام يتطلب التحقق من النشر والتوقيع قبل الإدراج.",
+                    note="نشر المطوّر إصدارًا جديدًا. نراجع ملف التطبيق ومتطلّبات توقيعه قبل إدراجه في المتجر.",
                 )
             else:
                 cfg = request(RAW + c["repo"] + "/main/Build.xcconfig").decode()

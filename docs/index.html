@@ -98,7 +98,7 @@
         font-size: clamp(25px, 3.6vw, 38px);
         line-height: 1.4;
         margin: 6px 0 9px;
-        letter-spacing: -0.6px;
+        letter-spacing: normal;
       }
       .minor {
         font-size: 12px;
@@ -437,6 +437,57 @@
       article details p {
         white-space: pre-line;
       }
+      h1,
+      summary,
+      button,
+      .hint,
+      article p,
+      article small {
+        letter-spacing: normal;
+        line-height: 1.8;
+      }
+      article p[lang="en"] {
+        text-align: left;
+        color: var(--b);
+        line-height: 1.55;
+      }
+      article dl {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 0.3em 1em;
+        font-size: 14px;
+      }
+      article dt {
+        color: var(--b);
+      }
+      article dd {
+        margin: 0;
+        text-align: end;
+        direction: ltr;
+        unicode-bidi: isolate;
+      }
+      article dd:last-child {
+        direction: rtl;
+      }
+      article bdi {
+        unicode-bidi: isolate;
+      }
+      article p,
+      article small,
+      .hint {
+        word-break: normal;
+        overflow-wrap: break-word;
+      }
+      @media (max-width: 500px) {
+        article dl {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 0;
+        }
+        article dd {
+          margin-bottom: 0.5em;
+          text-align: right;
+        }
+      }
     </style>
   </head>
   <body>
@@ -444,25 +495,28 @@
       <b dir="ltr"
         ><img src="icon.png" alt="" />iHx-Store <small>2.2.1</small></b
       ><a href="https://github.com/iHx24/iHx-Store/actions/workflows/sync.yml"
-        >فحص يدوي عبر GitHub ↗</a
+        >الفحص اليدوي عبر GitHub ↗</a
       >
     </header>
     <section>
       <div class="intro">
         <b class="minor" dir="ltr">ALTSTORE CLASSIC</b>
-        <h1>تطبيقاتك ومصادرها</h1>
-        <p id="stats">جارٍ قراءة السورس…</p>
+        <h1>التطبيقات ومصادرها</h1>
+        <p id="stats">جارٍ تحميل بيانات المصدر…</p>
         <div class="buttons">
-          <a class="add" id="add" hidden>إضافة إلى AltStore</a
-          ><button id="copy" disabled>نسخ الرابط</button>
+          <a class="add" id="add" hidden>إضافة المصدر إلى AltStore</a
+          ><button id="copy" disabled>نسخ رابط المصدر</button>
         </div>
         <details id="help">
-          <summary>الرابط وطريقة الإضافة</summary>
+          <summary>كيفية إضافة المصدر</summary>
           <code id="feed" dir="ltr"></code
           ><small
-            >في AltStore Classic افتح Sources واضغط + والصق الرابط. إذا أضفته
-            سابقًا، حدّثه مباشرة. للفحص اليدوي اختر Run workflow من حساب يملك
-            صلاحية الكتابة.</small
+            >افتح قسم «المصادر» <bdi dir="ltr">(Sources)</bdi> في
+            <bdi dir="ltr">AltStore Classic</bdi>، ثم اضغط على علامة
+            <bdi dir="ltr">(+)</bdi> وألصق الرابط. إذا سبق أن أضفت المصدر، فيكفي
+            تحديثه. ولإجراء فحص يدوي، اختر <bdi dir="ltr">Run workflow</bdi> في
+            <bdi dir="ltr">GitHub</bdi> من حساب لديه صلاحية الكتابة في
+            المستودع.</small
           >
         </details>
       </div>
@@ -470,13 +524,14 @@
     </section>
     <div class="line"><span id="last"></span><span id="clock"></span></div>
     <div id="health" role="status">
-      <span id="state">جارٍ التحقق من الحالة…</span><small id="metric"></small>
+      <span id="state">جارٍ التحقّق من حالة المتجر…</span
+      ><small id="metric"></small>
     </div>
     <div id="notices" class="warn" role="alert"></div>
     <div class="bar">
-      <nav aria-label="تصنيف التطبيقات">
+      <nav aria-label="أقسام المتجر">
         <button data-mode="store" aria-pressed="true">المتجر</button
-        ><button data-mode="sources">المصادر</button
+        ><button data-mode="sources">المصادر المستقلة</button
         ><button data-mode="monitor">المتابعة</button
         ><button data-mode="all">الكل</button
         ><button data-mode="pending">بانتظار الاعتماد</button
@@ -485,26 +540,27 @@
       <input
         id="search"
         type="search"
-        placeholder="بحث في كل الأقسام"
-        aria-label="بحث"
+        placeholder="ابحث عن تطبيق أو مصدر"
+        aria-label="البحث في جميع الأقسام"
       />
     </div>
     <p class="hint" id="info" role="status"></p>
     <main></main>
     <details>
-      <summary>سجل التغييرات والفحوصات</summary>
+      <summary>سجلّ التغييرات والفحوصات</summary>
       <div id="logs"></div>
       <a href="https://github.com/iHx24/iHx-Store/actions/workflows/sync.yml"
-        >كل عمليات التشغيل ↗</a
+        >عرض جميع عمليات التشغيل ↗</a
       >
     </details>
     <p class="hint">
-      الفحص عند ٨:١٥ صباحًا ومساءً بتوقيت الرياض. قد يتأخر التشغيل السحابي.
-      البصمة تتحقق من تطابق الملف ولا تضمن أمانه أو نجاح التوقيع. راجع تعارض
-      المعرّفات إذا كنت تستخدم تطبيقات أخرى بالمعرّف نفسه.
+      يفحص المتجر المصادر يوميًا عند الساعة <bdi dir="ltr">٨:١٥</bdi> صباحًا
+      و<bdi dir="ltr">٨:١٥</bdi> مساءً بتوقيت الرياض. قد يتأخر بدء الفحص قليلًا.
+      يؤكّد تطابق البصمة أن الملف يطابق النسخة المرجعية، لكنه لا يضمن أمان الملف
+      أو نجاح توقيعه. إذا اشتركت نسختان في معرّف التطبيق، فاختر إحداهما فقط.
     </p>
     <footer>
-      <b dir="ltr">iHx-Store 2.2.1</b><a id="raw">السورس العام</a
+      <b dir="ltr">iHx-Store 2.2.1</b><a id="raw">ملف المصدر الرئيسي</a
       ><a href="https://github.com/iHx24/iHx-Store">المستودع ↗</a>
     </footer>
     <script src="contract.js?v=2.2.1-side1"></script>
@@ -520,10 +576,10 @@
       $("#copy").onclick = async () => {
         try {
           await navigator.clipboard.writeText(url);
-          $("#copy").textContent = "تم النسخ";
+          $("#copy").textContent = "نُسخ الرابط";
         } catch {
           $("#help").open = true;
-          $("#copy").textContent = "انسخ الرابط أدناه";
+          $("#copy").textContent = "انسخ رابط المصدر أدناه";
         }
       };
       const date = (t) =>
@@ -532,20 +588,61 @@
           timeStyle: "short",
           timeZone: "Asia/Riyadh",
         });
+      const digits = new Intl.NumberFormat("ar-SA-u-nu-arab", {
+        useGrouping: false,
+      });
+      const num = (n) => digits.format(n);
+      function quantity(n, one, two, few, many, single) {
+        const form = plural.select(n);
+        if (form === "one") return one;
+        if (form === "two") return two;
+        return (
+          num(n) +
+          " " +
+          (form === "few" ? few : form === "many" ? many : single)
+        );
+      }
+      const plural = new Intl.PluralRules("ar");
       function clock() {
-        let t = Date.now(),
-          next = new Date(t);
+        const now = Date.now(),
+          next = new Date(now);
         next.setUTCHours(5, 15, 0, 0);
-        while (+next <= t) next.setUTCHours(next.getUTCHours() + 12);
-        let m = Math.ceil((next - t) / 60000);
+        while (+next <= now) next.setUTCHours(next.getUTCHours() + 12);
+        const mins = Math.ceil((next - now) / 60000),
+          h = Math.floor(mins / 60),
+          m = mins % 60;
+        const hours = quantity(h, "ساعة", "ساعتين", "ساعات", "ساعة", "ساعة");
+        const minutes = quantity(
+          m,
+          "دقيقة",
+          "دقيقتين",
+          "دقائق",
+          "دقيقة",
+          "دقيقة",
+        );
         $("#clock").textContent =
-          "الموعد القادم بعد " + Math.floor(m / 60) + " س و " + (m % 60) + " د";
+          "الفحص التالي بعد " +
+          [h && hours, m && minutes].filter(Boolean).join(" و");
       }
       clock();
       setInterval(clock, 60000);
+      function mixed(node, text) {
+        for (const part of text.split(
+          /(\/altsource|[A-Za-z0-9]+(?:[.#+_-][a-zA-Z0-9]+)*\+?)/g,
+        )) {
+          if (!part) continue;
+          if (/^[A-Za-z0-9/]/.test(part)) {
+            const isolated = document.createElement("bdi");
+            isolated.dir = "ltr";
+            isolated.textContent = part;
+            node.append(isolated);
+          } else node.append(document.createTextNode(part));
+        }
+      }
       function el(parent, tag, txt) {
         const x = document.createElement(tag);
-        x.textContent = txt;
+        if (typeof txt === "string" && /[ء-ي]/.test(txt)) mixed(x, txt);
+        else x.textContent = txt;
         parent.append(x);
         return x;
       }
@@ -564,58 +661,44 @@
         }
       }
       const kinds = {
-        official: "سورس مستقل",
-        announcement: "إعلان المطوّر",
-        "last-confirmed": "آخر إعلان موثّق",
-        code: "إصدار الكود فقط",
-        candidate: "قيد التحقق",
-        tag: "وسم إصدار",
+        official: "مصدر المطوّر المستقل",
+        announcement: "بحسب إعلان المطوّر",
+        "last-confirmed": "آخر إعلان مؤكّد",
+        code: "إصدار الشفرة المصدرية",
+        candidate: "قيد المراجعة",
+        tag: "وسم الإصدار",
         unavailable: "غير متاح",
       };
       const explain = {
-        pending: "سجلات تنتظر المراجعة خارج السورس المنشور.",
+        pending: "تنتظر هذه التطبيقات المراجعة قبل إضافتها إلى المصدر الرئيسي.",
         store:
-          "التنزيل داخل AltStore من ناشر كل حزمة. افتح تفاصيل الملف لمراجعة الإصدار الداخلي والبصمة.",
+          "ينزّل AltStore كل تطبيق من ناشره مباشرةً. افتح «تفاصيل التطبيق» للاطّلاع على رقم الإصدار وبصمة الملف.",
         sources:
-          "قنوات مستقلة خارج السورس العام. لا تُدخل رابط ترخيصك الشخصي هنا.",
+          "تُدار هذه المصادر بصورة مستقلة عن المتجر. احتفظ بروابط الترخيص الشخصية على جهازك ولا تشاركها مع الآخرين.",
         monitor:
-          "أرقام من سجل الإصدارات العام، وقد تشمل إصدارات تجريبية. لا تتضمن ملفات للتثبيت.",
-        all: "جميع التطبيقات والقنوات وحالة المتابعة.",
-        error: "تُحفظ البيانات السابقة إذا تعذر فحص تحديث أو تغيّرت الصلاحيات.",
+          "نعرض الإصدارات المنشورة للمتابعة فقط، وقد تشمل نسخًا تجريبية. لا تتوفّر هنا ملفات للتثبيت.",
+        all: "تصفّح التطبيقات والمصادر المستقلة واطّلع على حالة كل منها.",
+        error:
+          "إذا تعذّر التحقّق من تحديث أو تغيّرت الأذونات، يحتفظ المتجر بآخر بيانات مؤكّدة إلى حين المراجعة.",
       };
       const errors = {
-        "check failed": "تعذّر التحقق",
-        "pending review": "سجل جديد ينتظر المراجعة",
-        "last-confirmed": "تعذّر تأكيد الإعلان الحالي",
-        "version review": "تغيّر نمط الإصدار",
-        "size mismatch": "الحجم غير مطابق",
-        "missing digest": "البصمة غير متاحة",
-        "bundle mismatch": "المعرّف غير مطابق",
-        "ambiguous asset": "ملف الإصدار غير محدد",
-        "not stable": "إصدار غير مستقر",
-        "permission change": "تغيّرت الصلاحيات",
-        "reused version": "أعيد استخدام رقم الإصدار والبناء",
-        "digest mismatch": "البصمة غير متطابقة",
-        "older release": "إصدار أقدم",
-        "new candidate": "يحتاج مراجعة",
-        html: "استجابة غير صالحة",
+        "check failed": "تعذّر التحقّق من المصدر",
+        "pending review": "بانتظار المراجعة",
+        "last-confirmed": "تعذّر تأكيد آخر إعلان للمطوّر",
+        "version review": "تغيّرت صيغة رقم الإصدار",
+        "size mismatch": "حجم الملف لا يطابق الحجم المعلن",
+        "missing digest": "بصمة الملف غير متاحة",
+        "bundle mismatch": "معرّف التطبيق لا يطابق المعرّف المعتمد",
+        "ambiguous asset": "تعذّر تحديد ملف الإصدار",
+        "not stable": "إصدار تجريبي خارج القناة المعتمدة",
+        "permission change": "تغيّرت أذونات التطبيق",
+        "reused version": "سبق استخدام رقمَي الإصدار والبناء معًا",
+        "digest mismatch": "بصمة الملف لا تطابق البصمة المعلنة",
+        "older release": "الإصدار المتاح أقدم من الإصدار المعتمد",
+        "new candidate": "يتطلّب الإصدار الجديد مراجعة",
+        html: "استجاب الموقع بصفحة ويب بدلًا من ملف التطبيق",
       };
       const names = Object.keys(contract.approved);
-      const summaries = [
-        "صحة البطارية ودورات الشحن",
-        "إدارة التوقيع والمصادر",
-        "واجهة X · اخترها أو Twitter فقط",
-        "نسخة معدّلة بميزات مرخّصة",
-        "إدارة ملفات التطبيقات والتوقيع",
-        "إدارة الملفات والذاكرة المؤقتة",
-        "تخصيص النظام · تجريبي",
-        "السمات والخلفيات وشريط الحالة",
-        "مدير ملفات Filza",
-        "تطبيق من المطوّر 34306",
-        "أدوات تخصيص Lara",
-        "إدارة تثبيت SideStore",
-        "تثبيت التطبيقات وتجديد توقيعها على الجهاز",
-      ];
       const independent = contract.external;
       const obj = (x) => !!x && typeof x === "object" && !Array.isArray(x),
         txt = (x) => typeof x === "string" && !!x.trim();
@@ -811,13 +894,14 @@
           $("#add").hidden = false;
           $("#copy").disabled = false;
         } else {
-          warn("تعذّر تأكيد اكتمال السورس. المعروض هو ما أمكن قراءته فقط.");
+          warn(
+            "تعذّر التحقّق من اكتمال البيانات. يمكنك تصفّح المعلومات المتاحة، وستُتاح الإضافة والنسخ بعد اكتمال التحقّق.",
+          );
           $("#add").hidden = true;
           $("#add").removeAttribute("href");
           $("#copy").disabled = true;
         }
-        if (!hasStatus)
-          warn("بيانات الحالة غير مكتملة أو غير متوافقة. لا يمكن تأكيد الفحص.");
+        if (!hasStatus) warn("تعذّرت قراءة حالة الفحص. حدّث الصفحة بعد قليل.");
         if (!valid) d = { issues: {}, history: [] };
         const rows = [
           ...kept.map((a) => ({ ...a, section: "store" })),
@@ -847,22 +931,44 @@
         };
         state(
           !appsOK || !hasStatus
-            ? "بيانات غير مكتملة"
+            ? "البيانات غير مكتملة"
             : count
-              ? "فحص جزئي · " + count + " للمراجعة"
-              : "بانتظار تأكيد آخر تشغيل",
+              ? "فحص جزئي · " +
+                quantity(
+                  count,
+                  "ملاحظة واحدة",
+                  "ملاحظتان",
+                  "ملاحظات",
+                  "ملاحظة",
+                  "ملاحظة",
+                )
+              : "جارٍ التحقّق من نتيجة الفحص الأخير",
         );
         $("#last").textContent = hasStatus
-          ? "آخر تغيير في البيانات · " + date(d.changed)
-          : "حالة البيانات غير معروفة";
+          ? "آخر تحديث للبيانات · " + date(d.changed)
+          : "وقت تحديث البيانات غير متاح";
         $("#stats").textContent =
           [
-            counts.store + " في المتجر",
-            counts.sources + " مصادر مستقلة",
-            counts.monitor + " للمتابعة",
+            quantity(
+              counts.store,
+              "تطبيق واحد",
+              "تطبيقان",
+              "تطبيقات",
+              "تطبيقًا",
+              "تطبيق",
+            ) + " في المتجر",
+            quantity(
+              counts.sources,
+              "مصدر مستقل",
+              "مصدران مستقلان",
+              "مصادر مستقلة",
+              "مصدرًا مستقلًا",
+              "مصدر مستقل",
+            ),
+            "للمتابعة · " + num(counts.monitor),
           ]
             .filter((_, i) => [counts.store, counts.sources, counts.monitor][i])
-            .join(" · ") || "لا توجد بيانات متاحة حاليًا";
+            .join(" · ") || "لا تتوفّر بيانات حاليًا";
         let mode = counts.store ? "store" : "all";
         for (const b of document.querySelectorAll("nav button")) {
           b.hidden =
@@ -897,49 +1003,58 @@
           let box = el(row, "div", "");
           el(box, "strong", n);
           if (v) {
-            el(box, "small", summaries[idx] || a.subtitle);
+            el(box, "small", a.subtitle);
             let more = el(box, "details", "");
-            el(more, "summary", "تفاصيل الملف");
-            el(more, "p", a.localizedDescription);
-            el(
-              more,
-              "p",
-              "الإصدار الداخلي " +
-                v.version +
-                " · البناء " +
-                v.buildVersion +
-                " · " +
-                (v.size / 1e6).toFixed(1) +
-                " MB · iOS " +
-                v.minOSVersion +
-                "+",
-            );
-            el(more, "small", date(v.date) + " · SHA-256");
+            el(more, "summary", "تفاصيل التطبيق");
+            const [arabic, ...english] = a.localizedDescription.split("\n");
+            el(more, "p", arabic);
+            if (english.length) {
+              const en = el(more, "p", english.join("\n"));
+              en.lang = "en";
+              en.dir = "ltr";
+            }
+            const fields = el(more, "dl", "");
+            for (const [title, value] of [
+              ["الإصدار الداخلي", v.version],
+              ["رقم البناء", v.buildVersion],
+              ["حجم الملف", (v.size / 1e6).toFixed(1) + " MB"],
+              ["الحد الأدنى للنظام", "iOS " + v.minOSVersion],
+              ["تاريخ إتاحة الملف", date(v.date)],
+            ]) {
+              el(fields, "dt", title);
+              el(fields, "dd", value).dir = "auto";
+            }
+            el(more, "small", "بصمة الملف (SHA-256)");
             el(more, "code", v.sha256).dir = "ltr";
             el(
               more,
               "p",
-              "الحد الأدنى من بيانات الحزمة. قد يختلف دعم جهازك، ويتطلب التثبيت توقيعًا متوافقًا.",
+              "يحدّد ملف التطبيق الحد الأدنى لإصدار النظام. قد يختلف التوافق الفعلي باختلاف الجهاز وطريقة التوقيع.",
             );
             if (a.appPermissions?.entitlements?.length)
               el(
                 more,
                 "small",
-                "صلاحيات معلنة · " + a.appPermissions.entitlements.length,
+                "عدد أذونات التوقيع المعلنة · " +
+                  num(a.appPermissions.entitlements.length),
               );
             if (n === "SideStore")
               el(
                 more,
                 "p",
-                "هذه نسخة المطوّر المحددة كأحدث إصدار على GitHub. قد يتطلب الإعداد الأول اقتران الجهاز وشبكة VPN محلية. لا تثبّت نسخة ثانية فوق نسخة قائمة من مصدر آخر دون مراجعة إعداداتك.",
+                "يعرض المتجر الإصدار الذي اختاره المطوّر على GitHub ضمن فئة Latest. إذا كنت تستخدم نسخة من مصدر آخر، فراجع إعداداتها قبل الانتقال إلى هذه النسخة.",
               );
             if (n === "LCSign")
               el(
                 more,
                 "p",
-                "رابط الناشر متغيّر المحتوى. بعض الصلاحيات خاصة بالنظام وقد تتأثر بالتوقيع.",
+                "قد تتأثّر بعض أذونات النظام عند إعادة توقيع التطبيق.",
               );
-            el(more, "a", "صفحة الناشر ↗").href =
+            el(
+              more,
+              "a",
+              n === "LCSign" ? "موقع الناشر ↗" : "صفحة الإصدار ↗",
+            ).href =
               n === "LCSign"
                 ? "https://www.sign.lc/"
                 : v.downloadURL
@@ -948,19 +1063,19 @@
                     .slice(0, -1)
                     .join("/");
           } else {
-            el(box, "small", a.note || "متابعة الإصدار فقط");
+            el(box, "small", a.note || "للاطّلاع على الإصدار فقط");
             if (hasStatus && safeLink(a.link)) {
-              el(box, "a", "إضافة سورس المطوّر ↗").href = add(a.link);
-              el(box, "a", " · عرض السورس الرسمي ↗").href = a.link;
+              el(box, "a", "إضافة مصدر المطوّر ↗").href = add(a.link);
+              el(box, "a", " · عرض المصدر الرسمي ↗").href = a.link;
             }
             if (safeLink(a.page))
               el(
                 box,
                 "a",
-                a.reference ? " بوت المطوّر ↗" : " موقع المشروع ↗",
+                a.reference ? " فتح بوت المطوّر ↗" : " موقع المشروع ↗",
               ).href = a.page;
             if (safeLink(a.reference))
-              el(box, "a", " · الإعلانات ↗").href = a.reference;
+              el(box, "a", " · إعلانات المطوّر ↗").href = a.reference;
           }
           let meta = el(row, "div", "");
           meta.className = "meta";
@@ -973,13 +1088,17 @@
             meta,
             "small",
             issue
-              ? errors[issue] || "تعذر التحديث"
+              ? errors[issue] || "تعذّر التحديث"
               : v
-                ? "ضمن السورس"
+                ? "ضمن المصدر الرئيسي"
                 : kinds[a.kind],
           );
           if (issue) sub.className = "warn";
-          const check = el(meta, "small", issue ? "آخر نجاح غير مؤكد" : "");
+          const check = el(
+            meta,
+            "small",
+            issue ? "تعذّر تأكيد آخر فحص ناجح" : "",
+          );
           return { row, a, issue, check, tile, v };
         });
         const sprite = new Image();
@@ -991,14 +1110,29 @@
         const empty = el(
           main,
           "p",
-          rows.length ? "لا توجد نتائج" : "تعذّرت قراءة البيانات.",
+          rows.length ? "لم نعثر على نتائج مطابقة." : "تعذّرت قراءة البيانات.",
         );
+        const searchKey = (value) =>
+          value
+            .toLowerCase()
+            .normalize("NFKC")
+            .replace(/[ً-ٰٟـ]/gu, "")
+            .replace(/[أإآٱ]/g, "ا")
+            .replace(/ى/g, "ي");
         function draw() {
-          const query = $("#search").value.trim().toLowerCase();
+          const query = searchKey($("#search").value.trim());
           let total = 0;
           for (const { row, a, issue } of cards) {
             row.hidden = query
-              ? !a.name.toLowerCase().includes(query)
+              ? !(
+                  /[ء-ي]/.test(query)
+                    ? searchKey(
+                        [a.name, a.subtitle, a.note, a.localizedDescription]
+                          .filter(Boolean)
+                          .join(" "),
+                      )
+                    : a.name.toLowerCase()
+                ).includes(query)
               : mode === "error"
                 ? !issue
                 : mode !== "all" && a.section !== mode;
@@ -1006,7 +1140,7 @@
           }
           empty.hidden = total > 0;
           $("#info").textContent = query
-            ? "نتائج البحث في كل الأقسام · " + total
+            ? "عدد نتائج البحث · " + num(total)
             : explain[mode];
         }
         $("#search").oninput = draw;
@@ -1032,7 +1166,7 @@
             ...d.history,
           ]) {
             const labels = h.issues.map(
-              (n) => n + " · " + (errors[h.reasons?.[n]] || "تعذر التحقق"),
+              (n) => n + " · " + (errors[h.reasons?.[n]] || "تعذّر التحقّق"),
             );
             el(
               $("#logs"),
@@ -1054,9 +1188,9 @@
               x.conclusion === "success" &&
               timeOK(x.updated_at);
             for (const [key, title] of [
-              ["schedule", "مجدول"],
-              ["workflow_dispatch", "يدوي"],
-              ["push", "تحقق النشر"],
+              ["schedule", "الفحص المجدول"],
+              ["workflow_dispatch", "الفحص اليدوي"],
+              ["push", "التحقّق من النشر"],
             ]) {
               const x = runs.find((t) => t.event === key);
               el(
@@ -1095,7 +1229,7 @@
             for (const c of cards) {
               if (!c.issue && lastGood)
                 c.check.textContent =
-                  "آخر دورة ناجحة · " + date(lastGood.updated_at);
+                  "آخر فحص ناجح · " + date(lastGood.updated_at);
               if (c.issue && c.a.section !== "pending") {
                 const prior = checks.find((x) => {
                   if (!ok(x)) return false;
@@ -1110,7 +1244,7 @@
                 });
                 if (prior)
                   c.check.textContent =
-                    "دورة سابقة بحسب السجل · " + date(prior.updated_at);
+                    "فحص سابق مسجّل · " + date(prior.updated_at);
               }
             }
             const stale =
@@ -1119,8 +1253,8 @@
             if (stale)
               warn(
                 scheduled
-                  ? "تأخر الفحص المجدول أكثر من ١٤ ساعة"
-                  : "لا يوجد تأكيد حديث للجدولة",
+                  ? "مضت أكثر من ١٤ ساعة على آخر فحص مجدول ناجح."
+                  : "لم نتمكّن من تأكيد نجاح فحص مجدول حديث.",
               );
             if (!latest) {
               state("بانتظار فحص المصادر");
@@ -1136,10 +1270,16 @@
                 "آخر فحص · " +
                 date(latest.updated_at) +
                 " · " +
-                Math.round(
-                  (Date.parse(latest.updated_at) - Date.parse(start)) / 1000,
-                ) +
-                " ث";
+                quantity(
+                  Math.round(
+                    (Date.parse(latest.updated_at) - Date.parse(start)) / 1000,
+                  ),
+                  "ثانية واحدة",
+                  "ثانيتان",
+                  "ثوانٍ",
+                  "ثانية",
+                  "ثانية",
+                );
             if (
               !ok(runs[0]) ||
               !ok(latest) ||
@@ -1147,13 +1287,13 @@
             ) {
               state(
                 runs[0].status !== "completed"
-                  ? "التشغيل جارٍ"
-                  : "لم ينجح آخر تشغيل أو فحص",
+                  ? "العملية قيد التنفيذ"
+                  : "تعذّر إكمال إحدى عمليات التحقّق بنجاح",
               );
               return;
             }
             if (stale || !ok(checks.find((x) => x.event === "schedule"))) {
-              state("تحقّق من سجل الجدولة");
+              state("راجع سجلّ الفحوصات المجدولة");
               return;
             }
             if (latest !== lastGood) {
@@ -1161,9 +1301,9 @@
               return;
             }
             if (!count) {
-              state("اكتمل الفحص دون ملاحظات", true);
+              state("اكتمل الفحص من دون ملاحظات", true);
               setTimeout(
-                () => state("حدّث الصفحة لتأكيد آخر فحص"),
+                () => state("حدّث الصفحة للتحقّق من آخر فحص"),
                 Math.max(
                   0,
                   Date.parse(scheduled.updated_at) + 14 * 3600000 - Date.now(),
@@ -1172,8 +1312,9 @@
             }
           })
           .catch(() => {
-            $("#metric").textContent = "سجل التشغيل غير متاح";
-            if (hasStatus && appsOK && !count) state("تعذّر تأكيد آخر تشغيل");
+            $("#metric").textContent = "سجلّ التشغيل غير متاح";
+            if (hasStatus && appsOK && !count)
+              state("تعذّر تأكيد نتيجة الفحص الأخير");
           });
       }
       Promise.allSettled(
@@ -1183,8 +1324,8 @@
       )
         .then((results) => drawPage(results.map((r) => r.value)))
         .catch(() => {
-          $("#state").textContent = "تعذّر عرض البيانات";
-          $("#stats").textContent = "أعد المحاولة لاحقًا";
+          $("#state").textContent = "تعذّر عرض بيانات المتجر";
+          $("#stats").textContent = "أعد المحاولة بعد قليل.";
         })
         .finally(() => (document.body.dataset.ready = "true"));
     </script>
