@@ -436,6 +436,8 @@
       }
       article details p {
         white-space: pre-line;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
       }
       h1,
       summary,
@@ -1006,13 +1008,13 @@
             el(box, "small", a.subtitle);
             let more = el(box, "details", "");
             el(more, "summary", "تفاصيل التطبيق");
-            const [arabic, ...english] = a.localizedDescription.split("\n");
-            el(more, "p", arabic);
-            if (english.length) {
-              const en = el(more, "p", english.join("\n"));
-              en.lang = "en";
-              en.dir = "ltr";
-            }
+            const description = el(more, "p", a.localizedDescription);
+            description.lang = "ar";
+            description.dir = "rtl";
+            el(more, "h4", "ما الجديد؟");
+            const notes = el(more, "p", v.localizedDescription);
+            notes.lang = "ar";
+            notes.dir = "rtl";
             const fields = el(more, "dl", "");
             for (const [title, value] of [
               ["الإصدار الداخلي", v.version],

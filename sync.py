@@ -299,7 +299,7 @@ def present(name, versions, perms):
         if "publisher" in c
         else c["repo"].split("/")[0],
         "iconURL": c["icon"],
-        "localizedDescription": c["descriptionAR"] + "\n" + c["en"],
+        "localizedDescription": c["descriptionAR"],
         "subtitle": c["ar"].strip(),
         "versions": versions,
         "appPermissions": perms,
@@ -406,7 +406,7 @@ def package(name, item, tag, old=None, local=None):
         "size": item["size"],
         "sha256": item["digest"][7:],
         "minOSVersion": p["MinimumOSVersion"],
-        "localizedDescription": "الإصدار " + display + " · " + c["ar"],
+        "localizedDescription": "ملاحظات هذا الإصدار قيد المراجعة.",
     }
     return present(
         name,

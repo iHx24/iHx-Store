@@ -28,8 +28,8 @@
       "bundleIdentifier": "com.huami.battlab",
       "developerName": "huami1314",
       "iconURL": "https://raw.githubusercontent.com/huami1314/BattLab/main/Sources/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
-      "localizedDescription": "يقرأ سجلات التحليلات اليومية على جهازك ويعرض سعة البطارية وعدد دورات الشحن وتغيّر السعة بمرور الوقت، من دون تعديل السجلات.\nBattery diagnostics from local analytics.",
-      "subtitle": "سعة البطارية ودورات الشحن",
+      "localizedDescription": "يعرض سجلًّا لحالة بطارية جهازك اعتمادًا على تقارير التحليلات اليومية التي يُنشئها النظام. يقرأ التقارير محليًا من دون تعديلها.\n\nأبرز المزايا\n• قارن سعة الشحن الكامل بأعلى سعة مسجّلة للبطارية.\n• راجع عدد دورات الشحن والمقاومة الداخلية وسعة التصميم.\n• تتبّع تغيّر السعة ونطاق الشحن اليومي وحالات التوقف المفاجئ.\n• انسخ القيم الأصلية لمراجعتها أو مقارنتها لاحقًا.\n\nتعتمد النتائج على البيانات المتاحة في تقارير الجهاز. وقد تختلف طريقة حساب السعة عن تلك المستخدمة في «الإعدادات».",
+      "subtitle": "استعرض سعة البطارية ودورات الشحن",
       "versions": [
         {
           "version": "0.1.2",
@@ -40,7 +40,7 @@
           "size": 269082,
           "sha256": "cddee2876d40a5f727d708b9cd42a0e19362e26cd66160d4dbcab312c01cca4c",
           "minOSVersion": "16.0",
-          "localizedDescription": "الإصدار 0.1.2 · سعة البطارية ودورات الشحن"
+          "localizedDescription": "اكتفى المطوّر بذكر رقم الإصدار 0.1.2، ولم يفصّل التغييرات."
         }
       ],
       "appPermissions": {
@@ -53,8 +53,8 @@
       "bundleIdentifier": "thewonderofyou.Feather",
       "developerName": "claration",
       "iconURL": "https://raw.githubusercontent.com/claration/feather/main/Feather/Resources/Assets.xcassets/AppIcon.appiconset/feather.png",
-      "localizedDescription": "يتيح لك إدارة التطبيقات ومصادرها على آيفون وآيباد، وتوقيع التطبيقات وتثبيتها باستخدام شهادات المطوّرين من Apple.\nOn-device signing and source management.",
-      "subtitle": "إدارة التطبيقات وتوقيعها وتثبيتها",
+      "localizedDescription": "أدِر تطبيقاتك على آيفون وآيباد، من استيراد ملف التطبيق إلى توقيعه وتثبيته على الجهاز.\n\nأبرز المزايا\n• تصفّح مصادر التطبيقات وراجع تفاصيل كل إصدار.\n• نظّم التطبيقات في المكتبة وتحقّق من توفّر تحديثات لها.\n• أدِر شهادات المطوّرين وملفات تعريف التزويد وخيارات التوقيع.\n\nيتطلّب التوقيع شهادة صالحة وملف تعريف مناسبًا للتطبيق والجهاز.",
+      "subtitle": "تطبيقاتك ومصادرها وشهادات التوقيع في مكان واحد",
       "versions": [
         {
           "version": "2.10.0",
@@ -65,7 +65,7 @@
           "size": 14207944,
           "sha256": "5eae7eb0ed3050a3f0d2e212c324e6ac8b7fa3f21721414e10c6ff952222fb6d",
           "minOSVersion": "16.0",
-          "localizedDescription": "الإصدار 2.10.1 · إدارة التطبيقات وتوقيعها وتثبيتها"
+          "localizedDescription": "• أصبح بإمكانك التحقّق من تحديثات التطبيقات داخل المكتبة.\n• أضيفت خيارات لدمج الاستحقاقات وتعطيل تأثير الزجاج السائل، وتنبيه قبل بدء التنزيل من رابط.\n• تظهر الآن أدنى نسخة مطلوبة من النظام في تفاصيل التطبيق. وأُضيف دعم الكورية ومصدر جديد للتطبيقات.\n• عولجت مشكلات الاستيراد على أجهزة ماك وتعطّل التطبيق عند فحص صلاحية الشهادة."
         }
       ],
       "appPermissions": {
@@ -78,8 +78,8 @@
       "bundleIdentifier": "com.atebits.Tweetie2",
       "developerName": "NeoFreeBird",
       "iconURL": "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/x_icon_rounded.png",
-      "localizedDescription": "نسخة معدّلة من طرف ثالث تحتفظ بمظهر X الحديث وتضيف خيارات لتخصيص الواجهة. تشترك مع نسخة Twitter في معرّف التطبيق، لذا اختر إحداهما فقط.\nX branding. Third-party build sharing the Twitter variant identifier, so install one variant only.",
-      "subtitle": "واجهة X الحديثة مع خيارات للتخصيص",
+      "localizedDescription": "نسخة معدّلة من طرف ثالث تحتفظ بالواجهة الحديثة لمنصة X وتمنحك خيارات إضافية لعرض المحتوى ومشاركته.\n\nأبرز المزايا\n• اختر فتح التطبيق على تبويب «أتابعهم».\n• خصّص طريقة عرض تاريخ الانضمام ووقته في الملف الشخصي.\n• احفظ الصوت وحده من مقاطع الفيديو.\n\nتتشارك هذه النسخة ونسخة Twitter معرّف التطبيق نفسه، لذا اختر إحداهما فقط.",
+      "subtitle": "خصّص تجربة تصفّح منصة X",
       "versions": [
         {
           "version": "12.53",
@@ -90,7 +90,7 @@
           "size": 280271774,
           "sha256": "7c2bd178149422c348939fe43404ea9d0a6f5a60c807a79ee8a1457eeabbba5d",
           "minOSVersion": "15.4",
-          "localizedDescription": "الإصدار 7.5.0 · واجهة X الحديثة مع خيارات للتخصيص"
+          "localizedDescription": "• حُدّث تطبيق X الأساسي إلى الإصدار 12.53 وجُدّدت قائمة نسخ تفاصيل الملف الشخصي.\n• أضيفت خيارات لحفظ الصوت وحده وتنسيق تاريخ الانضمام وفتح تبويب «أتابعهم» تلقائيًا.\n• عولجت مشكلات في تسجيل الدخول والنشر وموضع نافذة المشاركة على آيباد وعرض الصور المتحركة.\n• شملت تحسينات الترجمة العربية نصوص تخصيص صوت التحديث."
         }
       ],
       "appPermissions": {
@@ -137,8 +137,8 @@
       "bundleIdentifier": "com.zhiliaoapp.musically",
       "developerName": "RXTikTok",
       "iconURL": "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/icons/RXLogo.jpg",
-      "localizedDescription": "نسخة معدّلة من TikTok تضيف خيارات للردود النصية والملصقات المحفوظة وإدارة سلاسل التفاعل اليومي في المحادثات. قد تتطلّب بعض المزايا ترخيصًا من المطوّر.\nThird-party modification. Licensing may apply.",
-      "subtitle": "خيارات إضافية لمحادثات TikTok",
+      "localizedDescription": "نسخة معدّلة من طرف ثالث تضيف إلى تيك توك أدوات لإدارة التفاعل اليومي والمحادثات ومتابعة وقت المشاهدة.\n\nأبرز المزايا\n• خصّص الردود النصية والملصقات المحفوظة لكل محادثة.\n• تابع سلاسل التفاعل اليومي في المحادثات الفردية والجماعية.\n• حدّد وقت المشاهدة أو عدد المقاطع وراجع استخدامك خلال الأسبوع.\n\nقد تتطلّب بعض المزايا ترخيصًا من المطوّر.",
+      "subtitle": "نظّم محادثاتك ووقت المشاهدة في تيك توك",
       "versions": [
         {
           "version": "48.3.0",
@@ -149,7 +149,7 @@
           "size": 548287879,
           "sha256": "b340f5f901f76531b9024dec30a6c7dbb10dc6e6486e99c527a5a206ca48f873",
           "minOSVersion": "15.0",
-          "localizedDescription": "الإصدار 2.2.2 · خيارات إضافية لمحادثات TikTok"
+          "localizedDescription": "• أضيفت خيارات لمتابعة سلاسل التفاعل اليومي وتنبيهات للسلاسل المعرّضة للانقطاع.\n• يمكن ضبط حدّ يومي بالدقائق أو بعدد المقاطع، وتأجيل التنبيه ومراجعة مخطّط لسبعة أيام.\n• أضيف قفل المحادثات ببصمة الوجه، وحُسّنت إدارة النسخ الاحتياطية للإعدادات والقصص.\n• عولجت مشكلات في محاذاة التنبيهات في اللغات التي تُكتب من اليمين إلى اليسار."
         }
       ],
       "appPermissions": {
@@ -199,8 +199,8 @@
       "bundleIdentifier": "com.huami.LoadController",
       "developerName": "huamidev",
       "iconURL": "https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/lc.png",
-      "localizedDescription": "يتيح لك استيراد ملفات IPA وإدارة كل تطبيق في مساحة عمل مستقلة. يمكنك توقيع التطبيق على جهازك، ثم تثبيته أو تصديره.\nLocal signing and app management via the public publisher link.",
-      "subtitle": "تجهيز ملفات التطبيقات وتوقيعها",
+      "localizedDescription": "يخصّص لكل تطبيق مساحة عمل مستقلة تجمع ملفاته وموارده وخيارات التوقيع، من لحظة استيراده حتى تثبيته أو تصديره.\n\nأبرز المزايا\n• استورد حزم التطبيقات بصيغة IPA وراجع محتوياتها.\n• أدِر الشهادات وملفات تعريف التزويد وموارد التطبيق.\n• استعرض سجلّات بدء التشغيل وتقارير الأعطال.\n\nيتوقّف نجاح التوقيع والتثبيت على صلاحية الشهادة وتوافق ملف التعريف مع التطبيق والجهاز.",
+      "subtitle": "جهّز تطبيقاتك ووقّعها على جهازك",
       "versions": [
         {
           "version": "1.6",
@@ -211,7 +211,7 @@
           "size": 24542107,
           "sha256": "f6328e2916245003b371cafd56a1e0843256350dec3a62915c4877f67a9526a3",
           "minOSVersion": "15.0",
-          "localizedDescription": "الإصدار 1.6 · تجهيز ملفات التطبيقات وتوقيعها"
+          "localizedDescription": "لم نتمكّن من توثيق قائمة تغييرات تخصّ الإصدار 1.6، البناء 4، من موقع المطوّر."
         }
       ],
       "appPermissions": {
@@ -229,8 +229,8 @@
       "bundleIdentifier": "cz.kolbi.wqfiles",
       "developerName": "kolbicz",
       "iconURL": "https://raw.githubusercontent.com/kolbicz/WQFiles/main/icons/AppIcon1024.png",
-      "localizedDescription": "يتيح تصفّح الملفات وإدارة بيانات التطبيقات ومسح ذاكرة التخزين المؤقت. يختلف توفّر بعض الوظائف باختلاف إصدار النظام.\nFile browser, app data manager and cache cleaner for iOS 15 to 27.",
-      "subtitle": "إدارة الملفات وبيانات التطبيقات",
+      "localizedDescription": "تصفّح الملفات ونظّمها، وراجع المساحة التي تشغلها بيانات التطبيقات وذاكرة التخزين المؤقت.\n\nأبرز المزايا\n• انقل الملفات واستورد مجلدات كاملة واضغط الأرشيفات وفكّ ضغطها بصيغة ZIP.\n• اعرض ملفات الإعدادات وحرّرها مع حفظ نسخة قبل التعديل.\n• استعرض قواعد بيانات SQLite وشغّل الوسائط وميّز عناصر الشيفرة بالألوان.\n• أنشئ نسخًا احتياطية لبيانات التطبيقات واستعدها أو شاركها عبر الإرسال السريع (AirDrop).\n• نظّف ذاكرة التخزين المؤقت واستخدم تطبيق «الاختصارات» لأتمتة مهام الملفات والنسخ الاحتياطي.\n\nيذكر المطوّر إصدارات من iOS 15 إلى iOS 27. تتفاوت الوظائف بحسب إصدار النظام، وتتطلّب إجراءات «الاختصارات» نظام iOS 16 أو أحدث.",
+      "subtitle": "إدارة الملفات ونسخ بيانات التطبيقات احتياطيًا",
       "versions": [
         {
           "version": "0.9.95",
@@ -241,7 +241,7 @@
           "size": 4448155,
           "sha256": "c177e098789f6c333f48a929fab64077e063db19c89006408602aeeef2a2d509",
           "minOSVersion": "15.0",
-          "localizedDescription": "الإصدار 0.9.95 · إدارة الملفات وبيانات التطبيقات"
+          "localizedDescription": "• تظلّ المفضّلات مرتبطة بتطبيقاتها إذا تغيّرت مجلداتها بعد التحديث أو إعادة التثبيت. افتح التطبيق مرة واحدة بعد التحديث لربط المفضّلات الحالية.\n• يمكنك تحديد حدّ أدنى لحجم البيانات القابلة للتنظيف. تظلّ التطبيقات الأصغر مخفية ولا تُنظَّف من هذه الشاشة.\n• حُسّن التعامل مع الملفات والمجلدات التي تمنع أذوناتها فتحها."
         }
       ],
       "appPermissions": {
@@ -259,8 +259,8 @@
       "bundleIdentifier": "com.zeroxjf.ios-cyanide1",
       "developerName": "kolbicz",
       "iconURL": "https://raw.githubusercontent.com/kolbicz/Cyanide-terminus/main/Cyanide/Assets.xcassets/AppIcon.appiconset/icon-ios-60x60@3x.png",
-      "localizedDescription": "أدوات مفتوحة المصدر لتخصيص واجهة النظام والسمات. يحذّر المطوّر من احتمال تعطّل الجهاز أو إعادة تشغيله، ومن أن بعض التغييرات قد تستمر بعد إعادة التشغيل.\nTweak runner and system customization toolkit for iOS 27.0-27.2.1. Beta release.",
-      "subtitle": "تخصيص مظهر النظام · نسخة تجريبية",
+      "localizedDescription": "مجموعة أدوات مفتوحة المصدر لتغيير مظهر واجهة النظام. يصف المطوّر هذه النسخة بأنها في مرحلة تجريبية مبكرة.\n\nأبرز المزايا\n• تخصيص مظهر الواجهة والسمات.\n• تغيير خط النظام مؤقتًا وإخفاء شريط الشاشة الرئيسية على الأجهزة المدعومة.\n\nتحذير من المطوّر — قد يتعطّل الجهاز أو يُعيد التشغيل. وقد تبقى بعض التغييرات بعد إعادة التشغيل. احتفظ بنسخة احتياطية من بياناتك المهمة.",
+      "subtitle": "تخصيص مظهر النظام في نسخة تجريبية",
       "versions": [
         {
           "version": "2.0.11",
@@ -271,7 +271,7 @@
           "size": 8316444,
           "sha256": "3358e7eff2d4896fa103dd0f3740ea5179ee44dbe01bec60263fefea9cabe0e8",
           "minOSVersion": "17.0",
-          "localizedDescription": "الإصدار beta-9 · تخصيص مظهر النظام · نسخة تجريبية"
+          "localizedDescription": "• اتّسع نطاق الدعم التجريبي لأجهزة آيباد.\n• أضيف خيار لإخفاء شريط الشاشة الرئيسية وخيار لتغيير الخط حتى إعادة التشغيل.\n• تحمل النسخة التجريبية التاسعة الرقم الداخلي 2.0.11. وما زال المطوّر يحذّر من احتمال تعطّل الجهاز."
         }
       ],
       "appPermissions": {
@@ -286,8 +286,8 @@
       "bundleIdentifier": "com.hitori.samae",
       "developerName": "Mikasa-san",
       "iconURL": "https://raw.githubusercontent.com/Mikasa-san/Samae/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
-      "localizedDescription": "يتيح تخصيص مظهر آيفون وآيباد، بما في ذلك أيقونات التطبيقات والخلفيات وشريط الحالة. يختلف توفّر المزايا بحسب طراز الجهاز وإصدار النظام.\nCustomization toolbox for iPhone and iPad on iOS 26-27.3, including themes, wallpapers and status bar.",
-      "subtitle": "تخصيص الأيقونات والخلفيات وشريط الحالة",
+      "localizedDescription": "مجموعة أدوات لتنسيق الشاشة الرئيسية وتغيير مظهر عناصر الواجهة. يذكر المطوّر أن التطبيق يحفظ نسخة من الملفات الأصلية قبل تعديلها.\n\nأبرز المزايا\n• نسّق الأيقونات والخلفيات وشارات الإشعارات ورتّب عناصر الشاشة الرئيسية.\n• خصّص شريط الحالة ومركز التحكم ومظهر لوحة الاتصال وشاشة إدخال رمز الدخول.\n• غيّر مظهر بطاقات المحفظة وتأثيرات الزجاج السائل.\n• راجع المساحة التي تشغلها ملفات التخزين المؤقت.\n\nتختلف المزايا بحسب الجهاز وإصدار النظام. يصف المطوّر المشروع بأنه مخصّص للتعلّم والبحث.",
+      "subtitle": "خصّص مظهر آيفون وآيباد",
       "versions": [
         {
           "version": "3.7.1",
@@ -298,7 +298,7 @@
           "size": 20912520,
           "sha256": "2ed5a57ec3d251de9742b33d107405dd8137c36b5e1df4b834a97a2d33cae2c0",
           "minOSVersion": "26.0",
-          "localizedDescription": "الإصدار 3.7.1 · تخصيص الأيقونات والخلفيات وشريط الحالة"
+          "localizedDescription": "• أُزيلت تسعة مفاتيح مكرّرة من إعدادات الواجهة المخفية. ما زالت خياراتها متاحة ضمن تعديلات النظام.\n• عولج تعارض بين معرّفَي خياري إظهار مساعد الملاحظات وتتبّع الأداء مع الحفاظ على الإعدادات المحفوظة.\n• أضيفت اختبارات لاكتشاف تكرار المعرّفات والخيارات. يقتصر هذا الملخّص على تغييرات 3.7.1 من السجلّ المجمّع."
         }
       ],
       "appPermissions": {
@@ -328,8 +328,8 @@
       "bundleIdentifier": "com.34306.filza5",
       "developerName": "34306",
       "iconURL": "https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/filza.png",
-      "localizedDescription": "نسخة معدّلة من مدير الملفات Filza. يحدّد المطوّر نطاقين للتوافق مع iOS، من 17.0 إلى 26.0.1، ومن 27.0 إلى 27.2.1. يستثني النطاق الأول الإصدارات من 18.7.2 إلى 18.7.7، ويعتمد التوافق أيضًا على طراز الجهاز.\nFilza file manager supporting iOS 17.0-26.0.1 and 27.0-27.2.1.",
-      "subtitle": "إدارة الملفات باستخدام Filza",
+      "localizedDescription": "نسخة معدّلة من مدير الملفات Filza. تتيح استعراض الملفات والمجلدات التي يمكن للتطبيق الوصول إليها على الجهاز.\n\nأبرز المزايا\n• تصفّح محتويات المجلدات وتنظيم الملفات.\n• متابعة تنبيهات التطبيق عند انقطاع جلسة سابقة.\n\nيحدّد المطوّر نطاقين للتوافق، من iOS 17.0 إلى 26.0.1، ومن 27.0 إلى 27.2.1، ويستثني الإصدارات من 18.7.2 إلى 18.7.7. ويعتمد التوافق أيضًا على طراز الجهاز.",
+      "subtitle": "تصفّح الملفات وإدارة المجلدات",
       "versions": [
         {
           "version": "5.0.1",
@@ -340,7 +340,7 @@
           "size": 21291580,
           "sha256": "b49085a86fa41e5c7429614f07e69bbb1511806ce0868d34d953393263b4d377",
           "minOSVersion": "15.0",
-          "localizedDescription": "الإصدار 3.9.1 · إدارة الملفات باستخدام Filza"
+          "localizedDescription": "• عولجت مشكلة كانت قد تؤدي إلى إعادة تشغيل الجهاز عند فتح التطبيق بعد انقطاع جلسة سابقة.\n• يرصد التطبيق الآن انقطاع الجلسة ويطلب إعادة تشغيل الجهاز بدلًا من بدء جلسة أخرى تلقائيًا."
         }
       ],
       "appPermissions": {
@@ -360,8 +360,8 @@
       "bundleIdentifier": "com.34306.jinsb",
       "developerName": "34306",
       "iconURL": "https://raw.githubusercontent.com/34306/jinsb/main/jinsb/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
-      "localizedDescription": "مجموعة تعديلات لواجهة النظام من المطوّر 34306. يوضّح المطوّر أن التطبيق لا يعمل داخل LiveContainer.\njinsb by developer 34306.",
-      "subtitle": "تخصيص واجهة النظام",
+      "localizedDescription": "مجموعة أدوات لتخصيص واجهة النظام وطريقة عرض المعلومات على الشاشة.\n\nأبرز المزايا\n• عرض سرعتي الرفع والتنزيل في شريط الحالة.\n• إظهار التاريخ أسفل الساعة وفتح التطبيقات في نوافذ عائمة على الأجهزة المدعومة.\n\nيذكر المطوّر أن التطبيق لا يعمل داخل LiveContainer، وأن اختبار هذا الإصدار اقتصر على جهاز واحد.",
+      "subtitle": "معلومات إضافية في شريط الحالة ونوافذ عائمة",
       "versions": [
         {
           "version": "1.0.11",
@@ -372,7 +372,7 @@
           "size": 2933478,
           "sha256": "607b61c626d7ac241c941bd821b77de7d156c86658215f7966cf39104c0ac73c",
           "minOSVersion": "26.5",
-          "localizedDescription": "الإصدار 1.0.11 · تخصيص واجهة النظام"
+          "localizedDescription": "• عولج خلل كان يؤدي إلى تعطّل واجهة النظام على بعض أجهزة آيفون الحديثة عند رسم الألوان والمسارات.\n• يعرض السجلّ الآن الإعدادات المحفوظة."
         }
       ],
       "appPermissions": {
@@ -387,8 +387,8 @@
       "bundleIdentifier": "com.roooot.lara",
       "developerName": "Ping-2o",
       "iconURL": "https://raw.githubusercontent.com/Ping-2o/lara-f2/main/TweakLoader/App/Assets.xcassets/AppIcon.appiconset/out.png",
-      "localizedDescription": "نسخة مشتقّة من مشروع Lara لتخصيص واجهة النظام. الإصدار المعروض تجريبي وينتمي إلى فرع Terminus.\nlara customization toolbox, Terminus builds.",
-      "subtitle": "أدوات تخصيص مستندة إلى Lara",
+      "localizedDescription": "نسخة تجريبية مشتقّة من مشروع Lara تجمع أدوات لتخصيص عناصر واجهة النظام.\n\nأبرز المزايا\n• معاينة تخطيطات الشاشة الرئيسية وتغيير مظهر الأيقونات.\n• تخصيص الخطوط ومظهر شاشة إدخال رمز الدخول.\n\nتختلف المزايا بحسب الجهاز. يذكر المطوّر أن اختبار الإصلاح على بعض الأجهزة اقتصر على مراجعة الشيفرة والتحقّق من بنائها.",
+      "subtitle": "تخصيص تخطيط الشاشة ومظهر الواجهة",
       "versions": [
         {
           "version": "2.0.4",
@@ -399,7 +399,7 @@
           "size": 15668370,
           "sha256": "944faf2427878e3bcefd4547c8ec4c5ccbfcf08ccfe42248ad0f21313cf10dc4",
           "minOSVersion": "16.0",
-          "localizedDescription": "الإصدار 2.0.4-terminus · أدوات تخصيص مستندة إلى Lara"
+          "localizedDescription": "• يستهدف هذا الإصدار التجريبي مشكلة أدّت إلى توقّف النظام وإعادة التشغيل على بعض الأجهزة.\n• لم يؤكّد المطوّر نجاح الإصلاح باختبار فعلي على الأجهزة المتأثرة."
         }
       ],
       "appPermissions": {
@@ -412,8 +412,8 @@
       "bundleIdentifier": "com.frizzlem.sideinstaller",
       "developerName": "FrizzleM",
       "iconURL": "https://raw.githubusercontent.com/FrizzleM/SideInstaller/main/ios-app/Assets.xcassets/AppIcon.appiconset/AppIcon~ios-marketing.png",
-      "localizedDescription": "أداة لتثبيت SideStore وLiveContainer على آيفون وآيباد. يمكن إتمام الإعداد من الجهاز نفسه بدءًا من iOS 27. أمّا الإصدارات الأقدم المدعومة فتتطلّب ملف إقران يُنشأ على حاسوب.\nInstalls SideStore on iOS 27, fully on-device.",
-      "subtitle": "تثبيت SideStore وLiveContainer",
+      "localizedDescription": "أداة لتثبيت SideStore وLiveContainer على آيفون وآيباد، تجمع خطوات الإعداد وتصفّح المصادر في تطبيق واحد.\n\nأبرز المزايا\n• اختر التطبيق المطلوب وتابع مراحل الإعداد.\n• تصفّح قوائم التطبيقات وأيقوناتها في المصادر المضافة.\n\nبدءًا من iOS 27 يمكن إتمام الإعداد على الجهاز نفسه. تتطلّب الإصدارات الأقدم المدعومة ملف إقران يُنشأ على حاسوب.",
+      "subtitle": "إعداد SideStore وLiveContainer على جهازك",
       "versions": [
         {
           "version": "2.7.4",
@@ -424,7 +424,7 @@
           "size": 14075619,
           "sha256": "27d1360461cbf82eaf48c993b5a9d64e0399c73b4730e856cd207c9f26acc5ed",
           "minOSVersion": "17.4",
-          "localizedDescription": "الإصدار 2.7.4 · تثبيت SideStore وLiveContainer"
+          "localizedDescription": "• عولجت مشكلة كانت تؤدي إلى توقّف صفحة المصادر عن الاستجابة أو إغلاق التطبيق عند فتح مصدر يضم آلاف التطبيقات.\n• تُعرض الصفوف المرئية فقط، وتُعالَج الأيقونات بالحجم المطلوب بعيدًا عن مسار الواجهة. وتُرتّب القائمة عند تغيّر محتواها."
         }
       ],
       "appPermissions": {
@@ -441,8 +441,8 @@
       "bundleIdentifier": "com.SideStore.SideStore",
       "developerName": "SideStore Team",
       "iconURL": "https://raw.githubusercontent.com/SideStore/SideStore/0.7.0-alpha/AltStore/Resources/Icons.xcassets/AppIcon.appiconset/1024.png",
-      "localizedDescription": "متجر مشتقّ من AltStore يتيح تثبيت التطبيقات وتجديد توقيعها على الجهاز من دون الحاجة إلى تشغيل AltServer. قد يتطلّب الإعداد الأولي إقران الجهاز واستخدام شبكة خاصة افتراضية محلية (VPN).\nSideStore Team’s GitHub Latest release. An alpha label indicates experimental software. Initial pairing and a local VPN may be required.",
-      "subtitle": "تثبيت التطبيقات وتجديد توقيعها",
+      "localizedDescription": "متجر مشتقّ من AltStore يتيح إدارة التطبيقات وتجديد توقيعها على آيفون وآيباد من دون الحاجة إلى تشغيل AltServer باستمرار.\n\nأبرز المزايا\n• تصفّح مصادر التطبيقات وتابع الإصدارات المتاحة.\n• ثبّت التطبيقات وجدّد توقيعها على الجهاز بعد إتمام الإعداد.\n\nقد يتطلّب الإعداد الأولي إقران الجهاز واتصالًا بشبكة خاصة افتراضية محلية. النسخة المعروضة تجريبية.",
+      "subtitle": "تثبيت التطبيقات وتجديد توقيعها على الجهاز",
       "versions": [
         {
           "version": "0.7.0-20260911.328+6032424a",
@@ -453,7 +453,7 @@
           "size": 27770821,
           "sha256": "e334f86e6ceeab2e0d886c07611246533f474bb18838cf13ebc09ed1f0d622b5",
           "minOSVersion": "15.0",
-          "localizedDescription": "الإصدار 0.7.0-alpha · تثبيت التطبيقات وتجديد توقيعها"
+          "localizedDescription": "يعالج هذا الإصدار التجريبي مؤقتًا خطأ تسجيل الدخول 503 الذي ظهر بعد تغييرات أجرتها Apple على خوادمها وأثّر في الإصدار 0.6.4 والإصدارات الأقدم."
         }
       ],
       "appPermissions": {

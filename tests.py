@@ -629,6 +629,53 @@ class Checks(unittest.TestCase):
         self.assertNotIn("git push --force", publish)
 
 
+class EditorialTests(unittest.TestCase):
+    def setUp(self):
+        self.s, self.d = (m.read(m.OUT / f) for f in ("source.json", "status.json"))
+        self.c = copy.deepcopy(m.CAT["BattLab"])
+        context = patch.dict(m.CAT, {"BattLab": self.c})
+        context.start()
+        self.addCleanup(context.stop)
+
+    def test_current_arabic(self):
+        for a in self.s["apps"]:
+            v = a["versions"][0]
+            self.assertIn("أبرز المزايا", a["localizedDescription"])
+            self.assertNotIn(a["subtitle"], v["localizedDescription"])
+            self.assertRegex(v["localizedDescription"], "[ء-ي]")
+            self.assertEqual(a["localizedDescription"], m.CAT[a["name"]]["descriptionAR"])
+
+    def test_no_rewrite(self):
+        import editorial
+        self.assertFalse(editorial.apply(self.s, self.d))
+
+    def test_wrong_build_never_reused(self):
+        import editorial
+        for key in ("sha256", "version", "buildVersion"):
+            with patch.dict(self.c["reviewAR"], {key: "other", "notes": "نص مختلف"}):
+                self.assertFalse(editorial.apply(self.s, self.d))
+
+    def test_reject_link_and_duplicate(self):
+        import editorial
+        for text in ("رابط https://example.org", self.c["ar"], "", "English", "<b>تغيير</b>"):
+            with patch.dict(self.c["reviewAR"], {"notes": text}):
+                with self.assertRaises(ValueError):
+                    editorial.apply(self.s, self.d)
+
+    def test_only_reviewed_text(self):
+        import editorial
+        before = copy.deepcopy(self.s)
+        self.c["reviewAR"]["notes"] = "تغيّر وصف الإصدار للاختبار."
+        a = next(x for x in before["apps"] if x["name"] == "BattLab")
+        if a["versions"][0]["sha256"] != self.c["reviewAR"]["sha256"]:
+            self.assertFalse(editorial.apply(self.s, self.d))
+            return
+        a["versions"][0]["localizedDescription"] = self.c["reviewAR"]["notes"]
+        self.assertTrue(editorial.apply(self.s, self.d))
+        self.assertEqual(before, self.s)
+        self.assertFalse(editorial.apply(self.s, self.d))
+
+
 def load_tests(loader, suite, pattern):
     import test_quality
 

@@ -166,8 +166,8 @@ const engine = process.env.ENGINE || "chromium";
     await p.fill("#search", "ادارة الملفات");
     assert.ok((await count()) > 0);
     assert.equal(
-      await p.locator("article details p[lang=en][dir=ltr]").count(),
-      13,
+      await p.locator("article details p[lang=ar][dir=rtl]").count(),
+      26,
     );
     assert.equal(await p.locator("article dl").count(), 13);
     assert.equal(await p.locator('bdi:text-is("/altsource")').count(), 1);
@@ -188,7 +188,11 @@ const engine = process.env.ENGINE || "chromium";
       );
       assert.equal(
         await box.locator("details p").first().textContent(),
-        a.localizedDescription.split("\n")[0],
+        a.localizedDescription,
+      );
+      assert.equal(
+        await box.locator("details p").nth(1).textContent(),
+        a.versions[0].localizedDescription,
       );
       assert.equal(
         await box.locator("dd").first().textContent(),
