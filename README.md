@@ -18,8 +18,7 @@ https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/source.json
 | --- | --- | --- |
 | BattLab | huami1314 | إصدار GitHub العام |
 | Feather | claration | الإصدار الداخلي والبناء من الحزمة |
-| NeoFreeBird Twitter | NeoFreeBird | واجهة Twitter، تشترك في المعرّف مع نسخة X |
-| NeoFreeBird X | NeoFreeBird | واجهة X، ثبّت نسخة واحدة فقط من النسختين |
+| NeoFreeBird X | NeoFreeBird | نسخة X وحدها في السورس الرئيسي |
 | RXTikTok | raulsaeed | وسم الناشر مع رقم التطبيق الداخلي |
 | LCSign | [huamidev](https://www.sign.lc/) | رابط الزر العام للناشر، مع التحقق من تغيّر الملف |
 | WQ Files | kolbicz | إصدار GitHub العام، حزمة IPA فقط دون نسخة TrollStore |
@@ -33,6 +32,8 @@ https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/source.json
 التحميل مباشرة من ناشر كل مشروع. لا يستضيف المستودع حزمًا أو شهادات. لا تنشر فيه رابطًا خاصًا أو بيانات حساب. بعض التطبيقات معدّلة من طرف ثالث وقد تشترك في المعرّف مع تطبيق آخر. مطابقة الملف لا تضمن سلامته أو توافق توقيع الجهاز. أيقونة LC في اللوحة رمز محلي للتمييز، وأيقونة Filza مستخرجة من حزمتها الرسمية ومحوّلة إلى PNG قياسي لعدم توفرها في مستودع المشروع.
 
 ### المصادر المستقلة
+
+- **NeoFreeBird Twitter** — [سورس Twitter الرسمي للمطوّر](https://raw.githubusercontent.com/NeoFreeBird/app/refs/heads/v7/resources/AltSource.json) في قسم المصادر. يعرض iHx-Store إصدار Twitter من ملف المطوّر دون دمجه في السورس الرئيسي. يستخدم المطوّر [ملفًا منفصلًا لـ X](https://github.com/NeoFreeBird/app/blob/v7/resources/AltSource-X.json). النسختان تشتركان في المعرّف `com.atebits.Tweetie2`، لذا اختر واحدة فقط. يرفض التحقق تكرار المعرّف داخل المصدر حتى لو جاء التطبيقان من المستودع نفسه.
 
 - **iPadn** — بعد ربط الرخصة أرسل `/altsource` إلى [بوت المطوّر](https://t.me/ipadn_bot) أو استخدم إعدادات تحديث البرنامج. أضف السورس الشخصي على جهازك. تميّز اللوحة بين الإعلان الجديد وآخر إعلان أمكن التحقق منه.
 - **LocalDevVPN** — [مشروع المطور](https://github.com/jkcoxson/LocalDevVPN). إصدار الكود لا يعني وجود ملف جاهز. عند ظهور حزمة عامة تتغيّر الحالة إلى المراجعة دون إعادة استضافة أو مشاركة بيانات دخول.

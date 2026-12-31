@@ -108,7 +108,10 @@ function drawPage([s,d]){
     el(more,'a','صفحة الناشر ↗').href=n==='LCSign'?'https://www.sign.lc/':v.downloadURL.replace('/download/','/tag/').split('/').slice(0,-1).join('/');
    }else{
     el(box,'small',a.note||'متابعة الإصدار فقط');
-    if(safeLink(a.link))el(box,'a','إضافة سورس المطوّر ↗').href=add(a.link);
+    if(safeLink(a.link)){
+     el(box,'a','إضافة سورس المطوّر ↗').href=add(a.link);
+     el(box,'a',' · عرض السورس الرسمي ↗').href=a.link;
+    }
     if(safeLink(a.page))el(box,'a',a.reference?' بوت المطوّر ↗':' موقع المشروع ↗').href=a.page;
     if(safeLink(a.reference))el(box,'a',' · الإعلانات ↗').href=a.reference;
    }

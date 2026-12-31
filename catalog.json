@@ -22,15 +22,12 @@
     "channel": "stable"
   },
   "NeoFreeBird Twitter": {
-    "section": "store",
-    "provider": "github",
-    "repo": "NeoFreeBird/app",
+    "section": "sources",
+    "provider": "feed",
+    "link": "https://raw.githubusercontent.com/NeoFreeBird/app/refs/heads/v7/resources/AltSource.json",
     "bundle": "com.atebits.Tweetie2",
-    "pattern": "NeoFreeBird-sideloaded-Twitter_[0-9._]+\\.ipa",
-    "icon": "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/icon_rounded.png",
-    "ar": "واجهة تويتر التقليدية. نسخة معدلة من طرف ثالث، تشترك مع X في معرّف التطبيق.",
-    "en": "Twitter branding. Third-party build using the X identifier.",
-    "channel": "stable"
+    "variant": "Twitter",
+    "note": "واجهة Twitter من سورس مطوّر NeoFreeBird. تشترك مع نسخة X في معرّف التطبيق. اختر نسخة واحدة فقط."
   },
   "NeoFreeBird X": {
     "section": "store",

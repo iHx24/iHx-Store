@@ -1,6 +1,13 @@
 {
   "version": "2.1.0",
   "records": {
+    "NeoFreeBird Twitter": {
+      "section": "sources",
+      "note": "واجهة Twitter من سورس مطوّر NeoFreeBird. تشترك مع نسخة X في معرّف التطبيق. اختر نسخة واحدة فقط.",
+      "link": "https://raw.githubusercontent.com/NeoFreeBird/app/refs/heads/v7/resources/AltSource.json",
+      "value": "12.53",
+      "kind": "official"
+    },
     "iPadn": {
       "section": "sources",
       "note": "بعد ربط الترخيص، أرسل /altsource للبوت أو افتح تحديث البرنامج في التطبيق. احتفظ بالرابط على جهازك.",
@@ -21,8 +28,13 @@
   "markers": {
     "LCSign": "2551a5b9df42b89beabb8c32f5d56722599f6d6337a0f65cdcc7a5a00c24a97d"
   },
-  "changed": "2026-12-31T01:26:46+00:00",
+  "changed": "2026-12-31T01:44:08+00:00",
   "history": [
+    {
+      "date": "2026-12-31T01:26:46+00:00",
+      "issues": [],
+      "reasons": {}
+    },
     {
       "date": "2026-12-31T00:41:27+00:00",
       "issues": []
@@ -40,7 +52,6 @@
   "published": [
     "BattLab",
     "Feather",
-    "NeoFreeBird Twitter",
     "NeoFreeBird X",
     "RXTikTok",
     "LCSign",

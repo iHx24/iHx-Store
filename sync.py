@@ -56,7 +56,7 @@ def store():
 
 
 def config():
-    ids = {}
+    ids = set()
     for c in CAT.values():
         require(
             c["provider"]
@@ -70,9 +70,8 @@ def config():
         if "repo" in c:
             require(re.fullmatch(r"[\w.-]+/[\w.-]+", c["repo"]), "publisher")
         if c["section"] == "store":
-            # Variants of one project may share a bundle identifier.
-            require(ids.get(c["bundle"], c.get("repo")) == c.get("repo"), "duplicate id")
-            ids[c["bundle"]] = c.get("repo")
+            require(c["bundle"] not in ids, "duplicate id")
+            ids.add(c["bundle"])
             require(c["channel"] in ["stable", "preview"], "channel")
             require(c["icon"].startswith(RAW), "icon")
         else:
@@ -429,7 +428,7 @@ def source(apps):
         "iconURL": ROOT + "icon.png",
         "headerURL": ROOT + "banner.png",
         "tintColor": "#20E3C2",
-        "featuredApps": list(dict.fromkeys(a["bundleIdentifier"] for a in apps)),
+        "featuredApps": [a["bundleIdentifier"] for a in apps],
         "apps": apps,
         "news": [],
     }
@@ -448,15 +447,12 @@ def validate(s, approved=None):
     require([n for n in store() if n in actual] == actual, "unregistered name")
     require(s == source(s["apps"]), "catalog mismatch")
     require(len(actual) == len(set(actual)), "duplicate name")
-    ids = {}
+    ids = set()
     for a in s["apps"]:
         c = store()[a["name"]]
         bid = a["bundleIdentifier"]
-        require(
-            bid == c["bundle"] and ids.get(bid, c.get("repo")) == c.get("repo"),
-            "identity",
-        )
-        ids[bid] = c.get("repo")
+        require(bid not in ids and bid == c["bundle"], "identity")
+        ids.add(bid)
         require(
             1 <= len(a["versions"]) <= (1 if c["provider"] == "publisher" else 4),
             "version count",
@@ -572,13 +568,14 @@ def external(name):
         ):
             row.update(value=c["announcement"], kind="last-confirmed")
     elif mode == "feed":
-        app = next(
-            x
-            for x in json.loads(request(c["link"]))["apps"]
-            if x["bundleIdentifier"] == "com.frizzlem.sideinstaller"
+        # Display the publisher's independent feed only. Never merge its apps.
+        feed = json.loads(request(c["link"]), object_pairs_hook=unique)
+        (app,) = feed["apps"]
+        require(
+            app["bundleIdentifier"] == c["bundle"] and app["name"] == c["variant"],
+            "wrong feed variant",
         )
-        v = app["versions"][0] if app.get("versions") else app
-        row.update(value=label(v["version"]), kind="official")
+        row.update(value=label(app["versions"][0]["version"]), kind="official")
     else:
         releases = json.loads(request(API + c["repo"] + "/releases?per_page=5"))
         release = next((r for r in releases if not r["draft"]), None)

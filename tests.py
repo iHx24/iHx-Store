@@ -31,6 +31,54 @@ class Checks(unittest.TestCase):
             for key in ["page", "link", "reference"]:
                 self.assertEqual(r.get(key), m.CAT[k].get(key))
 
+    def test_unique_store_identifiers(self):
+        ids = [a["bundleIdentifier"] for a in self.s["apps"]]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(self.s["featuredApps"], ids)
+
+    def test_duplicate_id_even_in_same_repository(self):
+        copy_app = dict(m.CAT["NeoFreeBird X"])
+        with patch.dict(m.CAT, {"Same repository, different name": copy_app}):
+            self.assertRaisesRegex(ValueError, "duplicate id", m.config)
+
+    def test_neofreebird_split(self):
+        apps = [
+            a for a in self.s["apps"] if a["bundleIdentifier"] == "com.atebits.Tweetie2"
+        ]
+        self.assertEqual([a["name"] for a in apps], ["NeoFreeBird X"])
+        for v in apps[0]["versions"]:
+            self.assertIn("/NeoFreeBird-sideloaded-X_", v["downloadURL"])
+        self.assertNotIn("NeoFreeBird Twitter", self.d["published"])
+        self.assertEqual(
+            self.d["records"]["NeoFreeBird Twitter"]["link"],
+            "https://raw.githubusercontent.com/NeoFreeBird/app/refs/heads/v7/resources/AltSource.json",
+        )
+
+    def test_official_twitter_metadata(self):
+        row = {
+            "name": "Twitter",
+            "bundleIdentifier": "com.atebits.Tweetie2",
+            "versions": [{"version": "14.1"}],
+        }
+        with patch.object(
+            m, "request", return_value=json.dumps({"apps": [row]})
+        ) as get:
+            info = m.external("NeoFreeBird Twitter")
+            self.assertEqual(info["value"], "14.1")
+            get.assert_called_once_with(info["link"])
+            self.assertNotIn("downloadURL", info)
+
+    def test_wrong_twitter_feed_rejected(self):
+        row = {
+            "name": "X",
+            "bundleIdentifier": "com.atebits.Tweetie2",
+            "versions": [{"version": "14.1"}],
+        }
+        with patch.object(m, "request", return_value=json.dumps({"apps": [row]})):
+            self.assertRaisesRegex(
+                ValueError, "wrong feed variant", m.external, "NeoFreeBird Twitter"
+            )
+
     def test_duplicate(self):
         self.s["apps"].append(self.a)
         self.assertRaises(ValueError, m.validate, self.s)
