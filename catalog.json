@@ -21,7 +21,7 @@
     "en": "On-device signing and source management.",
     "channel": "stable"
   },
-  "NeoFreeBird": {
+  "NeoFreeBird Twitter": {
     "section": "store",
     "provider": "github",
     "repo": "NeoFreeBird/app",
@@ -30,6 +30,17 @@
     "icon": "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/icon_rounded.png",
     "ar": "واجهة تويتر التقليدية. نسخة معدلة من طرف ثالث، تشترك مع X في معرّف التطبيق.",
     "en": "Twitter branding. Third-party build using the X identifier.",
+    "channel": "stable"
+  },
+  "NeoFreeBird X": {
+    "section": "store",
+    "provider": "github",
+    "repo": "NeoFreeBird/app",
+    "bundle": "com.atebits.Tweetie2",
+    "pattern": "NeoFreeBird-sideloaded-X_[0-9._]+\\.ipa",
+    "icon": "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/x_icon_rounded.png",
+    "ar": "واجهة X الحالية. نسخة معدلة من طرف ثالث، تشترك مع نسخة Twitter في معرّف التطبيق فلا تثبّت معها معًا.",
+    "en": "X branding. Third-party build sharing the Twitter variant identifier, so install one variant only.",
     "channel": "stable"
   },
   "RXTikTok": {

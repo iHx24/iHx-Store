@@ -73,7 +73,7 @@
       }
     },
     {
-      "name": "NeoFreeBird",
+      "name": "NeoFreeBird Twitter",
       "bundleIdentifier": "com.atebits.Tweetie2",
       "developerName": "NeoFreeBird",
       "iconURL": "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/icon_rounded.png",
@@ -128,6 +128,65 @@
           "NSRemindersFullAccessUsageDescription": "Grok Bot can read your reminders when you ask about them, and add, change, or delete reminders when you ask it to.",
           "NSSpeechRecognitionUsageDescription": "Going forward, whenever you choose to share captions on this device, Apple will provide the service. Doing so helps make sure people of all hearing abilities can access your content.",
           "NSUserTrackingUsageDescription": "This helps X show you more relevant ads."
+        }
+      }
+    },
+    {
+      "name": "NeoFreeBird X",
+      "bundleIdentifier": "com.atebits.Tweetie2",
+      "developerName": "NeoFreeBird",
+      "iconURL": "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/x_icon_rounded.png",
+      "localizedDescription": "واجهة X الحالية. نسخة معدلة من طرف ثالث، تشترك مع نسخة Twitter في معرّف التطبيق فلا تثبّت معها معًا.\nX branding. Third-party build sharing the Twitter variant identifier, so install one variant only.",
+      "subtitle": "واجهة X الحالية. نسخة معدلة من طرف ثالث، تشترك مع نسخة Twitter في معرّف التطبيق فلا تثبّت معها معًا.",
+      "versions": [
+        {
+          "version": "12.53",
+          "buildVersion": "29",
+          "marketingVersion": "7.5.0 (12.53)",
+          "date": "2026-12-17T18:40:51Z",
+          "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.5.0/NeoFreeBird-sideloaded-X_7.5.0_12.53.ipa",
+          "size": 280271774,
+          "sha256": "7c2bd178149422c348939fe43404ea9d0a6f5a60c807a79ee8a1457eeabbba5d",
+          "minOSVersion": "15.4",
+          "localizedDescription": "NeoFreeBird X 7.5.0 · واجهة X الحالية. نسخة معدلة من طرف ثالث، تشترك مع نسخة Twitter في معرّف التطبيق فلا تثبّت معها معًا."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "aps-environment",
+          "com.apple.developer.applesignin",
+          "com.apple.developer.associated-appclip-app-identifiers",
+          "com.apple.developer.associated-domains",
+          "com.apple.developer.devicecheck.appattest-environment",
+          "com.apple.developer.kernel.extended-virtual-addressing",
+          "com.apple.developer.kernel.increased-memory-limit",
+          "com.apple.developer.networking.carrier-constrained.app-optimized",
+          "com.apple.developer.networking.carrier-constrained.appcategory",
+          "com.apple.developer.pass-type-identifiers",
+          "com.apple.developer.payment-pass-provisioning",
+          "com.apple.developer.siri",
+          "com.apple.developer.usernotifications.communication",
+          "com.apple.developer.usernotifications.filtering",
+          "com.apple.developer.usernotifications.time-sensitive",
+          "com.apple.security.application-groups",
+          "get-task-allow",
+          "keychain-access-groups"
+        ],
+        "privacy": {
+          "NSCameraUsageDescription": "Capture and post photos and videos from X.",
+          "NSUserTrackingUsageDescription": "This helps X show you more relevant ads.",
+          "NSPhotoLibraryAddUsageDescription": "This lets you download photos and videos to your Photos.",
+          "NSRemindersFullAccessUsageDescription": "Grok Bot can read your reminders when you ask about them, and add, change, or delete reminders when you ask it to.",
+          "NSAlarmKitUsageDescription": "Grok Bot can set alarms and timers when you ask it to.",
+          "NSSpeechRecognitionUsageDescription": "Going forward, whenever you choose to share captions on this device, Apple will provide the service. Doing so helps make sure people of all hearing abilities can access your content.",
+          "NSLocationUsageDescription": "Enjoy the X experience tailored to your location.",
+          "NSCalendarsUsageDescription": "Add events to your calendar from X.",
+          "NSMicrophoneUsageDescription": "Capture and post videos with sound from X.",
+          "NSLocationWhenInUseUsageDescription": "Enables X to customize your experience based on your current location.",
+          "NSFaceIDUsageDescription": "Use FaceID to authenticate on X.",
+          "NSCalendarsFullAccessUsageDescription": "Grok Bot can read your calendar when you ask about your schedule, and add, change, or delete events when you ask it to.",
+          "NSContactsUsageDescription": "We will securely upload your contacts to our servers to help you connect with friends and suggest users to follow on X.",
+          "NSPhotoLibraryUsageDescription": "Allow access to share photos from your camera roll."
         }
       }
     },

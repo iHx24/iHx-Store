@@ -56,7 +56,7 @@ def store():
 
 
 def config():
-    ids = set()
+    ids = {}
     for c in CAT.values():
         require(
             c["provider"]
@@ -70,8 +70,9 @@ def config():
         if "repo" in c:
             require(re.fullmatch(r"[\w.-]+/[\w.-]+", c["repo"]), "publisher")
         if c["section"] == "store":
-            require(c["bundle"] not in ids, "duplicate id")
-            ids.add(c["bundle"])
+            # Variants of one project may share a bundle identifier.
+            require(ids.get(c["bundle"], c.get("repo")) == c.get("repo"), "duplicate id")
+            ids[c["bundle"]] = c.get("repo")
             require(c["channel"] in ["stable", "preview"], "channel")
             require(c["icon"].startswith(RAW), "icon")
         else:
@@ -428,7 +429,7 @@ def source(apps):
         "iconURL": ROOT + "icon.png",
         "headerURL": ROOT + "banner.png",
         "tintColor": "#20E3C2",
-        "featuredApps": [a["bundleIdentifier"] for a in apps],
+        "featuredApps": list(dict.fromkeys(a["bundleIdentifier"] for a in apps)),
         "apps": apps,
         "news": [],
     }
@@ -447,12 +448,15 @@ def validate(s, approved=None):
     require([n for n in store() if n in actual] == actual, "unregistered name")
     require(s == source(s["apps"]), "catalog mismatch")
     require(len(actual) == len(set(actual)), "duplicate name")
-    ids = set()
+    ids = {}
     for a in s["apps"]:
         c = store()[a["name"]]
         bid = a["bundleIdentifier"]
-        require(bid not in ids and bid == c["bundle"], "identity")
-        ids.add(bid)
+        require(
+            bid == c["bundle"] and ids.get(bid, c.get("repo")) == c.get("repo"),
+            "identity",
+        )
+        ids[bid] = c.get("repo")
         require(
             1 <= len(a["versions"]) <= (1 if c["provider"] == "publisher" else 4),
             "version count",

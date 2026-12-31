@@ -21,7 +21,7 @@
   "markers": {
     "LCSign": "2551a5b9df42b89beabb8c32f5d56722599f6d6337a0f65cdcc7a5a00c24a97d"
   },
-  "changed": "2026-12-31T01:18:59+00:00",
+  "changed": "2026-12-31T01:26:46+00:00",
   "history": [
     {
       "date": "2026-12-31T00:41:27+00:00",
@@ -40,7 +40,8 @@
   "published": [
     "BattLab",
     "Feather",
-    "NeoFreeBird",
+    "NeoFreeBird Twitter",
+    "NeoFreeBird X",
     "RXTikTok",
     "LCSign",
     "WQ Files",

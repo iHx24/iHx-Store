@@ -18,7 +18,8 @@ https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/source.json
 | --- | --- | --- |
 | BattLab | huami1314 | إصدار GitHub العام |
 | Feather | claration | الإصدار الداخلي والبناء من الحزمة |
-| NeoFreeBird | NeoFreeBird | نسخة Twitter فقط لتفادي تكرار معرّف X |
+| NeoFreeBird Twitter | NeoFreeBird | واجهة Twitter، تشترك في المعرّف مع نسخة X |
+| NeoFreeBird X | NeoFreeBird | واجهة X، ثبّت نسخة واحدة فقط من النسختين |
 | RXTikTok | raulsaeed | وسم الناشر مع رقم التطبيق الداخلي |
 | LCSign | [huamidev](https://www.sign.lc/) | رابط الزر العام للناشر، مع التحقق من تغيّر الملف |
 | WQ Files | kolbicz | إصدار GitHub العام، حزمة IPA فقط دون نسخة TrollStore |
