@@ -972,7 +972,8 @@ def verify():
     expected = read(OUT / "source.json")
     status = read(OUT / "status.json")
     validate_pair(expected, status)
-    for i in range(5):
+    # Allow the public branch cache to catch up after a verified push.
+    for i in range(18):
         try:
             for name, want in [("source.json", expected), ("status.json", status)]:
                 actual = json.loads(

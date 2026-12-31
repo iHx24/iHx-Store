@@ -5,7 +5,7 @@ const publisherURL=approved.apps.find(a=>a.name==="LCSign").versions[0].download
 const api = "https://api.github.com/repos/";
 const repo = "iHx24/iHx-Store";
 const raw = "https://raw.githubusercontent.com/";
-const root = raw + repo + "/main/docs/";
+import report from "../docs/status.json" with {type:"json"};
 const apps = Object.entries(catalog).filter(([,c]) => c.section === "store");
 const origin = "https://ihx24.github.io";
 const limit = 1024 * 1024;
@@ -112,12 +112,12 @@ export async function cycle(state,env,now) {
   }
   state.failed=failed;
   state.checked=now;
-  const [s,d] = await Promise.all(["source","status"].map(async file=>
-    (await query(root+file+".json",env)).json()));
+  // Workers Builds publishes both files atomically with the production branch.
+  const s=approved, d=report;
   if (s.identifier!=="io.github.ihx24.ihxstore" || s.apps.length!==apps.length ||
       !apps.every(([n,c])=>s.apps.some(a=>a.name===n && a.bundleIdentifier===c.bundle &&
         /^[a-f0-9]{64}$/.test(a.versions[0].sha256)))) throw Error("source");
-  state.source=s;
+
   state.pending=pending(records,s,d);
   const key=state.pending.map(n=>records[n].key).join(",");
   if (!key) {state.attempts=0;state.key="";return;}
@@ -158,15 +158,8 @@ export async function tick(storage,env,now=Date.now(),scheduled=now) {
     throw Error("monitor cycle failed");
   } finally {
     state.history=[{scheduled,started:now,finished:Date.now(),result,successful:state.checked===now?apps.length-state.failed.length:0},...(state.history||[])].slice(0,30);
-    const source=state.source;
-    delete state.source;
     await storage.transaction(async tx=>{
       if(await tx.get("lease")!==now+90000) return;
-      if(source) {
-        const data=JSON.stringify(source);
-        if(new TextEncoder().encode(data).length<=90000 && data!==await tx.get("source")) await tx.put("source",data);
-
-      }
       await tx.put("monitor",state);
       await tx.delete("lease");
     });
@@ -182,6 +175,5 @@ export async function serve(req,storage) {
     return Response.json({checked,failed,failures,problem,pending,sent,error,retry,history},{headers});
   }
   if(path!=="/source.json") return new Response(null,{status:404});
-  const data=await storage.get("source");
-  return data ? new Response(data,{headers}) : new Response(null,{status:503,headers});
+  return Response.json(approved,{headers});
 }

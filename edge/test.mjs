@@ -36,14 +36,13 @@ test("13 sources, conditional requests, dispatch coalescing, recovery and cache"
     urls.set(endpoint(x.name,c,"1.0"),c.channel==="preview"?[d]:d);
   }
   let posted=0,hit=0,busy=false,fail=false;
-  const live=structuredClone(status);
+  const live=(await import("../docs/status.json",{with:{type:"json"}})).default;
+  t.after(()=>{live.markers.LCSign=status.markers.LCSign});
   global.fetch=async(url,o)=>{
     assert.equal(o.redirect,"manual");
     assert.equal(Boolean(o.headers.Authorization),url.startsWith("https://api.github.com/"));
     if(url.endsWith("/dispatches")){assert.deepEqual(JSON.parse(o.body),{ref:"main"});posted++;return new Response(null,{status:204});}
-    if(url.includes("/runs?"))return Response.json({workflow_runs:busy?[{status:"queued"}]:[]});
-    if(url.endsWith("/docs/source.json"))return fail?new Response("",{status:500}):Response.json(source);
-    if(url.endsWith("/docs/status.json"))return Response.json(live);
+    if(url.includes("/runs?"))return fail?new Response("",{status:500}):Response.json({workflow_runs:busy?[{status:"queued"}]:[]});
     if(url.endsWith("/main/source.json"))return Response.json({apps:[{version:"1.0"}]});
     if(o.headers["If-None-Match"]){hit++;return new Response(null,{status:304});}
     if(o.method==="HEAD") return new Response(null,{headers:{etag:"abc","last-modified":"Thu, 31 Dec 2026 05:15:00 GMT","content-length":"400"}});
@@ -67,6 +66,9 @@ test("13 sources, conditional requests, dispatch coalescing, recovery and cache"
   busy=false;
   await cycle(state,env,now+300000);assert.equal(posted,2);
   await cycle(state,env,now+360000);assert.equal(posted,2);
+  const bad=await db.get("monitor");
+  bad.records.Jinsb.sha="b".repeat(64);
+  await db.put("monitor",bad);
   fail=true;
   await assert.rejects(tick(db,env,now+420000));
   const response=async p=>(await serve(new Request("https://example.org/"+p),db)).json();
