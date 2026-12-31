@@ -169,7 +169,10 @@ export async function cycle(state,env,now) {
   const key=state.pending.map(n=>changed[n] ? n+":"+changed[n]+":"+records[n]?.key : ["check failed","permission change"].includes(d.issues[n]) ? "retry:"+records[n].key : records[n].key).join(",");
   if (!key) {state.attempts=0;state.key="";return;}
   if (key!==state.key) {state.attempts=0;state.key=key;state.next=0;}
-  if (state.next>now || (state.sent && now-state.sent<180000)) return;
+  // Back off repeated work, never make a newly observed binary wait for a metadata retry.
+  const binaries=pending(records,s,{markers:d.markers}).map(n=>n+":"+records[n].key);
+  const fresh=binaries.some(id=>!state.dispatchedBinaries?.includes(id));
+  if (!fresh && (state.next>now || (state.sent && now-state.sent<180000))) return;
   const path=api+repo+"/actions/workflows/sync.yml/";
   const runs=await (await query(path+"runs?branch=main&per_page=5",env)).json();
   if (runs.workflow_runs.some(x=>x.status!=="completed")) return;
@@ -177,6 +180,7 @@ export async function cycle(state,env,now) {
   if (paused && state.attempts) return;
   if (state.attempts>=4) return; // next full scheduled reconciliation still runs
   await query(path+"dispatches",env,{method:"POST",body:JSON.stringify({ref:"main"})});
+  state.dispatchedBinaries=binaries;
   state.sent=now;
   state.next=now+[3,10,30,90][state.attempts++]*60000;
 }

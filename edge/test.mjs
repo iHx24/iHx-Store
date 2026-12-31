@@ -63,6 +63,7 @@ test("All sources, conditional requests, dispatch coalescing, recovery and cache
   assert.equal(posted,1);
   state=await db.get("monitor");
   for(const n of ["Jinsb","Samae"]) state.records[n].sha="a".repeat(64);
+  state.sent=now+235000; // A metadata dispatch must not delay a new binary.
   busy=true;
   await cycle(state,env,now+240000);assert.equal(posted,1);
   busy=false;
