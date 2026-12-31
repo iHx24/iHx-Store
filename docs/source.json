@@ -402,6 +402,17 @@
       "subtitle": "معلومات إضافية في شريط الحالة ونوافذ عائمة",
       "versions": [
         {
+          "version": "2.2.2",
+          "buildVersion": "1",
+          "marketingVersion": "2.2.2",
+          "date": "2026-12-31T17:07:00Z",
+          "downloadURL": "https://github.com/34306/jinsb/releases/download/2.2.2/jinsb.ipa",
+          "size": 3722018,
+          "sha256": "3f4bd61bee511ca406ca0e3582c89476c997658b6f7f7efbbf206ce74e7b818e",
+          "minOSVersion": "26.5",
+          "localizedDescription": "ملاحظات هذا الإصدار قيد المراجعة."
+        },
+        {
           "version": "2.2.1",
           "buildVersion": "1",
           "marketingVersion": "2.2.1",
@@ -433,17 +444,6 @@
           "sha256": "2073e04b6f2fa3722823489d3f4cc522f1c193b45a6594a8b4dd475020fb2d2a",
           "minOSVersion": "26.5",
           "localizedDescription": "ملاحظات هذا الإصدار قيد المراجعة."
-        },
-        {
-          "version": "1.0.11",
-          "buildVersion": "1",
-          "marketingVersion": "1.0.11",
-          "date": "2026-12-30T23:26:49Z",
-          "downloadURL": "https://github.com/34306/jinsb/releases/download/1.0.11/jinsb.ipa",
-          "size": 2933478,
-          "sha256": "607b61c626d7ac241c941bd821b77de7d156c86658215f7966cf39104c0ac73c",
-          "minOSVersion": "26.5",
-          "localizedDescription": "• عولج خلل كان يؤدي إلى تعطّل واجهة النظام على بعض أجهزة آيفون الحديثة عند رسم الألوان والمسارات.\n• يعرض السجلّ الآن الإعدادات المحفوظة."
         }
       ],
       "appPermissions": {
