@@ -37,7 +37,8 @@ test("All sources, conditional requests, dispatch coalescing, recovery and cache
   }
   let posted=0,hit=0,busy=false,fail=false;
   const live=(await import("../docs/status.json",{with:{type:"json"}})).default;
-  t.after(()=>{live.markers.LCSign=status.markers.LCSign});
+  live.issues={};
+  t.after(()=>{live.markers.LCSign=status.markers.LCSign;live.issues=status.issues});
   global.fetch=async(url,o)=>{
     assert.equal(o.redirect,"manual");
     assert.equal(Boolean(o.headers.Authorization),url.startsWith("https://api.github.com/"));
@@ -164,4 +165,13 @@ test("a rename on an unchanged release invalidates the feed fingerprint",async()
   assert.notEqual(await digest(),before);
   x.bundleIdentifier="different";
   await assert.rejects(digest(),/identity/);
+});
+
+import {pending} from "./worker.mjs";
+test("retry transient publisher errors for unchanged files without overriding release review",()=>{
+  const v=source.apps.find(a=>a.bundleIdentifier===catalog.Jinsb.bundle).versions[0];
+  const records={Jinsb:{sha:v.sha256,size:v.size,url:v.downloadURL}};
+  assert.deepEqual(pending(records,source,{issues:{Jinsb:"check failed"}}),["Jinsb"]);
+  assert.deepEqual(pending(records,source,{issues:{Jinsb:"older release"}}),[]);
+  assert.deepEqual(pending(records,source,{issues:{}}),[]);
 });

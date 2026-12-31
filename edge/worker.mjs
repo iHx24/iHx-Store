@@ -84,6 +84,8 @@ export function pending(records,source,status) {
     if (!item) continue;
     const v = source.apps.find(x=>x.bundleIdentifier===c.bundle)?.versions[0];
     if (!v) throw Error("unknown catalog");
+    // A failed publisher check needs reconciliation even for an unchanged binary.
+    if (status.issues?.[name]==="check failed") {out.push(name);continue;}
     if (name==="LCSign" ? status.markers.LCSign!==item.key :
       v.sha256!==item.sha || v.size!==item.size || v.downloadURL!==item.url) out.push(name);
   }
@@ -164,7 +166,7 @@ export async function cycle(state,env,now) {
   const changed=await observeFeeds(state,env);
   state.pending=[...new Set([...pending(records,s,d),...Object.keys(changed).sort()])];
   // A previously paused release must get a fresh attempt after the policy change.
-  const key=state.pending.map(n=>changed[n] ? n+":"+changed[n]+":"+records[n]?.key : d.issues[n]==="permission change" ? "retry:"+records[n].key : records[n].key).join(",");
+  const key=state.pending.map(n=>changed[n] ? n+":"+changed[n]+":"+records[n]?.key : ["check failed","permission change"].includes(d.issues[n]) ? "retry:"+records[n].key : records[n].key).join(",");
   if (!key) {state.attempts=0;state.key="";return;}
   if (key!==state.key) {state.attempts=0;state.key=key;state.next=0;}
   if (state.next>now || (state.sent && now-state.sent<180000)) return;
