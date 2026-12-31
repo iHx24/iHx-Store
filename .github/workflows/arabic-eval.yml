@@ -1,0 +1,44 @@
+name: Arabic editorial evaluation
+on:
+  push:
+    branches: [review/arabic-evaluation]
+    paths: ['.github/workflows/arabic-eval.yml', 'evaluation/**']
+permissions:
+  contents: read
+jobs:
+  translation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [qwen4, qwen8, gemma]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: evaluation
+      - run: |
+          set -eu
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 2 -o llama.tgz https://github.com/ggml-org/llama.cpp/releases/download/b13844/llama-b13844-bin-ubuntu-x64.tar.gz
+          echo '156fcaa670d7232719d14be624fffa1e0d02423435722278b88413ae7e0d55b8  llama.tgz' | sha256sum -c
+          tar xf llama.tgz --strip-components=1
+          LD_LIBRARY_PATH=. python3 "$GITHUB_WORKSPACE/evaluation/review.py" "${{ matrix.model }}"
+  copilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      copilot-requests: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: evaluation
+      - run: npm install -g @github/copilot@1.0.129 --no-audit --no-fund
+      - run: |
+          cd "$RUNNER_TEMP"
+          python3 "$GITHUB_WORKSPACE/evaluation/review.py" copilot
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
