@@ -451,6 +451,17 @@
       "subtitle": "معلومات إضافية في شريط الحالة ونوافذ عائمة",
       "versions": [
         {
+          "version": "2.3.2",
+          "buildVersion": "1",
+          "marketingVersion": "2.3.2",
+          "date": "2026-12-31T22:20:55Z",
+          "downloadURL": "https://github.com/34306/jinsb/releases/download/2.3.2/jinsb.ipa",
+          "size": 3764999,
+          "sha256": "887cdd91d3ef29893c6eebe87f73ef3be5fbb02c36c2dafab78d6595b6159cd9",
+          "minOSVersion": "26.5",
+          "localizedDescription": "ملاحظات هذا الإصدار قيد المراجعة."
+        },
+        {
           "version": "2.3.1",
           "buildVersion": "1",
           "marketingVersion": "2.3.1",
@@ -482,17 +493,6 @@
           "sha256": "3f4bd61bee511ca406ca0e3582c89476c997658b6f7f7efbbf206ce74e7b818e",
           "minOSVersion": "26.5",
           "localizedDescription": "• عولج خلل كان يُعيد تشغيل واجهة النظام عند محاولة ربط عنصرين بعد إزالة أحدهما.\n• صُحّحت الرسالة التي تظهر في تبويب «التطبيقات» عند اختيار تطبيق مدمج في النظام.\n\nاختبر المطوّر إصلاح إعادة تشغيل الواجهة على iPhone Duo. ولم يختبر بعد استقرار DuoBar Capsule لساعات متواصلة."
-        },
-        {
-          "version": "2.2.1",
-          "buildVersion": "1",
-          "marketingVersion": "2.2.1",
-          "date": "2026-12-31T14:54:15Z",
-          "downloadURL": "https://github.com/34306/jinsb/releases/download/2.2.1/jinsb.ipa",
-          "size": 3713937,
-          "sha256": "5567bb25dd0371d971c6398a1cff9c567191d6ebebb186d85a0535afbe821d78",
-          "minOSVersion": "26.5",
-          "localizedDescription": "ملاحظات هذا الإصدار قيد المراجعة."
         }
       ],
       "appPermissions": {
