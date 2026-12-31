@@ -6,7 +6,7 @@ on:
   push:
     paths: ['sync.py', 'tests.py', 'catalog.json', '.github/workflows/sync.yml']
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: ihx-main
   cancel-in-progress: false
@@ -15,23 +15,63 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      changed: ${{ steps.delta.outputs.changed }}
+      source: ${{ steps.delta.outputs.source }}
+      status: ${{ steps.delta.outputs.status }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: main
+          persist-credentials: false
       - name: Run checks
         run: python3 tests.py
       - name: Check publishers
+        if: github.event_name != 'push'
         run: python3 sync.py
-      - name: Publish only meaningful changes
+      - name: Detect changes in validated data
+        id: delta
         run: |
           set -eu
-          git add docs/source.json docs/status.json
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m "Refresh verified catalog and release status"
-            git push origin HEAD:main
+          if git diff --quiet -- docs/source.json docs/status.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            python3 tests.py
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            for key in source status; do
+              test "$(wc -c < docs/$key.json)" -le 90000
+              echo "$key=$(base64 -w0 docs/$key.json)" >> "$GITHUB_OUTPUT"
+            done
           fi
+      - name: Verify unchanged public data
+        if: steps.delta.outputs.changed == 'false'
+        run: python3 sync.py verify
+
+  publish:
+    needs: refresh
+    if: needs.refresh.outputs.changed == 'true' && github.event_name != 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check the two data files against the trusted snapshot
+        env:
+          SOURCE_DATA: ${{ needs.refresh.outputs.source }}
+          STATUS_DATA: ${{ needs.refresh.outputs.status }}
+        run: python3 sync.py gate
+      - name: Commit only the verified data files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          git add -- docs/source.json docs/status.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Refresh verified catalog and release status"
+          gh auth setup-git
+          git push origin HEAD:main
       - name: Verify public data
         run: python3 sync.py verify

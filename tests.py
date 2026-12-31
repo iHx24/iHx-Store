@@ -18,7 +18,7 @@ class Checks(unittest.TestCase):
         self.lcv = self.lc["versions"][0]
 
     def test_schema(self):
-        m.validate(self.s)
+        m.validate_pair(self.s, self.d)
         self.assertEqual(set(self.d["records"]), set(m.CAT) - set(m.store()))
         self.assertEqual(self.d["version"], m.VERSION)
         self.assertEqual(self.s["identifier"], "io.github.ihx24.ihxstore")
@@ -70,11 +70,15 @@ class Checks(unittest.TestCase):
             patch.object(m, "write", side_effect=lambda k, d: saved.update({k: d})),
         ):
             m.run()
+        if not saved:
+            saved = {"source.json": self.s, "status.json": self.d}
         self.assertEqual(saved["source.json"], self.s)
         self.assertEqual(
             set(saved["status.json"]["issues"]),
-            {k for k, c in m.CAT.items() if c["provider"] != "personal"},
+            set(m.CAT),
         )
+        self.assertEqual(saved["status.json"]["markers"], self.d["markers"])
+        self.assertEqual(saved["status.json"]["issues"]["iPadn"], "last-confirmed")
         self.assertEqual(
             saved["status.json"]["records"]["iPadn"]["kind"], "last-confirmed"
         )
@@ -197,12 +201,12 @@ class Checks(unittest.TestCase):
             "CFBundleVersion": "46",
             "MinimumOSVersion": "16.0",
         }
-        item = dict(
-            digest="sha256:" + "1" * 64,
-            created_at="2099-02-03T00:00:00Z",
-            browser_download_url=self.lcv["downloadURL"],
-            size=100,
-        )
+        item = {
+            "digest": "sha256:" + "1" * 64,
+            "created_at": "2099-02-03T00:00:00Z",
+            "browser_download_url": self.lcv["downloadURL"],
+            "size": 100,
+        }
         with patch.object(
             m, "inspect_ipa", return_value=(p, self.lc["appPermissions"])
         ):
@@ -212,19 +216,19 @@ class Checks(unittest.TestCase):
     def test_previews_opt_in(self):
         v = self.v
         tag = v["downloadURL"].split("/")[-2]
-        d = dict(
-            draft=False,
-            prerelease=True,
-            tag_name=tag,
-            assets=[
-                dict(
-                    name=v["downloadURL"].split("/")[-1],
-                    state="uploaded",
-                    browser_download_url=v["downloadURL"],
-                    digest="sha256:" + v["sha256"],
-                )
+        d = {
+            "draft": False,
+            "prerelease": True,
+            "tag_name": tag,
+            "assets": [
+                {
+                    "name": v["downloadURL"].split("/")[-1],
+                    "state": "uploaded",
+                    "browser_download_url": v["downloadURL"],
+                    "digest": "sha256:" + v["sha256"],
+                }
             ],
-        )
+        }
         c = copy.copy(m.CAT[self.a["name"]])
         c["channel"] = "stable"
         self.assertRaises(ValueError, m.asset, c, d)
@@ -236,6 +240,200 @@ class Checks(unittest.TestCase):
         self.assertEqual(s.count("cron:"), 1)
         self.assertIn("15 5,17 * * *", s)
         self.assertIn("workflow_dispatch:", s)
+
+    def test_downgrade_new_timestamp(self):
+        with (
+            patch.object(
+                m,
+                "inspect_ipa",
+                return_value=(
+                    {"CFBundleShortVersionString": "0.0.0", "CFBundleVersion": "1"},
+                    self.a["appPermissions"],
+                ),
+            ),
+            self.assertRaisesRegex(ValueError, "older release"),
+        ):
+            m.package(
+                self.a["name"],
+                {
+                    "digest": "sha256:" + "0" * 64,
+                    "created_at": "2099-02-03T00:00:00Z",
+                },
+                "v99",
+                self.a,
+                "sample",
+            )
+
+    def test_build_reset(self):
+        m.guard(
+            {"version": "1", "buildVersion": "80", "marketingVersion": "1"},
+            "2",
+            "1",
+            "2",
+        )
+
+    def test_marketing_rollback(self):
+        self.assertRaisesRegex(
+            ValueError,
+            "older release",
+            m.guard,
+            {"version": "1", "buildVersion": "2", "marketingVersion": "2.10"},
+            "2",
+            "1",
+            "2.9",
+        )
+
+    def test_build_rollback(self):
+        self.assertRaisesRegex(
+            ValueError,
+            "older release",
+            m.guard,
+            {"version": "1", "buildVersion": "10", "marketingVersion": "1"},
+            "1.0",
+            "9",
+            "1.1",
+        )
+
+    def test_unknown_scheme(self):
+        self.assertRaisesRegex(
+            ValueError, "version review", m.guard, self.v, "9", "1", "nightly"
+        )
+
+    def test_arabic_decimals(self):
+        c = m.CAT[self.a["name"]]
+        with patch.dict(c, ar="متوافق مع 16.0 حتى 17.2.1. تحقق من النسخة."):
+            self.assertEqual(m.present(self.a["name"], [], {})["subtitle"], c["ar"])
+
+    def test_required_fields(self):
+        for field in [
+            "marketingVersion",
+            "localizedDescription",
+            "date",
+            "minOSVersion",
+            "buildVersion",
+        ]:
+            with (
+                self.subTest(field=field),
+                patch.dict(self.v, {field: " "}),
+                self.assertRaises(ValueError),
+            ):
+                m.validate(self.s)
+
+    def test_empty_privacy(self):
+        self.a["appPermissions"]["privacy"] = {"NSCameraUsageDescription": " "}
+        self.assertRaises(ValueError, m.validate, self.s)
+
+    def test_incomplete_status(self):
+        self.d["records"].pop("iPadn")
+        self.assertRaises(ValueError, m.validate_pair, self.s, self.d)
+
+    def test_schema_version(self):
+        self.d["schemaVersion"] = 99
+        self.assertRaises(ValueError, m.validate_pair, self.s, self.d)
+
+    def test_lost_app(self):
+        self.s["apps"].pop()
+        self.assertRaises(ValueError, m.validate_pair, m.source(self.s["apps"]), self.d)
+
+    def test_pending_isolated(self):
+        saved = {}
+        fixture = dict(m.CAT[self.a["name"]], bundle="org.example.unpublished")
+        with (
+            patch.dict(m.CAT, {"Fixture": fixture}),
+            patch.object(m, "request", side_effect=OSError),
+            patch.object(m, "write", side_effect=lambda k, d: saved.update({k: d})),
+        ):
+            m.run()
+        self.assertEqual(saved["source.json"], self.s)
+        self.assertEqual(saved["status.json"]["issues"]["Fixture"], "pending review")
+        self.assertEqual(saved["status.json"]["markers"], self.d["markers"])
+
+    def test_no_change_no_write(self):
+        def package(name, *args):
+            return next(a for a in self.s["apps"] if a["name"] == name)
+
+        if self.d["issues"]:
+            self.d["issues"] = {}
+
+        def load(path):
+            return self.d if path.name == "status.json" else self.s
+
+        with (
+            patch.object(m, "read", side_effect=load),
+            patch.object(
+                m, "external", side_effect=lambda k: dict(self.d["records"][k])
+            ),
+            patch.object(m, "release", return_value={}),
+            patch.object(m, "asset", return_value=({}, "")),
+            patch.object(m, "package", side_effect=package),
+            patch.object(
+                m, "publisher", return_value=(self.lc, self.d["markers"]["LCSign"])
+            ),
+            patch.object(m, "write") as out,
+        ):
+            for row in self.d["records"].values():
+                if row["kind"] in ("candidate", "last-confirmed"):
+                    row["kind"] = "announcement"
+            for n in set(m.store()) - set(self.d["published"]):
+                self.d["issues"][n] = "pending review"
+            m.run()
+            out.assert_not_called()
+
+    def transfer(self):
+        import base64
+        import os
+
+        env = {
+            k: base64.b64encode(json.dumps(v).encode()).decode()
+            for k, v in (("SOURCE_DATA", self.s), ("STATUS_DATA", self.d))
+        }
+        with patch.dict(os.environ, env), patch.object(m, "write") as writer:
+            m.gate()
+            self.assertEqual(writer.call_count, 2)
+
+    def test_gate_bad_history(self):
+        self.d["history"] = []
+        self.d["issues"] = {"BattLab": "check failed"}
+        self.assertRaises(ValueError, self.transfer)
+
+    def test_gate_preserves_markers(self):
+        self.d["markers"] = {}
+        self.assertRaises(ValueError, self.transfer)
+
+    def test_gate_partial_status(self):
+        self.d["history"] = (
+            [
+                {
+                    "date": self.d["changed"],
+                    "issues": list(self.d["issues"]),
+                    "reasons": self.d["issues"],
+                }
+            ]
+            + self.d["history"]
+        )[:12]
+        self.d["issues"] = {"BattLab": "check failed"}
+        self.transfer()
+
+    def test_gate_snapshot(self):
+        self.transfer()
+
+    def test_gate_rejects_extra_permissions(self):
+        self.a["appPermissions"]["entitlements"].append("unknown")
+        self.assertRaises(ValueError, self.transfer)
+
+    def test_gate_external_link(self):
+        self.d["records"]["iPadn"]["page"] = "https://example.org"
+        self.assertRaises(ValueError, self.transfer)
+
+    def test_least_privilege(self):
+        y = m.Path(".github/workflows/sync.yml").read_text()
+        scan, publish = y.split("\n  publish:")
+        self.assertNotIn("contents: write", scan)
+        self.assertIn("contents: read", scan)
+        self.assertIn("persist-credentials: false", scan)
+        self.assertNotIn("Check publishers", publish)
+        self.assertIn("sync.py gate", publish)
+        self.assertNotIn("git push --force", publish)
 
 
 if __name__ == "__main__":

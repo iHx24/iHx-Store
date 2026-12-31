@@ -21,18 +21,29 @@ article{padding:18px 0;display:grid;grid-template-columns:54px minmax(0,1fr) aut
 strong{font-size:18px;direction:ltr;text-align:right;display:block;overflow-wrap:anywhere}article small{display:block}article a{font-size:14px}em{direction:ltr;text-align:center;display:block;font:550 15px system-ui;color:var(--a)}.meta{text-align:center}article summary{padding:4px 0}article code{display:block;max-width:100%;word-break:break-all;font-size:12px;color:var(--b);user-select:all}article details p{font-size:14px;margin:5px 0}.warn{color:#ffc986}footer{margin:28px 0}#logs p{padding:5px 0}
 @media(max-width:820px){.bar input{width:100%}nav{width:100%}nav button{flex:auto;padding:8px 5px}section{grid-template-columns:1fr}.art{display:none}.intro{background:radial-gradient(circle at top left,#144b61,transparent 65%);padding:23px}header a{font-size:13px}.line{gap:3px}}
 @media(max-width:500px){header b{font-size:19px}header img{width:34px;margin-right:7px}header{gap:4px;padding:18px 0}article{grid-template-columns:44px 1fr;gap:10px;align-items:start}article img,.tile{width:44px;height:44px}.meta{grid-column:2;text-align:right;display:flex;gap:10px;flex-wrap:wrap;align-items:center}nav button{font-size:13px}.buttons>*{font-size:14px;padding:9px 12px}strong{font-size:17px}.hint,small{font-size:13px}header a{font-size:12px}}
+[hidden]{display:none!important}
+body{overflow-wrap:anywhere}article,article>div,.intro{min-width:0}
+article img{object-fit:contain}article small,.hint{line-height:1.85}
+#health{background:#0e2032;border:1px solid var(--line);border-radius:17px;padding:14px 17px;margin:0 0 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#state{font-weight:700}#state::before{content:"";display:inline-block;border-radius:100%;width:9px;height:9px;background:currentColor;margin-left:9px}
+.good{color:var(--a)}#metric{font-variant-numeric:tabular-nums}
+#notices p{padding:0 0 14px}button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+article code{direction:ltr;text-align:left}article details{max-width:100%}
+@media(max-width:500px){article{grid-template-columns:44px minmax(0,1fr)}.buttons{align-items:stretch}.buttons>*{flex:auto;text-align:center}#health{gap:4px}.line{align-items:flex-start;flex-direction:column}}
 </style></head>
 <body>
-<header><b dir="ltr"><img src="icon.png" alt="">iHx-Store <small>2.0</small></b><a href="https://github.com/iHx24/iHx-Store/actions/workflows/sync.yml">فحص يدوي عبر GitHub ↗</a></header>
+<header><b dir="ltr"><img src="icon.png" alt="">iHx-Store <small>2.1</small></b><a href="https://github.com/iHx24/iHx-Store/actions/workflows/sync.yml">فحص يدوي عبر GitHub ↗</a></header>
 <section><div class="intro"><b class="minor" dir="ltr">ALTSTORE CLASSIC</b><h1>تطبيقاتك ومصادرها</h1><p id="stats">جارٍ قراءة السورس…</p>
 <div class="buttons"><a class="add" id="add">إضافة إلى AltStore</a><button id="copy">نسخ الرابط</button></div>
 <details id="help"><summary>الرابط وطريقة الإضافة</summary><code id="feed" dir="ltr"></code><small>في AltStore Classic افتح Sources واضغط + والصق الرابط. إذا أضفته سابقًا، حدّثه مباشرة. للفحص اليدوي اختر Run workflow من حساب يملك صلاحية الكتابة.</small></details></div><div class="art" aria-hidden="true"></div></section>
 <div class="line"><span id="last"></span><span id="clock"></span></div>
+<div id="health" role="status"><span id="state">جارٍ التحقق من الحالة…</span><small id="metric"></small></div>
+<div id="notices" class="warn" role="alert"></div>
 <div class="bar"><nav aria-label="تصنيف التطبيقات"><button data-mode="store" aria-pressed="true">المتجر</button><button data-mode="sources">المصادر</button><button data-mode="monitor">المتابعة</button><button data-mode="all">الكل</button><button data-mode="error">للمراجعة</button></nav><input id="search" type="search" placeholder="بحث في كل الأقسام" aria-label="بحث"></div>
 <p class="hint" id="info" role="status"></p><main></main>
 <details><summary>سجل التغييرات والفحوصات</summary><div id="logs"></div><a href="https://github.com/iHx24/iHx-Store/actions/workflows/sync.yml">كل عمليات التشغيل ↗</a></details>
 <p class="hint">الفحص عند ٨:١٥ صباحًا ومساءً بتوقيت الرياض. قد يتأخر التشغيل السحابي. البصمة تتحقق من تطابق الملف ولا تضمن أمانه أو نجاح التوقيع. راجع تعارض المعرّفات إذا كنت تستخدم تطبيقات أخرى بالمعرّف نفسه.</p>
-<footer><b dir="ltr">iHx-Store 2.0</b><a id="raw">السورس العام</a><a href="https://github.com/iHx24/iHx-Store">المستودع ↗</a></footer>
+<footer><b dir="ltr">iHx-Store 2.1</b><a id="raw">السورس العام</a><a href="https://github.com/iHx24/iHx-Store">المستودع ↗</a></footer>
 <script>
 const $=s=>document.querySelector(s),url='https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/source.json';
 const add=link=>'altstore://source?url='+encodeURIComponent(link);
@@ -42,17 +53,43 @@ const date=t=>new Date(t).toLocaleString('ar-SA-u-ca-gregory',{dateStyle:'medium
 function clock(){let t=Date.now(),next=new Date(t);next.setUTCHours(5,15,0,0);while(+next<=t)next.setUTCHours(next.getUTCHours()+12);let m=Math.ceil((next-t)/60000);$('#clock').textContent='الموعد القادم بعد '+Math.floor(m/60)+' س و '+m%60+' د'}
 clock();setInterval(clock,60000);
 function el(parent,tag,txt){const x=document.createElement(tag);x.textContent=txt;parent.append(x);return x}
-async function read(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error();return r.json()}
+async function read(url){
+ const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),9000);
+ try{const r=await fetch(url,{cache:'no-store',signal:ctl.signal});if(!r.ok)throw Error();return await r.json()}finally{clearTimeout(timer)}
+}
 const kinds={official:'سورس مستقل',announcement:'إعلان المطوّر','last-confirmed':'آخر إعلان موثّق',code:'إصدار الكود فقط',candidate:'قيد التحقق',tag:'وسم إصدار',unavailable:'غير متاح'};
 const explain={store:'التنزيل داخل AltStore من ناشر كل حزمة. افتح تفاصيل الملف لمراجعة الإصدار الداخلي والبصمة.',sources:'قنوات مستقلة خارج السورس العام. لا تُدخل رابط ترخيصك الشخصي هنا.',monitor:'أرقام من سجل الإصدارات العام، وقد تشمل إصدارات تجريبية. لا تتضمن ملفات للتثبيت.',all:'جميع التطبيقات والقنوات وحالة المتابعة.',error:'تُحفظ البيانات السابقة إذا تعذر فحص تحديث أو تغيّرت الصلاحيات.'};
-const errors={'permission change':'تغيّرت الصلاحيات','reused version':'أعيد استخدام رقم الإصدار والبناء','digest mismatch':'البصمة غير متطابقة','older release':'إصدار أقدم','new candidate':'يحتاج مراجعة','html':'استجابة غير صالحة'};
+const errors={'pending review':'سجل جديد ينتظر المراجعة','last-confirmed':'تعذّر تأكيد الإعلان الحالي','version review':'تغيّر نمط الإصدار','size mismatch':'الحجم غير مطابق','missing digest':'البصمة غير متاحة','bundle mismatch':'المعرّف غير مطابق','ambiguous asset':'ملف الإصدار غير محدد','not stable':'إصدار غير مستقر','permission change':'تغيّرت الصلاحيات','reused version':'أعيد استخدام رقم الإصدار والبناء','digest mismatch':'البصمة غير متطابقة','older release':'إصدار أقدم','new candidate':'يحتاج مراجعة','html':'استجابة غير صالحة'};
+function statusOK(d){
+ const obj=x=>x && typeof x==='object' && !Array.isArray(x);
+ return obj(d) && (d.schemaVersion===1 || (d.schemaVersion===undefined && /^2[.]0[.]/.test(d.version))) &&
+ obj(d.records) && obj(d.issues) && Array.isArray(d.history) && Number.isFinite(Date.parse(d.changed)) &&
+ d.history.every(h=>h && Array.isArray(h.issues) && Number.isFinite(Date.parse(h.date))) &&
+ Object.values(d.records).every(x=>obj(x)&&['sources','monitor'].includes(x.section)&&typeof x.value==='string');
+}
+function safeLink(v){try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password}catch{return false}}
 function drawPage([s,d]){
- if(d.version!=='2.0.0'||s.identifier!=='io.github.ihx24.ihxstore')throw Error();
- const rows=[...s.apps.map(a=>({...a,section:'store'})),...Object.entries(d.records).map(([name,r])=>({name,...r}))];
+ const warn=t=>el($('#notices'),'p',t);
+ const appsOK=s?.identifier==='io.github.ihx24.ihxstore'&&Array.isArray(s.apps)&&s.apps.length>0&&s.apps.every(a=>a?.name&&a.versions?.[0]?.downloadURL&&typeof a.name==='string'&&typeof a.versions[0].downloadURL==='string'&&safeLink(a.versions[0].downloadURL));
+ const hasStatus=statusOK(d);
+ if(!appsOK){warn('تعذّرت قراءة بيانات المتجر. أعد المحاولة لاحقًا.');s={apps:[]}}
+ if(!hasStatus){warn('بيانات الحالة غير متاحة أو غير متوافقة. لا يمكن تأكيد اكتمال الفحص.');d={records:{},issues:{},history:[]}}
+ const rows=[...s.apps.map(a=>({...a,section:'store'})),...Object.entries(d.records).map(([name,r])=>({...r,name}))];
+ const unseen=Object.keys(d.issues).filter(n=>!rows.some(a=>a.name===n));
+ for(const n of unseen)warn(n+' · '+(errors[d.issues[n]]||'يحتاج مراجعة'));
  const size=m=>rows.filter(r=>r.section===m).length;
- $('#last').textContent='آخر تغيير في البيانات · '+date(d.changed);
- $('#stats').textContent=size('store')+' في المتجر · '+size('sources')+' مصادر مستقلة · '+size('monitor')+' للمتابعة';
- let mode='store';
+ const counts={store:size('store'),sources:size('sources'),monitor:size('monitor'),all:rows.length,error:rows.filter(r=>d.issues[r.name]).length};
+ const count=Object.keys(d.issues).length;
+ const state=(t,ok=false)=>{$('#state').className=ok?'good':'warn';$('#state').textContent=t};
+ state(!appsOK||!hasStatus?'بيانات غير مكتملة':count?'فحص جزئي · '+count+' للمراجعة':'بانتظار تأكيد آخر تشغيل');
+ $('#last').textContent=hasStatus?'آخر تغيير في البيانات · '+date(d.changed):'حالة البيانات غير معروفة';
+ $('#stats').textContent=[counts.store+' في المتجر',counts.sources+' مصادر مستقلة',counts.monitor+' للمتابعة'].filter((_,i)=>[counts.store,counts.sources,counts.monitor][i]).join(' · ')||'لا توجد بيانات متاحة حاليًا';
+ let mode=counts.store?'store':'all';
+ for(const b of document.querySelectorAll('nav button')){
+   b.hidden=!counts[b.dataset.mode]||(b.dataset.mode==='all'&&counts.all===counts.store);
+   b.setAttribute('aria-pressed',String(mode===b.dataset.mode));
+ }
+ $('#search').disabled=!rows.length;
  function draw(){
   const main=$('main'),query=$('#search').value.trim().toLowerCase();main.replaceChildren();
   $('#info').textContent=query?'نتائج البحث في كل الأقسام':explain[mode];
@@ -62,32 +99,45 @@ function drawPage([s,d]){
    let row=el(main,'article','');
    if(v){let img=el(row,'img','');img.alt='';img.src=a.iconURL;img.onerror=()=>{img.remove();let b=el(row,'span',n.slice(0,2));b.className='tile';row.prepend(b)}}else el(row,'span',n.slice(0,2)).className='tile';
    let box=el(row,'div','');el(box,'strong',n);
-   if(v){el(box,'small',a.subtitle);let more=el(box,'details','');el(more,'summary','تفاصيل الملف');
+   if(v){el(box,'small',a.localizedDescription?.split('\n')[0]||a.subtitle);let more=el(box,'details','');el(more,'summary','تفاصيل الملف');
     el(more,'p','الإصدار الداخلي '+v.version+' · البناء '+v.buildVersion+' · '+(v.size/1e6).toFixed(1)+' MB · iOS '+v.minOSVersion+'+');
     el(more,'small',date(v.date)+' · SHA-256');el(more,'code',v.sha256).dir='ltr';
+    el(more,'p','الحد الأدنى من بيانات الحزمة. قد يختلف دعم جهازك، ويتطلب التثبيت توقيعًا متوافقًا.');
+    if(a.appPermissions?.entitlements?.length)el(more,'small','صلاحيات معلنة · '+a.appPermissions.entitlements.length);
     if(n==='LCSign')el(more,'p','رابط الناشر متغيّر المحتوى. بعض الصلاحيات خاصة بالنظام وقد تتأثر بالتوقيع.');
     el(more,'a','صفحة الناشر ↗').href=n==='LCSign'?'https://www.sign.lc/':v.downloadURL.replace('/download/','/tag/').split('/').slice(0,-1).join('/');
    }else{
     el(box,'small',a.note||'متابعة الإصدار فقط');
-    if(a.link)el(box,'a','إضافة سورس المطوّر ↗').href=add(a.link);
-    if(a.page)el(box,'a',a.reference?' بوت المطوّر ↗':' موقع المشروع ↗').href=a.page;
-    if(a.reference)el(box,'a',' · الإعلانات ↗').href=a.reference;
+    if(safeLink(a.link))el(box,'a','إضافة سورس المطوّر ↗').href=add(a.link);
+    if(safeLink(a.page))el(box,'a',a.reference?' بوت المطوّر ↗':' موقع المشروع ↗').href=a.page;
+    if(safeLink(a.reference))el(box,'a',' · الإعلانات ↗').href=a.reference;
    }
    let meta=el(row,'div','');meta.className='meta';el(meta,'em',v?v.marketingVersion:a.value);
    let sub=el(meta,'small',issue?errors[issue]||'تعذر التحديث':v?'ضمن السورس':kinds[a.kind]);if(issue)sub.className='warn';
   }
-  if(!main.children.length)el(main,'p',mode==='error'&&!query?'لا توجد حالات تحتاج مراجعة':'لا توجد نتائج');
+  if(!main.children.length)el(main,'p',rows.length?'لا توجد نتائج':'تعذّرت قراءة البيانات. حدّث الصفحة أو افتح السورس العام.');
  }
  $('#search').oninput=draw;
  document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$('#search').value='';document.querySelectorAll('nav button').forEach(t=>t.setAttribute('aria-pressed',t===b));draw()});draw();
- for(const h of [{date:d.changed,issues:Object.keys(d.issues)},...d.history])el($('#logs'),'p',date(h.date)+' · '+(h.issues.join('، ')||'تحديث البيانات'));
+ if(hasStatus)for(const h of [{date:d.changed,issues:Object.keys(d.issues),reasons:d.issues},...d.history]){
+   const labels=h.issues.map(n=>n+' · '+(errors[h.reasons?.[n]]||'تعذر التحقق'));
+   el($('#logs'),'p',date(h.date)+' · '+(labels.join('، ')||'تحديث البيانات'));
+ }
  read('https://api.github.com/repos/iHx24/iHx-Store/actions/workflows/sync.yml/runs?branch=main&per_page=5').then(r=>{
- const last=r.workflow_runs.find(x=>x.conclusion==='success'&&Date.parse(x.updated_at)>=Date.parse(d.changed));
- if(last)$('#last').textContent='آخر فحص ناجح · '+date(last.updated_at);
- const state=r.workflow_runs[0]?.status;
- if(state==='queued'||state==='in_progress')$('#last').textContent+=' · '+(state==='queued'?'بانتظار التشغيل':'الفحص جارٍ');
- if(r.workflow_runs[0]?.conclusion==='failure')$('#last').textContent+=' · تعثّر آخر تشغيل';
- }).catch(()=>{});
+   const latest=r.workflow_runs[0];
+   if(!latest)throw Error();
+   if(latest.status!=='completed'){state(latest.status==='queued'?'بانتظار التشغيل':'الفحص جارٍ');return}
+   const duration=Math.max(0,Math.round((Date.parse(latest.updated_at)-Date.parse(latest.run_started_at||latest.created_at))/1000));
+   $('#metric').textContent='مدة آخر تشغيل · '+duration+' ث';
+   if(latest.conclusion!=='success'){state(latest.conclusion==='cancelled'?'أُلغي آخر تشغيل':'تعثّر آخر تشغيل');return}
+   if(!hasStatus||!appsOK)return;
+   if(Date.parse(latest.updated_at)<Date.parse(d.changed)){state('بانتظار فحص البيانات الجديدة');return}
+   if(Date.now()-Date.parse(latest.updated_at)>14*3600000){state('تأخر الفحص · راجع سجل التشغيل');return}
+   if(!count)state(latest.event==='push'?'نجح التحقق من النشر':'اكتمل الفحص دون ملاحظات',true);
+   $('#last').textContent='آخر تشغيل ناجح · '+date(latest.updated_at);
+ }).catch(()=>{$('#metric').textContent='سجل التشغيل غير متاح';if(hasStatus&&appsOK&&!count)state('تعذّر تأكيد آخر تشغيل')});
 }
-Promise.all(['source','status'].map(x=>read(url.replace('source.json',x+'.json')))).then(drawPage).catch(()=>$('#stats').textContent='تعذرت قراءة البيانات. حدّث الصفحة أو افتح السورس العام.');
+Promise.allSettled(['source','status'].map(x=>read(url.replace('source.json',x+'.json'))))
+ .then(results=>drawPage(results.map(r=>r.value)))
+ .catch(()=>{$('#state').textContent='تعذّر عرض البيانات';$('#stats').textContent='أعد المحاولة لاحقًا'});
 </script></body></html>

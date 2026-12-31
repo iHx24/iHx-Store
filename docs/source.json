@@ -27,7 +27,7 @@
       "developerName": "huami1314",
       "iconURL": "https://raw.githubusercontent.com/huami1314/BattLab/main/Sources/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
       "localizedDescription": "قراءة تقارير البطارية المحلية ومتابعة صحتها ودورات الشحن.\nBattery diagnostics from local analytics.",
-      "subtitle": "قراءة تقارير البطارية المحلية ومتابعة صحتها ودورات الشحن",
+      "subtitle": "قراءة تقارير البطارية المحلية ومتابعة صحتها ودورات الشحن.",
       "versions": [
         {
           "version": "0.1.2",
@@ -52,7 +52,7 @@
       "developerName": "claration",
       "iconURL": "https://raw.githubusercontent.com/claration/feather/main/Feather/Resources/Assets.xcassets/AppIcon.appiconset/feather.png",
       "localizedDescription": "تنظيم التطبيقات ومصادرها وإدارة التوقيع على الجهاز.\nOn-device signing and source management.",
-      "subtitle": "تنظيم التطبيقات ومصادرها وإدارة التوقيع على الجهاز",
+      "subtitle": "تنظيم التطبيقات ومصادرها وإدارة التوقيع على الجهاز.",
       "versions": [
         {
           "version": "2.10.0",
@@ -77,7 +77,7 @@
       "developerName": "NeoFreeBird",
       "iconURL": "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/icon_rounded.png",
       "localizedDescription": "واجهة تويتر التقليدية. نسخة معدلة من طرف ثالث، تشترك مع X في معرّف التطبيق.\nTwitter branding. Third-party build using the X identifier.",
-      "subtitle": "واجهة تويتر التقليدية",
+      "subtitle": "واجهة تويتر التقليدية. نسخة معدلة من طرف ثالث، تشترك مع X في معرّف التطبيق.",
       "versions": [
         {
           "version": "12.53",
@@ -136,7 +136,7 @@
       "developerName": "RXTikTok",
       "iconURL": "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/icons/RXLogo.jpg",
       "localizedDescription": "نسخة معدلة من طرف ثالث. تتطلب بعض المزايا ترخيص المطور.\nThird-party modification. Licensing may apply.",
-      "subtitle": "نسخة معدلة من طرف ثالث",
+      "subtitle": "نسخة معدلة من طرف ثالث. تتطلب بعض المزايا ترخيص المطور.",
       "versions": [
         {
           "version": "48.3.0",
@@ -198,7 +198,7 @@
       "developerName": "huamidev",
       "iconURL": "https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/lc.png",
       "localizedDescription": "إدارة ملفات التطبيقات والتوقيع المحلي. رابط تنزيل الناشر العام.\nLocal signing and app management via the public publisher link.",
-      "subtitle": "إدارة ملفات التطبيقات والتوقيع المحلي",
+      "subtitle": "إدارة ملفات التطبيقات والتوقيع المحلي. رابط تنزيل الناشر العام.",
       "versions": [
         {
           "version": "1.6",
@@ -228,7 +228,7 @@
       "developerName": "kolbicz",
       "iconURL": "https://raw.githubusercontent.com/kolbicz/WQFiles/main/icons/AppIcon1024.png",
       "localizedDescription": "تصفح الملفات وإدارة بيانات التطبيقات وتنظيف الذاكرة المؤقتة على iOS 15 إلى 27.\nFile browser, app data manager and cache cleaner for iOS 15 to 27.",
-      "subtitle": "تصفح الملفات وإدارة بيانات التطبيقات وتنظيف الذاكرة المؤقتة على iOS 15 إلى 27",
+      "subtitle": "تصفح الملفات وإدارة بيانات التطبيقات وتنظيف الذاكرة المؤقتة على iOS 15 إلى 27.",
       "versions": [
         {
           "version": "0.9.95",
@@ -258,7 +258,7 @@
       "developerName": "kolbicz",
       "iconURL": "https://raw.githubusercontent.com/kolbicz/Cyanide-terminus/main/Cyanide/Assets.xcassets/AppIcon.appiconset/icon-ios-60x60@3x.png",
       "localizedDescription": "تشغيل التعديلات وتخصيص النظام على iOS 27.0 إلى 27.2.1. إصدار تجريبي.\nTweak runner and system customization toolkit for iOS 27.0-27.2.1. Beta release.",
-      "subtitle": "تشغيل التعديلات وتخصيص النظام على iOS 27",
+      "subtitle": "تشغيل التعديلات وتخصيص النظام على iOS 27.0 إلى 27.2.1. إصدار تجريبي.",
       "versions": [
         {
           "version": "2.0.11",
@@ -285,7 +285,7 @@
       "developerName": "Mikasa-san",
       "iconURL": "https://raw.githubusercontent.com/Mikasa-san/Samae/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
       "localizedDescription": "أدوات تخصيص للآيفون والآيباد على iOS 26 إلى 27.3، تشمل السمات والخلفيات وشريط الحالة.\nCustomization toolbox for iPhone and iPad on iOS 26-27.3, including themes, wallpapers and status bar.",
-      "subtitle": "أدوات تخصيص للآيفون والآيباد على iOS 26 إلى 27",
+      "subtitle": "أدوات تخصيص للآيفون والآيباد على iOS 26 إلى 27.3، تشمل السمات والخلفيات وشريط الحالة.",
       "versions": [
         {
           "version": "3.7.1",
@@ -327,7 +327,7 @@
       "developerName": "34306",
       "iconURL": "https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/filza.png",
       "localizedDescription": "مدير ملفات Filza بدعم iOS 17.0 إلى 26.0.1 و27.0 إلى 27.2.1.\nFilza file manager supporting iOS 17.0-26.0.1 and 27.0-27.2.1.",
-      "subtitle": "مدير ملفات Filza بدعم iOS 17",
+      "subtitle": "مدير ملفات Filza بدعم iOS 17.0 إلى 26.0.1 و27.0 إلى 27.2.1.",
       "versions": [
         {
           "version": "5.0.1",
@@ -359,7 +359,7 @@
       "developerName": "34306",
       "iconURL": "https://raw.githubusercontent.com/34306/jinsb/main/jinsb/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
       "localizedDescription": "تطبيق jinsb من المطور 34306.\njinsb by developer 34306.",
-      "subtitle": "تطبيق jinsb من المطور 34306",
+      "subtitle": "تطبيق jinsb من المطور 34306.",
       "versions": [
         {
           "version": "1.0.11",
@@ -386,7 +386,7 @@
       "developerName": "Ping-2o",
       "iconURL": "https://raw.githubusercontent.com/Ping-2o/lara-f2/main/TweakLoader/App/Assets.xcassets/AppIcon.appiconset/out.png",
       "localizedDescription": "أدوات تخصيص lara لإصدارات Terminus.\nlara customization toolbox, Terminus builds.",
-      "subtitle": "أدوات تخصيص lara لإصدارات Terminus",
+      "subtitle": "أدوات تخصيص lara لإصدارات Terminus.",
       "versions": [
         {
           "version": "2.0.4",

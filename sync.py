@@ -1,6 +1,5 @@
-"""iHx-Store 2.0 • Read published metadata. Never run downloaded packages."""
+"""iHx-Store 2.1 • Read published metadata. Never run downloaded packages."""
 
-import concurrent.futures as futures
 import datetime as dt
 import hashlib
 import json
@@ -12,6 +11,7 @@ import sys
 import tempfile
 import time
 import zipfile
+from concurrent import futures
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -21,7 +21,9 @@ RAW = "https://raw.githubusercontent.com/"
 SITE = "https://ihx24.github.io/iHx-Store/"
 API = "https://api.github.com/repos/"
 OUT = Path("docs")
-VERSION = "2.0.0"
+VERSION = "2.1.0"
+SCHEMA = 1
+METRICS = {"calls": 0, "packages": 0, "bytes": 0}
 LC_LINK_HASH = "726f334872005d5a91c3f5e8eae5705fbb765d5d64d3c7e6109cd8201cfe0e48"
 ID = "io.github.ihx24.ihxstore"
 
@@ -55,7 +57,7 @@ def store():
 
 def config():
     ids = set()
-    for name, c in CAT.items():
+    for c in CAT.values():
         require(
             c["provider"]
             in {
@@ -141,8 +143,11 @@ def request(url, dest=None, head=False):
         cmd += ["-o", str(dest), "-w", "%{url_effective}"]
     if head:
         cmd += ["-I"]
+    METRICS["calls"] += 1
     raw = subprocess.check_output(cmd + [url], stderr=subprocess.DEVNULL)
     if dest:
+        METRICS["packages"] += 1
+        METRICS["bytes"] += dest.stat().st_size
         final = urlsplit(raw.decode()).hostname
         require(
             final == host
@@ -262,27 +267,57 @@ def inspect_ipa(path, bid, item):
     perms -= {"application-identifier", "com.apple.developer.team-identifier"}
     if debug is False:
         perms.discard("get-task-allow")
-    return main, dict(entitlements=sorted(perms), privacy=privacy)
+    return main, {"entitlements": sorted(perms), "privacy": privacy}
 
 
 def present(name, versions, perms):
     c = CAT[name]
-    return dict(
-        name=name,
-        bundleIdentifier=c["bundle"],
-        developerName=c["publisher"] if "publisher" in c else c["repo"].split("/")[0],
-        iconURL=c["icon"],
-        localizedDescription=c["ar"] + "\n" + c["en"],
-        subtitle=c["ar"].split(".")[0],
-        versions=versions,
-        appPermissions=perms,
-    )
+    return {
+        "name": name,
+        "bundleIdentifier": c["bundle"],
+        "developerName": c["publisher"]
+        if "publisher" in c
+        else c["repo"].split("/")[0],
+        "iconURL": c["icon"],
+        "localizedDescription": c["ar"] + "\n" + c["en"],
+        "subtitle": c["ar"].strip(),
+        "versions": versions,
+        "appPermissions": perms,
+    }
 
 
 def date(s):
     d = dt.datetime.fromisoformat(s)
     require(d.tzinfo is not None, "timezone")
     return d
+
+
+def number(text):
+    # Ignore insignificant trailing zeros, but never compare different label families.
+    require(bool(re.fullmatch(r"[0-9]+(?:[.][0-9]+)*", text)), "version review")
+    parts = list(map(int, text.split(".")))
+    while parts and not parts[-1]:
+        parts.pop()
+    return tuple(parts)
+
+
+def guard(previous, version, build, display):
+    old = number(previous["version"])
+    current = number(version)
+    require(current >= old, "older release")
+    if current == old:
+        require(number(build) > number(previous["buildVersion"]), "older release")
+
+    def series(text):
+        raw = text.split(" (")[0]
+        match = re.fullmatch(r"([^0-9]*)([0-9]+(?:[.][0-9]+)*)([^0-9]*)", raw)
+        require(match is not None, "version review")
+        return (match[1].casefold(), match[3].casefold()), number(match[2])
+
+    family, then = series(previous["marketingVersion"])
+    new_family, now = series(display)
+    require(family == new_family, "version review")
+    require(now >= then, "older release")
 
 
 def package(name, item, tag, old=None, local=None):
@@ -303,6 +338,7 @@ def package(name, item, tag, old=None, local=None):
         p, permissions = inspect_ipa(path, c["bundle"], item)
     version = label(p["CFBundleShortVersionString"])
     build = label(str(p["CFBundleVersion"]))
+    display = tag.removeprefix("v") if tag else version
     if old:
         require(
             not any(
@@ -312,20 +348,20 @@ def package(name, item, tag, old=None, local=None):
         )
         require(permissions == old["appPermissions"], "permission change")
         require(date(item["created_at"]) > date(history[0]["date"]), "older release")
-    display = tag.removeprefix("v") if tag else version
-    v = dict(
-        version=version,
-        buildVersion=build,
-        marketingVersion=display
+        guard(history[0], version, build, display)
+    v = {
+        "version": version,
+        "buildVersion": build,
+        "marketingVersion": display
         if version == display
         else display + " (" + version + ")",
-        date=item["created_at"],
-        downloadURL=item["browser_download_url"],
-        size=item["size"],
-        sha256=item["digest"][7:],
-        minOSVersion=p["MinimumOSVersion"],
-        localizedDescription=name + " " + display + " · " + c["ar"],
-    )
+        "date": item["created_at"],
+        "downloadURL": item["browser_download_url"],
+        "size": item["size"],
+        "sha256": item["digest"][7:],
+        "minOSVersion": p["MinimumOSVersion"],
+        "localizedDescription": name + " " + display + " · " + c["ar"],
+    }
     return present(
         name,
         [v] + [x for x in history if x["downloadURL"] != v["downloadURL"]][:3],
@@ -355,7 +391,7 @@ def publisher(name, old, prior, seed=None):
     require(0 < size < 850000000 and h.get("etag") and "last-modified" in h, "metadata")
     stamp = (
         parsedate_to_datetime(h["last-modified"])
-        .astimezone(dt.timezone.utc)
+        .astimezone(dt.UTC)
         .strftime("%Y-%m-%dT%H:%M:%SZ")
     )
     marker = hashlib.sha256(
@@ -373,37 +409,43 @@ def publisher(name, old, prior, seed=None):
             require(digest == seed[2], "independent digest")
         if old and old["versions"][0]["sha256"] == digest:
             return old, marker
-        item = dict(
-            size=size,
-            digest="sha256:" + digest,
-            created_at=stamp,
-            browser_download_url=url,
-        )
+        item = {
+            "size": size,
+            "digest": "sha256:" + digest,
+            "created_at": stamp,
+            "browser_download_url": url,
+        }
         return package(name, item, None, old, path), marker
 
 
 def source(apps):
-    return dict(
-        name="iHx-Store",
-        identifier=ID,
-        subtitle="تطبيقات مختارة من مصادرها الأصلية",
-        description="التنزيل من ناشر كل مشروع. استخدم لوحة المتجر للوصول إلى المصادر المستقلة ومتابعة الإصدارات.",
-        website=SITE,
-        iconURL=ROOT + "icon.png",
-        headerURL=ROOT + "banner.png",
-        tintColor="#20E3C2",
-        featuredApps=[a["bundleIdentifier"] for a in apps],
-        apps=apps,
-        news=[],
-    )
+    return {
+        "name": "iHx-Store",
+        "identifier": ID,
+        "subtitle": "تطبيقات مختارة من مصادرها الأصلية",
+        "description": "التنزيل من ناشر كل مشروع. استخدم لوحة المتجر للوصول إلى المصادر المستقلة ومتابعة الإصدارات.",
+        "website": SITE,
+        "iconURL": ROOT + "icon.png",
+        "headerURL": ROOT + "banner.png",
+        "tintColor": "#20E3C2",
+        "featuredApps": [a["bundleIdentifier"] for a in apps],
+        "apps": apps,
+        "news": [],
+    }
 
 
-def validate(s, existing=False):
+def text_ok(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def validate(s, approved=None):
     config()
     require(s["identifier"] == ID and s["name"] == "iHx-Store", "source identity")
     actual = [a["name"] for a in s["apps"]]
-    if not existing:
-        require(s == source(s["apps"]) and list(store()) == actual, "catalog mismatch")
+    expected = list(store()) if approved is None else approved
+    require(bool(actual) and expected == actual, "catalog mismatch")
+    require([n for n in store() if n in actual] == actual, "unregistered name")
+    require(s == source(s["apps"]), "catalog mismatch")
     require(len(actual) == len(set(actual)), "duplicate name")
     ids = set()
     for a in s["apps"]:
@@ -421,10 +463,43 @@ def validate(s, existing=False):
             and isinstance(a["appPermissions"]["entitlements"], list),
             "metadata",
         )
+        p = a["appPermissions"]
+        require(
+            all(
+                text_ok(a.get(k))
+                for k in ("developerName", "subtitle", "localizedDescription")
+            ),
+            "missing description",
+        )
+        require(
+            all(text_ok(k) and text_ok(v) for k, v in p["privacy"].items()), "privacy"
+        )
+        require(
+            all(map(text_ok, p["entitlements"]))
+            and len(set(p["entitlements"])) == len(p["entitlements"]),
+            "entitlements",
+        )
         seen = set()
         urls = set()
         prev = None
         for v in a["versions"]:
+            require(
+                all(
+                    text_ok(v.get(k))
+                    for k in (
+                        "version",
+                        "marketingVersion",
+                        "buildVersion",
+                        "localizedDescription",
+                        "minOSVersion",
+                        "date",
+                        "downloadURL",
+                        "sha256",
+                    )
+                ),
+                "missing version data",
+            )
+            require(type(v.get("size")) is int, "invalid size")
             link = v["downloadURL"]
             if c["provider"] == "publisher":
                 lc_url(link)
@@ -481,7 +556,16 @@ def external(name):
                 key=lambda x: tuple(map(int, x.split("."))),
             )
             row["kind"] = "announcement"
-        except Exception:
+        except (
+            ValueError,
+            OSError,
+            KeyError,
+            TypeError,
+            IndexError,
+            StopIteration,
+            subprocess.SubprocessError,
+            UnicodeError,
+        ):
             row.update(value=c["announcement"], kind="last-confirmed")
     elif mode == "feed":
         app = next(
@@ -511,16 +595,56 @@ def external(name):
     return row
 
 
+def validate_pair(s, status):
+    require(
+        status.get("schemaVersion") == SCHEMA and status.get("version") == VERSION,
+        "schema",
+    )
+    require(isinstance(status.get("published"), list), "published list")
+    validate(s, approved=status["published"])
+    require(set(status["records"]) == set(CAT) - set(store()), "status mismatch")
+    require(
+        isinstance(status["issues"], dict) and set(status["issues"]) <= set(CAT),
+        "issues",
+    )
+    for name, r in status["records"].items():
+        require(
+            r["section"] == CAT[name]["section"]
+            and text_ok(r.get("value"))
+            and text_ok(r.get("kind")),
+            "record",
+        )
+        for key in ("link", "page", "reference"):
+            require(r.get(key) == CAT[name].get(key), "external link")
+    date(status["changed"])
+    require(
+        isinstance(status.get("history"), list) and len(status["history"]) <= 12,
+        "history",
+    )
+    for row in status["history"]:
+        date(row["date"])
+        require(
+            isinstance(row["issues"], list) and all(map(text_ok, row["issues"])),
+            "history issues",
+        )
+    require(
+        isinstance(status["markers"], dict)
+        and all(re.fullmatch("[a-f0-9]{64}", v) for v in status["markers"].values()),
+        "markers",
+    )
+    require(all(text_ok(x) for x in status["issues"].values()), "reasons")
+
+
 def run(seed=None):
     config()
     old = read(OUT / "source.json")
-    validate(old, existing=True)
     prev = read(OUT / "status.json")
+    validate_pair(old, prev)
     existing = {a["name"]: a for a in old["apps"]}
     apps = []
     issues = {}
     records = {}
-    markers = {}
+    markers = dict(prev["markers"])
     with futures.ThreadPoolExecutor(4) as pool:
         jobs = {
             k: pool.submit(external, k)
@@ -529,6 +653,10 @@ def run(seed=None):
         }
         for name, c in store().items():
             previous = existing.get(name)
+            # New entries must not join a publication silently.
+            if previous is None:
+                issues[name] = "pending review"
+                continue
             try:
                 if c["provider"] == "publisher":
                     app, markers[name] = publisher(
@@ -537,9 +665,7 @@ def run(seed=None):
                 else:
                     app = package(name, *asset(c, release(c)), previous)
                 apps.append(app)
-            except Exception as e:
-                if previous is None:
-                    raise ValueError("new entry failed: " + name) from None
+            except Exception as e:  # noqa: BLE001 — isolate one publisher, keep the validated record
                 reason = (
                     str(e)
                     if isinstance(e, ValueError)
@@ -549,6 +675,9 @@ def run(seed=None):
                         "reused version",
                         "html",
                         "older release",
+                        "version review",
+                        "missing digest",
+                        "size mismatch",
                         "digest mismatch",
                         "bundle mismatch",
                         "not stable",
@@ -562,30 +691,53 @@ def run(seed=None):
             try:
                 row = j.result()
                 if row["kind"] == "last-confirmed":
+                    issues[name] = "last-confirmed"
                     prior = prev.get("records", {}).get(name, {})
                     if prior.get("value"):
                         row["value"] = prior["value"]
                 if row["kind"] == "candidate":
                     issues[name] = "new candidate"
-            except Exception:
+            except (
+                ValueError,
+                OSError,
+                KeyError,
+                TypeError,
+                IndexError,
+                StopIteration,
+                subprocess.SubprocessError,
+                UnicodeError,
+            ):
                 issues[name] = "check failed"
                 row = prev.get("records", {}).get(
                     name,
-                    dict(section=CAT[name]["section"], value="—", kind="unavailable"),
+                    {
+                        "section": CAT[name]["section"],
+                        "value": "—",
+                        "kind": "unavailable",
+                    },
                 )
             records[name] = row
     s = source(apps)
-    validate(s)
-    data = dict(version=VERSION, records=records, issues=issues, markers=markers)
+    validate(s, approved=prev["published"])
+    data = {
+        "schemaVersion": SCHEMA,
+        "published": prev["published"],
+        "version": VERSION,
+        "records": records,
+        "issues": issues,
+        "markers": markers,
+    }
+    print("Partial" if issues else "Checked", len(issues), "review items")
     if s == old and all(prev.get(k) == v for k, v in data.items()):
         print("No catalog or status changes.")
         return
-    data["changed"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    data["changed"] = dt.datetime.now(dt.UTC).isoformat(timespec="seconds")
     data["history"] = (
         (
             [
                 {
                     "date": prev["changed"],
+                    "reasons": prev["issues"],
                     "issues": [k for k in prev["issues"] if k in CAT],
                 }
             ]
@@ -594,16 +746,80 @@ def run(seed=None):
         if prev.get("version") == VERSION
         else []
     )
+    validate_pair(s, data)
     write("source.json", s)
     write("status.json", data)
     print("Catalog", len(apps), "Other projects", len(records), "Review", list(issues))
 
 
+def gate():
+    """Accept only the expected two bounded JSON documents from the read-only runner."""
+    import base64
+
+    original = read(OUT / "source.json")
+    prior = read(OUT / "status.json")
+    validate_pair(original, prior)
+
+    def decode(key):
+        raw = base64.b64decode(os.environ[key], validate=True)
+        require(0 < len(raw) <= 90000, "transfer size")
+        return json.loads(raw, object_pairs_hook=unique)
+
+    s, d = decode("SOURCE_DATA"), decode("STATUS_DATA")
+    validate_pair(s, d)
+    require(
+        d["published"] == prior["published"] and set(d) == set(prior), "snapshot drift"
+    )
+    require(date(d["changed"]) >= date(prior["changed"]), "stale status")
+    require(
+        set(d["markers"]) == set(prior["markers"])
+        and all(re.fullmatch("[0-9a-f]{64}", x) for x in d["markers"].values()),
+        "marker",
+    )
+    if s != original or d != prior:
+        previous = {
+            "date": prior["changed"],
+            "issues": list(prior["issues"]),
+            "reasons": prior["issues"],
+        }
+        require(
+            d["history"] == ([previous] + prior["history"])[:12], "invalid audit trail"
+        )
+    for old, new in zip(original["apps"], s["apps"], strict=True):
+        if old == new:
+            continue
+        require(old["appPermissions"] == new["appPermissions"], "permission change")
+        require(
+            new == present(old["name"], new["versions"], old["appPermissions"]),
+            "modified metadata",
+        )
+        v = new["versions"][0]
+        before = old["versions"][0]
+        if v != before:
+            guard(before, v["version"], v["buildVersion"], v["marketingVersion"])
+            require(date(v["date"]) > date(before["date"]), "older release")
+            require(
+                (v["version"], v["buildVersion"])
+                not in [(x["version"], x["buildVersion"]) for x in old["versions"]],
+                "reused version",
+            )
+            require(
+                new["versions"][1:]
+                == [x for x in old["versions"] if x["downloadURL"] != v["downloadURL"]][
+                    :3
+                ],
+                "history changed",
+            )
+        else:
+            require(new["versions"] == old["versions"], "history changed")
+    write("source.json", s)
+    write("status.json", d)
+
+
 def verify():
     expected = read(OUT / "source.json")
-    validate(expected)
     status = read(OUT / "status.json")
-    require(set(status["records"]) == set(CAT) - set(store()), "status mismatch")
+    validate_pair(expected, status)
     for i in range(5):
         try:
             for name, want in [("source.json", expected), ("status.json", status)]:
@@ -618,10 +834,35 @@ def verify():
                 )
                 require(actual == want, "remote data")
             return print("Verified public source and status")
-        except Exception:
+        except (
+            ValueError,
+            OSError,
+            KeyError,
+            TypeError,
+            IndexError,
+            StopIteration,
+            subprocess.SubprocessError,
+            UnicodeError,
+        ):
             time.sleep(12)
     raise ValueError("Remote verification failed")
 
 
 if __name__ == "__main__":
-    verify() if sys.argv[1:] == ["verify"] else run()
+    if sys.argv[1:] == ["gate"]:
+        gate()
+    elif sys.argv[1:] == ["verify"]:
+        verify()
+    else:
+        start = time.monotonic()
+        run()
+        report = read(OUT / "status.json")
+        line = (
+            f"Checks: {len(report['issues'])} under review · {time.monotonic() - start:.1f}s · "
+            f"{METRICS['calls']} requests · {METRICS['packages']} package transfers · "
+            f"{METRICS['bytes']} package bytes"
+        )
+        print(line)
+        if os.getenv("GITHUB_STEP_SUMMARY"):
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as report_file:
+                print(line, file=report_file)

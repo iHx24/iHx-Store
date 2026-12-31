@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "records": {
     "SideInstaller": {
       "section": "sources",
@@ -29,8 +29,12 @@
   "markers": {
     "LCSign": "2551a5b9df42b89beabb8c32f5d56722599f6d6337a0f65cdcc7a5a00c24a97d"
   },
-  "changed": "2026-12-31T00:41:27+00:00",
+  "changed": "2026-12-31T01:05:37+00:00",
   "history": [
+    {
+      "date": "2026-12-31T00:41:27+00:00",
+      "issues": []
+    },
     {
       "date": "2026-12-30T23:51:51+00:00",
       "issues": []
@@ -39,5 +43,19 @@
       "date": "2026-12-30T22:50:44+00:00",
       "issues": []
     }
+  ],
+  "schemaVersion": 1,
+  "published": [
+    "BattLab",
+    "Feather",
+    "NeoFreeBird",
+    "RXTikTok",
+    "LCSign",
+    "WQ Files",
+    "Cyanide Terminus",
+    "Samae",
+    "FilzaJailed27",
+    "Jinsb",
+    "Lara-F2"
   ]
 }
