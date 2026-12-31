@@ -155,7 +155,7 @@ const engine = process.env.ENGINE || "chromium";
     await p.evaluate(
       () => (window.firstCard = document.querySelector("article")),
     );
-    for (const word of ["البطارية", "البَطَّارِيَّة", "البطـارية"]) {
+    for (const word of ["سعة البطارية", "سعة البَطَّارِيَّة", "سعة البطـارية"]) {
       await p.fill("#search", word);
       assert.equal(await count(), 1);
       assert.equal(
@@ -283,7 +283,7 @@ const engine = process.env.ENGINE || "chromium";
       await show();
       assert.equal(await p.locator("#state.good").count(), 0, key);
       if (["hash", "url", "lost", "snapshot", "sideMismatch"].includes(key))
-        assert.equal(await count(), 12, key);
+        assert.equal(await count(), total - 1, key);
       if (
         [
           "missingMap",
