@@ -17,6 +17,10 @@ class Checks(unittest.TestCase):
         self.lc = next(a for a in self.s["apps"] if a["name"] == "LCSign")
         self.lcv = self.lc["versions"][0]
 
+    def test_legacy_history_without_reasons(self):
+        self.d["history"] = [{"date": self.d["changed"], "issues": []}]
+        m.validate_pair(self.s, self.d)
+
     def test_schema(self):
         m.validate_pair(self.s, self.d)
         self.assertEqual(set(self.d["records"]), set(m.CAT) - set(m.store()))
