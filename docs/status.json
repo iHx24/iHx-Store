@@ -28,8 +28,13 @@
   "markers": {
     "LCSign": "2551a5b9df42b89beabb8c32f5d56722599f6d6337a0f65cdcc7a5a00c24a97d"
   },
-  "changed": "2026-12-31T02:07:26+00:00",
+  "changed": "2026-12-31T02:16:32+00:00",
   "history": [
+    {
+      "date": "2026-12-31T02:07:26+00:00",
+      "issues": [],
+      "reasons": {}
+    },
     {
       "date": "2026-12-31T01:50:31+00:00",
       "issues": [],
@@ -71,10 +76,11 @@
     "FilzaJailed27",
     "Jinsb",
     "Lara-F2",
-    "SideInstaller"
+    "SideInstaller",
+    "SideStore"
   ],
   "manifest": {
-    "header": "1c70f8edadb00dffd4843e6e8f63b48749983c790054636b0331822c80d7fdaa",
+    "header": "73dc7bdcb49e42683cbaeb3e5485a5e7767e4eae2cdc804bc54014a08bf7c0d7",
     "apps": {
       "BattLab": "125206e3aa0f27db2d8e1ca90bad9945fb6b831b6f8ce769e330cc4d57d81c07",
       "Feather": "7dbe85086dee47a9a43a616e527c6e21a7158860a887864e8247024074047338",
@@ -87,7 +93,8 @@
       "FilzaJailed27": "ff7c9561befc55f23615e723cca56d2de11478de83877bbc4f06237105354b49",
       "Jinsb": "ac36ceec676cd915dbb305481700f18664348adfdcc1e0a3060dd1da42196f04",
       "Lara-F2": "58c7f946bd47d766d8700df98d979385d6ba252f1bb2460a6683c65417593f7a",
-      "SideInstaller": "a37a076f58eae46e4c9be7ebacda9bb7ddc3698f07310a8894f10c402169ba99"
+      "SideInstaller": "a37a076f58eae46e4c9be7ebacda9bb7ddc3698f07310a8894f10c402169ba99",
+      "SideStore": "3463e57289d7b043af6e0481ca262820ec679f62762200ab65e6a9fcacaeb888"
     },
     "records": {
       "NeoFreeBird Twitter": "c1a792c0a660c42f211840b2ab04692c74860e53b94841d53d9a083ce95e38a7",

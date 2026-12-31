@@ -507,7 +507,7 @@
       <b dir="ltr">iHx-Store 2.2.1</b><a id="raw">السورس العام</a
       ><a href="https://github.com/iHx24/iHx-Store">المستودع ↗</a>
     </footer>
-    <script src="contract.js?v=2.2.1"></script>
+    <script src="contract.js?v=2.2.1-side1"></script>
     <script src="health221.js"></script>
     <script>
       const $ = (s) => document.querySelector(s),
@@ -614,6 +614,7 @@
         "تطبيق من المطوّر 34306",
         "أدوات تخصيص Lara",
         "إدارة تثبيت SideStore",
+        "تثبيت التطبيقات وتجديد توقيعها على الجهاز",
       ];
       const independent = contract.external;
       const obj = (x) => !!x && typeof x === "object" && !Array.isArray(x),
@@ -880,7 +881,15 @@
           tile.className = "tile";
           tile.setAttribute("aria-hidden", "true");
           const idx = names.indexOf(n);
-          if (v)
+          if (n === "SideStore") {
+            const icon = new Image();
+            icon.onload = () => {
+              tile.style.backgroundImage = "url(sidestore.webp)";
+              tile.style.backgroundSize = "cover";
+              tile.classList.add("thumb");
+            };
+            icon.src = "sidestore.webp";
+          } else if (v)
             tile.style.setProperty(
               "--pos",
               ((idx % 4) * 100) / 3 + "% " + Math.floor(idx / 4) * 50 + "%",
@@ -918,6 +927,12 @@
                 "small",
                 "صلاحيات معلنة · " + a.appPermissions.entitlements.length,
               );
+            if (n === "SideStore")
+              el(
+                more,
+                "p",
+                "هذه نسخة المطوّر المحددة كأحدث إصدار على GitHub. قد يتطلب الإعداد الأول اقتران الجهاز وشبكة VPN محلية. لا تثبّت نسخة ثانية فوق نسخة قائمة من مصدر آخر دون مراجعة إعداداتك.",
+              );
             if (n === "LCSign")
               el(
                 more,
@@ -949,7 +964,11 @@
           }
           let meta = el(row, "div", "");
           meta.className = "meta";
-          el(meta, "em", v ? v.marketingVersion : a.value);
+          const shortVersion =
+            n === "SideStore" ? v.marketingVersion.split(" (")[0] : null;
+          el(meta, "em", shortVersion || (v ? v.marketingVersion : a.value));
+          if (shortVersion?.endsWith("-alpha"))
+            el(meta, "small", "نسخة تجريبية").className = "warn";
           let sub = el(
             meta,
             "small",
@@ -966,7 +985,7 @@
         const sprite = new Image();
         sprite.onload = () =>
           cards.forEach((c) => {
-            if (c.v) c.tile.classList.add("thumb");
+            if (c.v && c.a.name !== "SideStore") c.tile.classList.add("thumb");
           });
         sprite.src = "icons22.webp";
         const empty = el(

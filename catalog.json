@@ -152,5 +152,17 @@
     "repo": "jkcoxson/LocalDevVPN",
     "page": "https://github.com/jkcoxson/LocalDevVPN",
     "note": "البناء يتطلب دخول GitHub. يلزم التحقق من صلاحية VPN بعد التوقيع. يمكن للمستخدم السابق مراجعة مشترياته في App Store."
+  },
+  "SideStore": {
+    "section": "store",
+    "provider": "github",
+    "repo": "SideStore/SideStore",
+    "publisher": "SideStore Team",
+    "bundle": "com.SideStore.SideStore",
+    "pattern": "SideStore\\.ipa",
+    "icon": "https://raw.githubusercontent.com/SideStore/SideStore/0.7.0-alpha/AltStore/Resources/Icons.xcassets/AppIcon.appiconset/1024.png",
+    "ar": "تثبيت التطبيقات وتجديد توقيعها على الجهاز.",
+    "en": "SideStore Team’s GitHub Latest release. An alpha label indicates experimental software. Initial pairing and a local VPN may be required.",
+    "channel": "latest"
   }
 }

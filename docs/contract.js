@@ -13,7 +13,8 @@ const contract = {
     "FilzaJailed27": "com.34306.filza5",
     "Jinsb": "com.34306.jinsb",
     "Lara-F2": "com.roooot.lara",
-    "SideInstaller": "com.frizzlem.sideinstaller"
+    "SideInstaller": "com.frizzlem.sideinstaller",
+    "SideStore": "com.SideStore.SideStore"
   },
   "external": {
     "NeoFreeBird Twitter": {

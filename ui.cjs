@@ -54,6 +54,7 @@ const engine = process.env.ENGINE || "chromium";
           "banner.png",
           "icon.png",
           "icons22.webp",
+          "sidestore.webp",
         ].includes(f)
       )
         return r.fulfill({ path: "docs/" + f });
@@ -96,9 +97,33 @@ const engine = process.env.ENGINE || "chromium";
     const count = () => p.locator("article:visible").count();
     reset();
     await show();
-    assert.equal(await count(), 12);
+    assert.equal(await count(), 13);
     await p.waitForSelector(".thumb");
-    assert.equal(await p.locator(".thumb").count(), 12);
+    await p.waitForFunction(
+      () => document.querySelectorAll(".thumb").length === 13,
+    );
+    await p.fill("#search", "SideStore");
+    assert.equal(await count(), 1);
+    const side = s.apps.find((a) => a.name === "SideStore");
+    const current = side.versions[0],
+      card = p.locator("article:visible");
+    assert.equal(await card.locator("strong").textContent(), "SideStore");
+    assert.equal(
+      await card.locator("em").textContent(),
+      current.marketingVersion.split(" (")[0],
+    );
+    assert.equal(
+      await card.getByText("نسخة تجريبية").count(),
+      Number(current.marketingVersion.includes("-alpha")),
+    );
+    assert.ok(
+      await card
+        .locator(".thumb")
+        .evaluate((el) =>
+          getComputedStyle(el).backgroundImage.includes("sidestore.webp"),
+        ),
+    );
+    await p.fill("#search", "");
     assert.equal(
       await p.locator("#state.good").count(),
       Object.keys(d.issues).length ? 0 : 1,
@@ -113,7 +138,7 @@ const engine = process.env.ENGINE || "chromium";
     for (const width of [320, 375, 430, 768, 1024, 1440]) {
       await p.setViewportSize({ width, height: 900 });
       await p.locator("[data-mode=all]").click();
-      assert.equal(await count(), 15);
+      assert.equal(await count(), 16);
       assert(
         await p.evaluate(() => {
           document.querySelectorAll("details").forEach((x) => (x.open = true));
@@ -173,6 +198,9 @@ const engine = process.env.ENGINE || "chromium";
       },
       mixedCache: () => (d.manifest.header = "0".repeat(64)),
       date: () => (d.changed = "2026-02-30T00:00:00Z"),
+      sideMismatch: () =>
+        (s.apps.find((a) => a.name === "SideStore").bundleIdentifier =
+          "org.invalid.sidestore"),
       hash: () => delete s.apps[0].versions[0].sha256,
       url: () => delete s.apps[0].versions[0].downloadURL,
       lost: () => s.apps.pop(),
@@ -198,8 +226,8 @@ const engine = process.env.ENGINE || "chromium";
       mutate();
       await show();
       assert.equal(await p.locator("#state.good").count(), 0, key);
-      if (["hash", "url", "lost", "snapshot"].includes(key))
-        assert.equal(await count(), 11, key);
+      if (["hash", "url", "lost", "snapshot", "sideMismatch"].includes(key))
+        assert.equal(await count(), 12, key);
       if (
         [
           "missingMap",
@@ -210,12 +238,12 @@ const engine = process.env.ENGINE || "chromium";
           "noStatus",
         ].includes(key)
       ) {
-        assert.equal(await count(), 12, key);
+        assert.equal(await count(), 13, key);
         assert.equal(await p.locator("#add").isVisible(), false, key);
         assert.equal(await p.locator("#copy").isDisabled(), true, key);
       }
       if (key === "noSource") assert.equal(await count(), 3);
-      if (key === "noStatus") assert.equal(await count(), 12);
+      if (key === "noStatus") assert.equal(await count(), 13);
       if (key === "pending") {
         await p.locator("[data-mode=pending]").click();
         assert.equal(await count(), 1);

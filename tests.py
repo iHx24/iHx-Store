@@ -79,6 +79,94 @@ class Checks(unittest.TestCase):
                 ValueError, "wrong feed variant", m.external, "NeoFreeBird Twitter"
             )
 
+    def test_sidestore_contract(self):
+        (app,) = [a for a in self.s["apps"] if a["name"] == "SideStore"]
+        self.assertEqual(app["bundleIdentifier"], "com.SideStore.SideStore")
+        self.assertNotEqual(app["bundleIdentifier"], m.CAT["SideInstaller"]["bundle"])
+        self.assertEqual(m.CAT["SideStore"]["channel"], "latest")
+        for v in app["versions"]:
+            tag = v["downloadURL"].split("/")[-2]
+            self.assertEqual(
+                v["downloadURL"],
+                f"https://github.com/SideStore/SideStore/releases/download/{tag}/SideStore.ipa",
+            )
+            m.side_version(v["version"], v["marketingVersion"])
+
+    def test_sidestore_alpha_promotion(self):
+        prior = {
+            "version": "0.7.0-20260911.328+6032424a",
+            "buildVersion": "0700",
+            "marketingVersion": "0.7.0-alpha (0.7.0-20260911.328+6032424a)",
+        }
+        m.guard(prior, "0.7.0", "0700", "0.7.0", "SideStore")
+        m.guard(
+            prior, "0.7.0-20260912.329+abcdef00", "0700", "0.7.0-alpha", "SideStore"
+        )
+        self.assertRaisesRegex(
+            ValueError,
+            "older release",
+            m.guard,
+            prior,
+            "0.6.4",
+            "999",
+            "0.6.4",
+            "SideStore",
+        )
+        self.assertRaisesRegex(
+            ValueError,
+            "version review",
+            m.guard,
+            prior,
+            "0.7.0",
+            "0701",
+            "0.8.0",
+            "SideStore",
+        )
+        self.assertRaisesRegex(
+            ValueError,
+            "version review",
+            m.guard,
+            prior,
+            "nightly",
+            "0711",
+            "nightly",
+            "SideStore",
+        )
+        self.assertRaisesRegex(
+            ValueError,
+            "older release",
+            m.guard,
+            prior,
+            prior["version"],
+            "0700",
+            "0.7.0-alpha",
+            "SideStore",
+        )
+
+    def test_sidestore_rejects_preview(self):
+        for flag in ("prerelease", "draft"):
+            self.assertRaisesRegex(
+                ValueError,
+                "not stable",
+                m.asset,
+                m.CAT["SideStore"],
+                {"draft": flag == "draft", "prerelease": flag == "prerelease"},
+            )
+
+    def test_sidestore_cached(self):
+        app = next(a for a in self.s["apps"] if a["name"] == "SideStore")
+        v = app["versions"][0]
+        item = {
+            "size": v["size"],
+            "digest": "sha256:" + v["sha256"],
+            "browser_download_url": v["downloadURL"],
+        }
+        with patch.object(m, "request") as http:
+            self.assertEqual(
+                m.package("SideStore", item, v["downloadURL"].split("/")[-2], app), app
+            )
+            http.assert_not_called()
+
     def test_duplicate(self):
         self.s["apps"].append(self.a)
         self.assertRaises(ValueError, m.validate, self.s)

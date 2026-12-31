@@ -88,7 +88,11 @@ def config(approved=None):
         if c["section"] == "store":
             require(c["bundle"] not in ids, "duplicate id")
             ids.add(c["bundle"])
-            require(c["channel"] in ["stable", "preview"], "channel")
+            require(
+                c["channel"]
+                in (["latest"] if name == "SideStore" else ["stable", "preview"]),
+                "channel",
+            )
             require(c["icon"].startswith(RAW), "icon")
         else:
             for key in ("link", "page", "reference"):
@@ -321,7 +325,29 @@ def number(text):
     return tuple(parts)
 
 
-def guard(previous, version, build, display):
+def side_version(version, display):
+    """Compare timestamped SideStore alphas below the final release of the same series."""
+    match = re.fullmatch(
+        r"([0-9]+[.][0-9]+[.][0-9]+)(?:-([0-9]{8})[.]([0-9]+)[+]([a-f0-9]{7,40}))?",
+        version,
+    )
+    require(match is not None, "version review")
+    core, day, sequence, _ = match.groups()
+    expected = core + ("-alpha" if day else "")
+    require(display.split(" (")[0] == expected, "version review")
+    return (number(core), day is None, int(day or 0), int(sequence or 0))
+
+
+def guard(previous, version, build, display, name=None):
+    if name == "SideStore":
+        before = side_version(previous["version"], previous["marketingVersion"])
+        after = side_version(version, display)
+        require(
+            after > before
+            or (after == before and number(build) > number(previous["buildVersion"])),
+            "older release",
+        )
+        return
     old = number(previous["version"])
     current = number(version)
     require(current >= old, "older release")
@@ -368,7 +394,7 @@ def package(name, item, tag, old=None, local=None):
         )
         require(permissions == old["appPermissions"], "permission change")
         require(date(item["created_at"]) > date(history[0]["date"]), "older release")
-        guard(history[0], version, build, display)
+        guard(history[0], version, build, display, name)
     v = {
         "version": version,
         "buildVersion": build,
@@ -916,7 +942,13 @@ def gate():
         v = new["versions"][0]
         before = old["versions"][0]
         if v != before:
-            guard(before, v["version"], v["buildVersion"], v["marketingVersion"])
+            guard(
+                before,
+                v["version"],
+                v["buildVersion"],
+                v["marketingVersion"],
+                new["name"],
+            )
             require(date(v["date"]) > date(before["date"]), "older release")
             require(
                 (v["version"], v["buildVersion"])
