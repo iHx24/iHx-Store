@@ -28,8 +28,8 @@
       "bundleIdentifier": "com.huami.battlab",
       "developerName": "huami1314",
       "iconURL": "https://raw.githubusercontent.com/huami1314/BattLab/main/Sources/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
-      "localizedDescription": "يعرض حالة البطارية وعدد دورات الشحن استنادًا إلى تقارير التحليل المحفوظة على جهازك.\nBattery diagnostics from local analytics.",
-      "subtitle": "صحة البطارية ودورات الشحن",
+      "localizedDescription": "يقرأ سجلات التحليلات اليومية على جهازك ويعرض سعة البطارية وعدد دورات الشحن وتغيّر السعة بمرور الوقت، من دون تعديل السجلات.\nBattery diagnostics from local analytics.",
+      "subtitle": "سعة البطارية ودورات الشحن",
       "versions": [
         {
           "version": "0.1.2",
@@ -40,7 +40,7 @@
           "size": 269082,
           "sha256": "cddee2876d40a5f727d708b9cd42a0e19362e26cd66160d4dbcab312c01cca4c",
           "minOSVersion": "16.0",
-          "localizedDescription": "الإصدار 0.1.2 · صحة البطارية ودورات الشحن"
+          "localizedDescription": "الإصدار 0.1.2 · سعة البطارية ودورات الشحن"
         }
       ],
       "appPermissions": {
@@ -53,8 +53,8 @@
       "bundleIdentifier": "thewonderofyou.Feather",
       "developerName": "claration",
       "iconURL": "https://raw.githubusercontent.com/claration/feather/main/Feather/Resources/Assets.xcassets/AppIcon.appiconset/feather.png",
-      "localizedDescription": "يتيح لك تنظيم التطبيقات وإدارة مصادرها وتوقيع ملفاتها على جهازك.\nOn-device signing and source management.",
-      "subtitle": "إدارة مصادر التطبيقات وتوقيعها",
+      "localizedDescription": "يتيح لك إدارة التطبيقات ومصادرها على آيفون وآيباد، وتوقيع التطبيقات وتثبيتها باستخدام شهادات المطوّرين من Apple.\nOn-device signing and source management.",
+      "subtitle": "إدارة التطبيقات وتوقيعها وتثبيتها",
       "versions": [
         {
           "version": "2.10.0",
@@ -65,7 +65,7 @@
           "size": 14207944,
           "sha256": "5eae7eb0ed3050a3f0d2e212c324e6ac8b7fa3f21721414e10c6ff952222fb6d",
           "minOSVersion": "16.0",
-          "localizedDescription": "الإصدار 2.10.1 · إدارة مصادر التطبيقات وتوقيعها"
+          "localizedDescription": "الإصدار 2.10.1 · إدارة التطبيقات وتوقيعها وتثبيتها"
         }
       ],
       "appPermissions": {
@@ -78,8 +78,8 @@
       "bundleIdentifier": "com.atebits.Tweetie2",
       "developerName": "NeoFreeBird",
       "iconURL": "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/x_icon_rounded.png",
-      "localizedDescription": "نسخة عدّلها طرف ثالث لتعرض واجهة X. تشترك هذه النسخة مع نسخة Twitter في معرّف التطبيق، لذا اختر إحداهما فقط.\nX branding. Third-party build sharing the Twitter variant identifier, so install one variant only.",
-      "subtitle": "نسخة معدّلة بواجهة X",
+      "localizedDescription": "نسخة معدّلة من طرف ثالث تحتفظ بمظهر X الحديث وتضيف خيارات لتخصيص الواجهة. تشترك مع نسخة Twitter في معرّف التطبيق، لذا اختر إحداهما فقط.\nX branding. Third-party build sharing the Twitter variant identifier, so install one variant only.",
+      "subtitle": "واجهة X الحديثة مع خيارات للتخصيص",
       "versions": [
         {
           "version": "12.53",
@@ -90,7 +90,7 @@
           "size": 280271774,
           "sha256": "7c2bd178149422c348939fe43404ea9d0a6f5a60c807a79ee8a1457eeabbba5d",
           "minOSVersion": "15.4",
-          "localizedDescription": "الإصدار 7.5.0 · نسخة معدّلة بواجهة X"
+          "localizedDescription": "الإصدار 7.5.0 · واجهة X الحديثة مع خيارات للتخصيص"
         }
       ],
       "appPermissions": {
@@ -137,8 +137,8 @@
       "bundleIdentifier": "com.zhiliaoapp.musically",
       "developerName": "RXTikTok",
       "iconURL": "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/icons/RXLogo.jpg",
-      "localizedDescription": "نسخة من TikTok عدّلها طرف ثالث. تتطلّب بعض المزايا ترخيصًا من المطوّر.\nThird-party modification. Licensing may apply.",
-      "subtitle": "نسخة معدّلة من TikTok",
+      "localizedDescription": "نسخة معدّلة من TikTok تضيف خيارات للردود النصية والملصقات المحفوظة وإدارة سلاسل التفاعل اليومي في المحادثات. قد تتطلّب بعض المزايا ترخيصًا من المطوّر.\nThird-party modification. Licensing may apply.",
+      "subtitle": "خيارات إضافية لمحادثات TikTok",
       "versions": [
         {
           "version": "48.3.0",
@@ -149,7 +149,7 @@
           "size": 548287879,
           "sha256": "b340f5f901f76531b9024dec30a6c7dbb10dc6e6486e99c527a5a206ca48f873",
           "minOSVersion": "15.0",
-          "localizedDescription": "الإصدار 2.2.2 · نسخة معدّلة من TikTok"
+          "localizedDescription": "الإصدار 2.2.2 · خيارات إضافية لمحادثات TikTok"
         }
       ],
       "appPermissions": {
@@ -199,8 +199,8 @@
       "bundleIdentifier": "com.huami.LoadController",
       "developerName": "huamidev",
       "iconURL": "https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/lc.png",
-      "localizedDescription": "يتيح لك إدارة ملفات التطبيقات وتوقيعها على جهازك. يوفّر الناشر رابطًا مباشرًا للتنزيل، وقد يتغيّر الملف المتاح عبر الرابط نفسه.\nLocal signing and app management via the public publisher link.",
-      "subtitle": "إدارة ملفات التطبيقات وتوقيعها",
+      "localizedDescription": "يتيح لك استيراد ملفات IPA وإدارة كل تطبيق في مساحة عمل مستقلة. يمكنك توقيع التطبيق على جهازك، ثم تثبيته أو تصديره.\nLocal signing and app management via the public publisher link.",
+      "subtitle": "تجهيز ملفات التطبيقات وتوقيعها",
       "versions": [
         {
           "version": "1.6",
@@ -211,7 +211,7 @@
           "size": 24542107,
           "sha256": "f6328e2916245003b371cafd56a1e0843256350dec3a62915c4877f67a9526a3",
           "minOSVersion": "15.0",
-          "localizedDescription": "الإصدار 1.6 · إدارة ملفات التطبيقات وتوقيعها"
+          "localizedDescription": "الإصدار 1.6 · تجهيز ملفات التطبيقات وتوقيعها"
         }
       ],
       "appPermissions": {
@@ -229,7 +229,7 @@
       "bundleIdentifier": "cz.kolbi.wqfiles",
       "developerName": "kolbicz",
       "iconURL": "https://raw.githubusercontent.com/kolbicz/WQFiles/main/icons/AppIcon1024.png",
-      "localizedDescription": "يتيح تصفّح الملفات وإدارة بيانات التطبيقات ومسح ذاكرة التخزين المؤقت. يشمل نطاق التوافق المعلن إصدارات iOS من 15 إلى 27.\nFile browser, app data manager and cache cleaner for iOS 15 to 27.",
+      "localizedDescription": "يتيح تصفّح الملفات وإدارة بيانات التطبيقات ومسح ذاكرة التخزين المؤقت. يختلف توفّر بعض الوظائف باختلاف إصدار النظام.\nFile browser, app data manager and cache cleaner for iOS 15 to 27.",
       "subtitle": "إدارة الملفات وبيانات التطبيقات",
       "versions": [
         {
@@ -259,8 +259,8 @@
       "bundleIdentifier": "com.zeroxjf.ios-cyanide1",
       "developerName": "kolbicz",
       "iconURL": "https://raw.githubusercontent.com/kolbicz/Cyanide-terminus/main/Cyanide/Assets.xcassets/AppIcon.appiconset/icon-ios-60x60@3x.png",
-      "localizedDescription": "إصدار تجريبي لتخصيص النظام وتشغيل التعديلات. يشمل نطاق التوافق المعلن إصدارات iOS من 27.0 إلى 27.2.1.\nTweak runner and system customization toolkit for iOS 27.0-27.2.1. Beta release.",
-      "subtitle": "تخصيص النظام · إصدار تجريبي",
+      "localizedDescription": "أدوات مفتوحة المصدر لتخصيص واجهة النظام والسمات. يحذّر المطوّر من احتمال تعطّل الجهاز أو إعادة تشغيله، ومن أن بعض التغييرات قد تستمر بعد إعادة التشغيل.\nTweak runner and system customization toolkit for iOS 27.0-27.2.1. Beta release.",
+      "subtitle": "تخصيص مظهر النظام · نسخة تجريبية",
       "versions": [
         {
           "version": "2.0.11",
@@ -271,7 +271,7 @@
           "size": 8316444,
           "sha256": "3358e7eff2d4896fa103dd0f3740ea5179ee44dbe01bec60263fefea9cabe0e8",
           "minOSVersion": "17.0",
-          "localizedDescription": "الإصدار beta-9 · تخصيص النظام · إصدار تجريبي"
+          "localizedDescription": "الإصدار beta-9 · تخصيص مظهر النظام · نسخة تجريبية"
         }
       ],
       "appPermissions": {
@@ -286,8 +286,8 @@
       "bundleIdentifier": "com.hitori.samae",
       "developerName": "Mikasa-san",
       "iconURL": "https://raw.githubusercontent.com/Mikasa-san/Samae/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png",
-      "localizedDescription": "يتيح تخصيص السمات والخلفيات وشريط الحالة على آيفون وآيباد. يمتد نطاق التوافق المعلن من الإصدار 26 إلى 27.3.\nCustomization toolbox for iPhone and iPad on iOS 26-27.3, including themes, wallpapers and status bar.",
-      "subtitle": "تخصيص المظهر وشريط الحالة",
+      "localizedDescription": "يتيح تخصيص مظهر آيفون وآيباد، بما في ذلك أيقونات التطبيقات والخلفيات وشريط الحالة. يختلف توفّر المزايا بحسب طراز الجهاز وإصدار النظام.\nCustomization toolbox for iPhone and iPad on iOS 26-27.3, including themes, wallpapers and status bar.",
+      "subtitle": "تخصيص الأيقونات والخلفيات وشريط الحالة",
       "versions": [
         {
           "version": "3.7.1",
@@ -298,7 +298,7 @@
           "size": 20912520,
           "sha256": "2ed5a57ec3d251de9742b33d107405dd8137c36b5e1df4b834a97a2d33cae2c0",
           "minOSVersion": "26.0",
-          "localizedDescription": "الإصدار 3.7.1 · تخصيص المظهر وشريط الحالة"
+          "localizedDescription": "الإصدار 3.7.1 · تخصيص الأيقونات والخلفيات وشريط الحالة"
         }
       ],
       "appPermissions": {
@@ -328,7 +328,7 @@
       "bundleIdentifier": "com.34306.filza5",
       "developerName": "34306",
       "iconURL": "https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/filza.png",
-      "localizedDescription": "مدير ملفات يدعم مجموعتين من إصدارات iOS، من 17.0 إلى 26.0.1، ومن 27.0 إلى 27.2.1.\nFilza file manager supporting iOS 17.0-26.0.1 and 27.0-27.2.1.",
+      "localizedDescription": "نسخة معدّلة من مدير الملفات Filza. يحدّد المطوّر نطاقين للتوافق مع iOS، من 17.0 إلى 26.0.1، ومن 27.0 إلى 27.2.1. يستثني النطاق الأول الإصدارات من 18.7.2 إلى 18.7.7، ويعتمد التوافق أيضًا على طراز الجهاز.\nFilza file manager supporting iOS 17.0-26.0.1 and 27.0-27.2.1.",
       "subtitle": "إدارة الملفات باستخدام Filza",
       "versions": [
         {
@@ -360,8 +360,8 @@
       "bundleIdentifier": "com.34306.jinsb",
       "developerName": "34306",
       "iconURL": "https://raw.githubusercontent.com/34306/jinsb/main/jinsb/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
-      "localizedDescription": "تطبيق يطوّره 34306. يمكنك مراجعة تفاصيل كل إصدار في صفحة المطوّر.\njinsb by developer 34306.",
-      "subtitle": "تطبيق Jinsb من المطوّر 34306",
+      "localizedDescription": "مجموعة تعديلات لواجهة النظام من المطوّر 34306. يوضّح المطوّر أن التطبيق لا يعمل داخل LiveContainer.\njinsb by developer 34306.",
+      "subtitle": "تخصيص واجهة النظام",
       "versions": [
         {
           "version": "1.0.11",
@@ -372,7 +372,7 @@
           "size": 2933478,
           "sha256": "607b61c626d7ac241c941bd821b77de7d156c86658215f7966cf39104c0ac73c",
           "minOSVersion": "26.5",
-          "localizedDescription": "الإصدار 1.0.11 · تطبيق Jinsb من المطوّر 34306"
+          "localizedDescription": "الإصدار 1.0.11 · تخصيص واجهة النظام"
         }
       ],
       "appPermissions": {
@@ -387,8 +387,8 @@
       "bundleIdentifier": "com.roooot.lara",
       "developerName": "Ping-2o",
       "iconURL": "https://raw.githubusercontent.com/Ping-2o/lara-f2/main/TweakLoader/App/Assets.xcassets/AppIcon.appiconset/out.png",
-      "localizedDescription": "تضمّ هذه النسخة من Lara مجموعة أدوات للتخصيص ضمن إصدارات Terminus.\nlara customization toolbox, Terminus builds.",
-      "subtitle": "أدوات التخصيص لإصدارات Terminus",
+      "localizedDescription": "نسخة مشتقّة من مشروع Lara لتخصيص واجهة النظام. الإصدار المعروض تجريبي وينتمي إلى فرع Terminus.\nlara customization toolbox, Terminus builds.",
+      "subtitle": "أدوات تخصيص مستندة إلى Lara",
       "versions": [
         {
           "version": "2.0.4",
@@ -399,7 +399,7 @@
           "size": 15668370,
           "sha256": "944faf2427878e3bcefd4547c8ec4c5ccbfcf08ccfe42248ad0f21313cf10dc4",
           "minOSVersion": "16.0",
-          "localizedDescription": "الإصدار 2.0.4-terminus · أدوات التخصيص لإصدارات Terminus"
+          "localizedDescription": "الإصدار 2.0.4-terminus · أدوات تخصيص مستندة إلى Lara"
         }
       ],
       "appPermissions": {
@@ -412,8 +412,8 @@
       "bundleIdentifier": "com.frizzlem.sideinstaller",
       "developerName": "FrizzleM",
       "iconURL": "https://raw.githubusercontent.com/FrizzleM/SideInstaller/main/ios-app/Assets.xcassets/AppIcon.appiconset/AppIcon~ios-marketing.png",
-      "localizedDescription": "يتيح لك تثبيت SideStore مباشرةً من جهازك على نظام iOS 27. هذا التطبيق أداة للتثبيت، وله سجلّ منفصل عن متجر SideStore.\nInstalls SideStore on iOS 27, fully on-device.",
-      "subtitle": "تثبيت SideStore من الجهاز",
+      "localizedDescription": "أداة لتثبيت SideStore وLiveContainer على آيفون وآيباد. يمكن إتمام الإعداد من الجهاز نفسه بدءًا من iOS 27. أمّا الإصدارات الأقدم المدعومة فتتطلّب ملف إقران يُنشأ على حاسوب.\nInstalls SideStore on iOS 27, fully on-device.",
+      "subtitle": "تثبيت SideStore وLiveContainer",
       "versions": [
         {
           "version": "2.7.4",
@@ -424,7 +424,7 @@
           "size": 14075619,
           "sha256": "27d1360461cbf82eaf48c993b5a9d64e0399c73b4730e856cd207c9f26acc5ed",
           "minOSVersion": "17.4",
-          "localizedDescription": "الإصدار 2.7.4 · تثبيت SideStore من الجهاز"
+          "localizedDescription": "الإصدار 2.7.4 · تثبيت SideStore وLiveContainer"
         }
       ],
       "appPermissions": {
@@ -441,7 +441,7 @@
       "bundleIdentifier": "com.SideStore.SideStore",
       "developerName": "SideStore Team",
       "iconURL": "https://raw.githubusercontent.com/SideStore/SideStore/0.7.0-alpha/AltStore/Resources/Icons.xcassets/AppIcon.appiconset/1024.png",
-      "localizedDescription": "يتيح لك تثبيت التطبيقات وتجديد توقيعها على جهازك. قد يتطلّب الإعداد الأولي إقران الجهاز واستخدام شبكة خاصة افتراضية محلية (VPN).\nSideStore Team’s GitHub Latest release. An alpha label indicates experimental software. Initial pairing and a local VPN may be required.",
+      "localizedDescription": "متجر مشتقّ من AltStore يتيح تثبيت التطبيقات وتجديد توقيعها على الجهاز من دون الحاجة إلى تشغيل AltServer. قد يتطلّب الإعداد الأولي إقران الجهاز واستخدام شبكة خاصة افتراضية محلية (VPN).\nSideStore Team’s GitHub Latest release. An alpha label indicates experimental software. Initial pairing and a local VPN may be required.",
       "subtitle": "تثبيت التطبيقات وتجديد توقيعها",
       "versions": [
         {
