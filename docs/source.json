@@ -301,6 +301,17 @@
       "subtitle": "خصّص مظهر آيفون وآيباد",
       "versions": [
         {
+          "version": "3.9.3",
+          "buildVersion": "38",
+          "marketingVersion": "3.9.3",
+          "date": "2026-12-31T15:19:44Z",
+          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/3.9.3/Samae_3.9.3.ipa",
+          "size": 21661201,
+          "sha256": "c3a85b1f6e0c9d0d9b2480b4b2181b148a2b309d428dc0e15263613e4a108660",
+          "minOSVersion": "26.0",
+          "localizedDescription": "ملاحظات هذا الإصدار قيد المراجعة."
+        },
+        {
           "version": "3.9.1",
           "buildVersion": "36",
           "marketingVersion": "3.9.1",
