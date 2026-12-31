@@ -1,5 +1,7 @@
 // Observation only. Only the existing GitHub workflow can approve and publish.
 import catalog from "../catalog.json" with { type: "json" };
+import approved from "../docs/source.json" with {type:"json"};
+const publisherURL=approved.apps.find(a=>a.name==="LCSign").versions[0].downloadURL;
 const api = "https://api.github.com/repos/";
 const repo = "iHx24/iHx-Store";
 const raw = "https://raw.githubusercontent.com/";
@@ -9,7 +11,7 @@ const origin = "https://ihx24.github.io";
 const limit = 1024 * 1024;
 
 export function endpoint(name,c,tag) {
-  if (name === "LCSign") return "https://res.lcsignx.com/LCSign.ipa";
+  if (name === "LCSign") return publisherURL;
   if (!/^[\w.-]+\/[\w.-]+$/.test(c.repo)) throw Error("repository");
   if (name === "RXTikTok") {
     if (!tag) return raw + c.repo + "/main/source.json";
@@ -55,13 +57,18 @@ async function probe(name,c,old,env) {
     url = endpoint(name,c,doc.apps[0].version);
   }
   const head = name === "LCSign";
+  if (head) {
+    const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(url));
+    if (!url.startsWith("https://res.lcsignx.com/p/LCSign.ipa?sign=") ||
+        Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,"0")).join("")!=="726f334872005d5a91c3f5e8eae5705fbb765d5d64d3c7e6109cd8201cfe0e48") throw Error("publisher");
+  }
   const r = await query(url,env,head?{method:"HEAD"}:{},old?.endpoint===url && old.key ? old.etag : null);
   if (r.status===304) return old;
   const etag = r.headers.get("etag");
   if (head) {
     const modified = Date.parse(r.headers.get("last-modified"));
     const size = Number(r.headers.get("content-length"));
-    if (!etag || !modified || !size) throw Error("publisher");
+    if (!etag || !modified || !size) throw Error(!etag?"no-etag":!modified?"no-date":"no-size");
     const stamp = new Date(modified).toISOString().replace(".000Z","Z");
     const bytes = new TextEncoder().encode([etag,stamp,size].join("|"));
     const key = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),n=>n.toString(16).padStart(2,"0")).join("");
@@ -84,7 +91,7 @@ export function pending(records,source,status) {
 }
 
 function reason(e) {
-  return /^(HTTP [0-9]{3}|channel|asset|size|publisher|repository|tag|source|unknown catalog)$/.test(e.message)
+  return /^(HTTP [0-9]{3}|channel|no-etag|no-date|no-size|asset|size|publisher|repository|tag|source|unknown catalog)$/.test(e.message)
     ? e.message : ["AbortError","TimeoutError","TypeError","SyntaxError","RangeError"].includes(e.name)?e.name:"other";
 }
 
@@ -141,12 +148,13 @@ export async function tick(storage,env,now=Date.now(),scheduled=now) {
     if (state.retry>now) return;
     await cycle(state,env,now);
     result=state.retry>now?"rate-limit":state.failed.length?"partial":"ok";
-    state.error=result==="rate-limit";
+    state.error=result!=="ok";
+    if (!state.error) delete state.retry;
   } catch(e) {
     result="failed";
     state.problem=reason(e);
     state.error=true;
-    state.retry=e.retry || now+60000;
+    state.retry=e.retry || now+55000;
     throw Error("monitor cycle failed");
   } finally {
     state.history=[{scheduled,started:now,finished:Date.now(),result,successful:state.checked===now?apps.length-state.failed.length:0},...(state.history||[])].slice(0,30);

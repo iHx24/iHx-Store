@@ -21,6 +21,7 @@ test("do not switch channels or accept multiple assets",()=>{
   assert.throws(()=>asset(catalog.Jinsb,{prerelease:true}));
   assert.throws(()=>asset(catalog.Jinsb,{assets:[{name:"jinsb.ipa"},{name:"jinsb.ipa"}]}));
   assert.throws(()=>endpoint("RXTikTok",catalog.RXTikTok,"../latest"));
+  assert.equal(endpoint("LCSign"),source.apps.find(a=>a.name==="LCSign").versions[0].downloadURL);
   assert.match(endpoint("SideStore",catalog.SideStore),/latest$/);
 });
 test("13 sources, conditional requests, dispatch coalescing, recovery and cache",async t=>{
