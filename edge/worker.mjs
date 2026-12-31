@@ -201,7 +201,7 @@ export async function edit(storage,env,now=Date.now()){
     const sample=!fresh&&v.localizedDescription!==placeholder&&["Cyanide Terminus","Samae","Jinsb"].includes(n);
     if(!fresh&&v.localizedDescription!==placeholder&&!sample)continue;
     const id=record.sha;
-    const job=jobs[n]?.id===id?jobs[n]:{id,attempts:0};
+    const job=jobs[n]?.id===id&&(jobs[n].url===record.url||(!jobs[n].url&&jobs[n].notes))?jobs[n]:{id,attempts:0};
     if(job.notes||job.attempts>=3||job.next>now)continue;
     candidates.push({n,c,record,job,sample});
   }
@@ -233,8 +233,10 @@ export async function edit(storage,env,now=Date.now()){
 export function ready(jobs){
   const drafts={};
   for(const [n,j] of Object.entries(jobs)){
-    if(!j.url||!["verified","no-details"].includes(j.result))continue;
-    drafts[n]={sha:j.id,url:j.url,notes:j.notes||"لم ينشر المطوّر تفاصيل التغييرات لهذا الإصدار."};
+    const v=approved.apps.find(a=>a.name===n)?.versions[0];
+    const url=j.url||(j.id===v?.sha256?v.downloadURL:null);
+    if(!url||!["verified","no-details"].includes(j.result))continue;
+    drafts[n]={sha:j.id,url,notes:j.notes||"لم ينشر المطوّر تفاصيل التغييرات لهذا الإصدار."};
   }
   return drafts;
 }
