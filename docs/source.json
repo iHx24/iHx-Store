@@ -18,7 +18,8 @@
     "com.hitori.samae",
     "com.34306.filza5",
     "com.34306.jinsb",
-    "com.roooot.lara"
+    "com.roooot.lara",
+    "com.frizzlem.sideinstaller"
   ],
   "apps": [
     {
@@ -403,6 +404,35 @@
       "appPermissions": {
         "entitlements": [],
         "privacy": {}
+      }
+    },
+    {
+      "name": "SideInstaller",
+      "bundleIdentifier": "com.frizzlem.sideinstaller",
+      "developerName": "FrizzleM",
+      "iconURL": "https://raw.githubusercontent.com/FrizzleM/SideInstaller/main/ios-app/Assets.xcassets/AppIcon.appiconset/AppIcon~ios-marketing.png",
+      "localizedDescription": "تثبيت SideStore على iOS 27 بالكامل من الجهاز نفسه.\nInstalls SideStore on iOS 27, fully on-device.",
+      "subtitle": "تثبيت SideStore على iOS 27 بالكامل من الجهاز نفسه.",
+      "versions": [
+        {
+          "version": "2.7.4",
+          "buildVersion": "1",
+          "marketingVersion": "2.7.4",
+          "date": "2026-12-29T17:56:20Z",
+          "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.7.4/SideInstaller.ipa",
+          "size": 14075619,
+          "sha256": "27d1360461cbf82eaf48c993b5a9d64e0399c73b4730e856cd207c9f26acc5ed",
+          "minOSVersion": "17.4",
+          "localizedDescription": "SideInstaller 2.7.4 · تثبيت SideStore على iOS 27 بالكامل من الجهاز نفسه."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSLocalNetworkUsageDescription": "SideInstaller advertises an on-device pairing service so this iPhone can pair with it, and connects to the local lockdown daemon to install apps.",
+          "NSLocationAlwaysAndWhenInUseUsageDescription": "SideInstaller can use location to keep running while you approve pairing in Settings.",
+          "NSLocationWhenInUseUsageDescription": "SideInstaller can use location to keep running while you approve pairing in Settings."
+        }
       }
     }
   ],

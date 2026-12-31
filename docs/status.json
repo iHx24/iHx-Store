@@ -1,14 +1,6 @@
 {
   "version": "2.1.0",
   "records": {
-    "SideInstaller": {
-      "section": "sources",
-      "note": "سورس المطوّر المستقل. افحصه داخل AltStore قبل الإضافة.",
-      "link": "https://raw.githubusercontent.com/FrizzleM/SideInstaller/main/frizzlem.json",
-      "page": "https://sideinstaller.net/",
-      "value": "2.7.4",
-      "kind": "official"
-    },
     "iPadn": {
       "section": "sources",
       "note": "بعد ربط الترخيص، أرسل /altsource للبوت أو افتح تحديث البرنامج في التطبيق. احتفظ بالرابط على جهازك.",
@@ -29,7 +21,7 @@
   "markers": {
     "LCSign": "2551a5b9df42b89beabb8c32f5d56722599f6d6337a0f65cdcc7a5a00c24a97d"
   },
-  "changed": "2026-12-31T01:05:37+00:00",
+  "changed": "2026-12-31T01:18:59+00:00",
   "history": [
     {
       "date": "2026-12-31T00:41:27+00:00",
@@ -56,6 +48,7 @@
     "Samae",
     "FilzaJailed27",
     "Jinsb",
-    "Lara-F2"
+    "Lara-F2",
+    "SideInstaller"
   ]
 }

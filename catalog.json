@@ -120,12 +120,15 @@
     "channel": "preview"
   },
   "SideInstaller": {
-    "section": "sources",
-    "provider": "feed",
+    "section": "store",
+    "provider": "github",
     "repo": "FrizzleM/SideInstaller",
-    "link": "https://raw.githubusercontent.com/FrizzleM/SideInstaller/main/frizzlem.json",
-    "page": "https://sideinstaller.net/",
-    "note": "سورس المطوّر المستقل. افحصه داخل AltStore قبل الإضافة."
+    "bundle": "com.frizzlem.sideinstaller",
+    "pattern": "SideInstaller\\.ipa",
+    "icon": "https://raw.githubusercontent.com/FrizzleM/SideInstaller/main/ios-app/Assets.xcassets/AppIcon.appiconset/AppIcon~ios-marketing.png",
+    "ar": "تثبيت SideStore على iOS 27 بالكامل من الجهاز نفسه.",
+    "en": "Installs SideStore on iOS 27, fully on-device.",
+    "channel": "stable"
   },
   "iPadn": {
     "section": "sources",
