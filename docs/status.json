@@ -63,16 +63,23 @@
       "kind": "code"
     }
   },
-  "issues": {},
+  "issues": {
+    "Samae": "ambiguous asset"
+  },
   "markers": {
     "LCSign": "2551a5b9df42b89beabb8c32f5d56722599f6d6337a0f65cdcc7a5a00c24a97d"
   },
   "evidence": {
-    "run": "52989551581",
-    "head": "9f42cce30f7d74b90b687fb822f85ac946cb191c"
+    "run": "52990001119",
+    "head": "d81bb1f69c24a099635e8fe019e90d79c50b0d7f"
   },
-  "changed": "2026-12-31T15:20:49+00:00",
+  "changed": "2026-12-31T15:23:49+00:00",
   "history": [
+    {
+      "date": "2026-12-31T15:20:49+00:00",
+      "reasons": {},
+      "issues": []
+    },
     {
       "date": "2026-12-31T14:54:49+00:00",
       "reasons": {},
@@ -133,11 +140,6 @@
     },
     {
       "date": "2026-12-31T01:50:31+00:00",
-      "issues": [],
-      "reasons": {}
-    },
-    {
-      "date": "2026-12-31T01:44:08+00:00",
       "issues": [],
       "reasons": {}
     }
