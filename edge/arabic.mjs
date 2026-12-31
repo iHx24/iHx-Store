@@ -8,13 +8,14 @@ async function infer(ai,instructions,data,limit){
   if(typeof value!=="string"||!value.trim())throw Error("empty");
   return value.trim();
 }
-export async function compose(ai,app,tag,body){
+export async function compose(ai,app,tag,body,attempt=1){
   if(!body?.trim())return null;
   if(body.length>24000)throw Error("length");
   const data={app,tag,body};
   const interfaceOnly=/\brespring\w*\b/i.test(body)&&!/(reboot|restart|power off)/i.test(body);
   const input=interfaceOnly?{...data,body:body.replace(/\brespring\w*\b/gi,"إعادة تشغيل واجهة النظام (respring)")}:data;
-  let notes=(await infer(ai,brief,input,2100))
+  const retry=attempt>1?" اكتب ملخصًا جديدًا. اختر ميزتين أو إصلاحين واضحين فقط، بجملة قصيرة لكل منهما. أضف نقطة للقيود والتحذيرات ونقطة لتعليمات ما قبل التحديث إن وجدت. احذف أي معلومة غير مؤكدة، ولا توحِ بأن الميزة التجريبية مضمونة. اكتب أربع نقاط على الأكثر.":"";
+  let notes=(await infer(ai,brief+retry,input,2100))
     .split(/\r?\n/).map(s=>s.trim().replace(/^[-*•] +/u,"• ")
       .replace(/\*\*([^*\n]+)\*\*/g,"$1").replace(/`([^`\n]+)`/g,"$1"))
     .filter(Boolean).join("\n");
@@ -29,7 +30,7 @@ export async function compose(ai,app,tag,body){
     notes+="\n• قد يتعطّل الجهاز أو يعيد التشغيل. احتفظ بنسخة احتياطية من بياناتك المهمة.";
     if(notes.length>1100)throw Error("format");
   }
-  const check=await infer(ai,audit,{...data,notes},1400);
+  const check=await infer(ai,audit,{...data,notes},2400);
   if(!/^PASS[.]?$/i.test(check))throw Error("audit");
   return notes;
 }

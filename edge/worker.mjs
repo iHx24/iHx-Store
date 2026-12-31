@@ -198,7 +198,7 @@ export async function edit(storage,env,now=Date.now()){
     const n=a.name, v=a.versions[0], c=catalog[n], record=state.records[n];
     if(!record||c.provider!=="github"||state.failed?.includes(n))continue;
     const fresh=record.sha!==v.sha256;
-    const sample=!fresh&&v.localizedDescription!==placeholder&&["Cyanide Terminus","Samae","Jinsb"].includes(n);
+    const sample=!fresh&&v.localizedDescription!==placeholder&&jobs[n]?.sample&&jobs[n].id===record.sha;
     if(!fresh&&v.localizedDescription!==placeholder&&!sample)continue;
     const id=record.sha;
     const job=jobs[n]?.revision===2&&jobs[n].id===id&&jobs[n].url===record.url?jobs[n]:{id,attempts:0,revision:2};
@@ -210,7 +210,7 @@ export async function edit(storage,env,now=Date.now()){
   const {n,c,record,job,sample}=task;
   jobs[n]=job;
   job.url=record.url;
-  job.next=now+[180000,900000,3600000][job.attempts++];
+  job.next=now+[60000,180000,3600000][job.attempts++];
   job.result="editing";
   job.sample=sample;
   await storage.put("writing",jobs);
@@ -220,7 +220,7 @@ export async function edit(storage,env,now=Date.now()){
     const rel=await (await query(api+c.repo+"/releases/tags/"+encodeURIComponent(tag),env)).json();
     const file=asset(c,c.channel==="preview"?[rel]:rel);
     if(file.sha!==job.id||file.url!==record.url||rel.tag_name!==tag)throw Error("asset");
-    job.notes=await compose(env.AI,n,tag,rel.body);
+    job.notes=await compose(env.AI,n,tag,rel.body,job.attempts);
     job.result=job.notes?"verified":"no-details";
     if(!job.notes)job.attempts=3;
   }catch(e){
