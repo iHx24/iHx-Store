@@ -290,6 +290,17 @@
       "subtitle": "خصّص مظهر آيفون وآيباد",
       "versions": [
         {
+          "version": "3.9.1",
+          "buildVersion": "36",
+          "marketingVersion": "3.9.1",
+          "date": "2026-12-31T06:54:39Z",
+          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/3.9.1/Samae_3.9.1.ipa",
+          "size": 21593961,
+          "sha256": "afa4c1d3398d57ca87e04a688cca5b4f9d50077a252e97db12fc105b28e45187",
+          "minOSVersion": "26.0",
+          "localizedDescription": "ملاحظات هذا الإصدار قيد المراجعة."
+        },
+        {
           "version": "3.7.1",
           "buildVersion": "22",
           "marketingVersion": "3.7.1",
@@ -303,14 +314,19 @@
       ],
       "appPermissions": {
         "entitlements": [
+          "com.apple.UIKit.status-bar-override-allow",
           "com.apple.developer.kernel.extended-virtual-addressing",
           "com.apple.developer.kernel.increased-memory-limit",
+          "com.apple.private.WebClips.read-write",
           "com.apple.private.security.no-container",
           "com.apple.private.security.no-sandbox",
           "com.apple.private.security.storage-exempt.heritable",
           "com.apple.private.security.storage.AppBundles",
+          "com.apple.private.security.storage.WebClips",
           "com.apple.security.application-groups",
           "com.apple.security.exception.iokit-user-client-class",
+          "com.apple.systemstatus.domains",
+          "com.apple.systemstatus.publisher.domains",
           "get-task-allow",
           "jb.pmap_cs_custom_trust",
           "platform-application",
