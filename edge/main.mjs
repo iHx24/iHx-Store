@@ -1,8 +1,9 @@
 import {DurableObject} from "cloudflare:workers";
-import {tick,serve} from "./worker.mjs";
+import {tick,serve,edit} from "./worker.mjs";
 
 export class Monitor extends DurableObject {
-  async run(scheduled) { return tick(this.ctx.storage,this.env,Date.now(),scheduled); }
+  async run(scheduled) { await tick(this.ctx.storage,this.env,Date.now(),scheduled);
+    try { await edit(this.ctx.storage,this.env); } catch { console.warn("Editorial retry deferred"); } }
   async fetch(req) { return serve(req,this.ctx.storage); }
 }
 

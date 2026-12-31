@@ -173,8 +173,54 @@ export async function serve(req,storage) {
     "Content-Type":"application/json; charset=utf-8","X-Content-Type-Options":"nosniff"};
   if(path==="/status") {
     const {checked,failed,failures,problem,pending,sent,error,retry,history}=await storage.get("monitor")||{};
-    return Response.json({checked,failed,failures,problem,pending,sent,error,retry,history},{headers});
+    const drafts=await storage.get("writing")||{};
+    const editor=Object.fromEntries(Object.entries(drafts).map(([n,j])=>[n,[j.result,j.attempts,j.notes?.length||0]]));
+    return Response.json({editor,checked,failed,failures,problem,pending,sent,error,retry,history},{headers});
   }
   if(path!=="/source.json") return new Response(null,{status:404});
   return Response.json(approved,{headers});
+}
+
+import {compose,placeholder} from "./arabic.mjs";
+
+// One bounded task per tick, after the release check has finished. No public AI endpoint.
+export async function edit(storage,env,now=Date.now()){
+  if(!env.AI||!env.GH_TOKEN)return;
+  const state=await storage.get("monitor");
+  if(!state?.records)return;
+  const jobs=await storage.get("writing")||{};
+  const candidates=[];
+  for(const a of approved.apps){
+    const n=a.name, v=a.versions[0], c=catalog[n], record=state.records[n];
+    if(!record||c.provider!=="github"||state.failed?.includes(n))continue;
+    const fresh=record.sha!==v.sha256;
+    const sample=!fresh&&v.localizedDescription!==placeholder&&["Cyanide Terminus","Samae","Jinsb"].includes(n);
+    if(!fresh&&v.localizedDescription!==placeholder&&!sample)continue;
+    const id=record.sha;
+    const job=jobs[n]?.id===id?jobs[n]:{id,attempts:0};
+    if(job.notes||job.attempts>=3||job.next>now)continue;
+    candidates.push({n,c,record,job,sample});
+  }
+  const task=candidates.sort((a,b)=>Number(a.sample)-Number(b.sample)||a.job.attempts-b.job.attempts)[0];
+  if(!task)return;
+  const {n,c,record,job,sample}=task;
+  jobs[n]=job;
+  job.next=now+[180000,900000,3600000][job.attempts++];
+  job.result="editing";
+  job.sample=sample;
+  await storage.put("writing",jobs);
+  try{
+    const tag=decodeURIComponent(record.url.split("/").at(-2));
+    if(!/^[A-Za-z0-9_.+-]+$/.test(tag))throw Error("tag");
+    const rel=await (await query(api+c.repo+"/releases/tags/"+encodeURIComponent(tag),env)).json();
+    const file=asset(c,c.channel==="preview"?[rel]:rel);
+    if(file.sha!==job.id||file.url!==record.url||rel.tag_name!==tag)throw Error("asset");
+    job.notes=await compose(env.AI,n,tag,rel.body);
+    job.result=job.notes?"verified":"no-details";
+    if(!job.notes)job.attempts=3;
+  }catch(e){
+    job.result=["format","audit","empty","length","tag","asset"].includes(e.message)?e.message:
+      /limit|quota|neuron/i.test(e.message)?"limit":/model|inference|AI_|AiError/i.test(e.message)?"inference":reason(e);
+  }
+  await storage.put("writing",jobs);
 }
