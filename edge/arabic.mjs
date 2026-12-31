@@ -22,10 +22,10 @@ export async function compose(ai,app,tag,body,attempt=1){
     .filter(Boolean).join("\n");
   if(notes==="SKIP")return null;
   const lines=notes.split(/\n+/);
-  if(lines.some(l=>!/[.!؟]$/u.test(l))||(body.length>1800&&notes.length<100))throw Error("length");
   if(notes.length>1100||lines.length>5||lines.some(l=>!/^• .*[ء-ي]/u.test(l))||
     /[<>#`*\x00-\x09\x0b-\x1f\u202a-\u202e\u2066-\u2069]|https?:|www\.|قيد المراجعة|@/iu.test(notes)||
     new Set(lines).size!==lines.length)throw Error("format");
+  if(lines.some(l=>!/[.!؟]$/u.test(l))||(body.length>1800&&notes.length<100))throw Error("length");
   if(interfaceOnly&&(!/واجهة (?:النظام|المستخدم)|SpringBoard/i.test(notes)||
       /تشغيل (?:ال)?(?:جهاز|هاتف|آيفون)|إقلاع/i.test(notes)))throw Error("terminology");
   if(/can crash or restart your device/i.test(body)&&!/قد (?:يتعطّل|يتعطل|يتوقف)/.test(notes)){
