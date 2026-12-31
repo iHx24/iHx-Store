@@ -95,18 +95,41 @@
     "SideInstaller": {
       "digest": "eabbfe3ad75ed9fd5bef224fe935293d2c41cb07169a94b97db3b9e3bb170a9d",
       "mode": "matched"
+    },
+    "SideStore": {
+      "digest": "1c705b49c1474063fecb4468a2f3bfed445081b1358c2d163439a04a61e9b13e",
+      "mode": "different-release"
     }
   },
-  "issues": {},
+  "issues": {
+    "BattLab": "check failed",
+    "Feather": "check failed",
+    "NeoFreeBird X": "check failed",
+    "RXTikTok": "check failed",
+    "WQ Files": "check failed",
+    "Cyanide Terminus": "check failed",
+    "Samae": "check failed",
+    "FilzaJailed27": "check failed",
+    "Jinsb": "check failed",
+    "Lara-F2": "check failed",
+    "SideInstaller": "check failed",
+    "SideStore": "check failed",
+    "LocalDevVPN": "check failed"
+  },
   "markers": {
     "LCSign": "2551a5b9df42b89beabb8c32f5d56722599f6d6337a0f65cdcc7a5a00c24a97d"
   },
   "evidence": {
-    "run": "53013371372",
-    "head": "44cc31779fd15653357f94269c54ff3541c8a03b"
+    "run": "53013809805",
+    "head": "1b92998813e63b8285f0e74d0558127311f77565"
   },
-  "changed": "2026-12-31T18:02:52+00:00",
+  "changed": "2026-12-31T18:06:04+00:00",
   "history": [
+    {
+      "date": "2026-12-31T18:02:52+00:00",
+      "reasons": {},
+      "issues": []
+    },
     {
       "date": "2026-12-31T17:58:35+00:00",
       "reasons": {},
@@ -173,11 +196,6 @@
       "date": "2026-12-31T02:54:58+00:00",
       "reasons": {},
       "issues": []
-    },
-    {
-      "date": "2026-12-31T02:33:01+00:00",
-      "issues": [],
-      "reasons": {}
     }
   ]
 }
