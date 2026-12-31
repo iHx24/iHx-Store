@@ -21,6 +21,6 @@ jobs:
           NODE_PATH="$GITHUB_WORKSPACE/qa/node_modules" CHROME="$(command -v google-chrome)" node ui.cjs
       - name: Validate Workers bundle without publishing or credentials
         run: |
-          npx --yes wrangler@4 deploy --dry-run --outdir "$RUNNER_TEMP/worker"
+          npx --yes wrangler@4.177.0 deploy --dry-run --outdir "$RUNNER_TEMP/worker"
         env:
           WRANGLER_SEND_METRICS: 'false'

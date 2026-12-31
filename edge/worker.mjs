@@ -88,7 +88,7 @@ export async function cycle(state,env,now) {
   const failed = [];
   if (state.retry > now) return;
   // Bound fan-out. Never forward an upstream URL or file to the write workflow.
-  const due = apps.filter(([name])=>name!=="LCSign" || !records[name] || Math.floor(now/60000)%5===0);
+  const due = apps;
   for (let i=0;i<due.length;i+=4) {
     await Promise.all(due.slice(i,i+4).map(async ([name,c])=>{
       try { records[name]=await probe(name,c,records[name],env); }
@@ -120,8 +120,8 @@ export async function cycle(state,env,now) {
   state.next=now+[3,10,30,90][state.attempts++]*60000;
 }
 
-export async function tick(storage,env,now=Date.now()) {
-  if (!env.GH_TOKEN) throw Error("missing access");
+export async function tick(storage,env,now=Date.now(),scheduled=now) {
+  if (!env.GH_TOKEN) return;
   const acquired=await storage.transaction(async tx=>{
     if ((await tx.get("lease")||0)>now) return false;
     await tx.put("lease",now+90000);
@@ -129,21 +129,27 @@ export async function tick(storage,env,now=Date.now()) {
   });
   if(!acquired) return;
   const state=await storage.get("monitor") || {};
+  let result="deferred";
   try {
     if (state.retry>now) return;
     await cycle(state,env,now);
-    state.error=false;
+    result=state.retry>now?"rate-limit":state.failed.length?"partial":"ok";
+    state.error=result==="rate-limit";
   } catch(e) {
+    result="failed";
     state.error=true;
     state.retry=e.retry || now+60000;
     throw Error("monitor cycle failed");
   } finally {
+    state.history=[{scheduled,started:now,finished:Date.now(),result},...(state.history||[])].slice(0,30);
+    const source=state.source;
+    delete state.source;
     await storage.transaction(async tx=>{
       if(await tx.get("lease")!==now+90000) return;
-      if(state.source) {
-        const data=JSON.stringify(state.source);
+      if(source) {
+        const data=JSON.stringify(source);
         if(new TextEncoder().encode(data).length<=90000 && data!==await tx.get("source")) await tx.put("source",data);
-        delete state.source;
+
       }
       await tx.put("monitor",state);
       await tx.delete("lease");
@@ -156,8 +162,8 @@ export async function serve(req,storage) {
   const headers={"Access-Control-Allow-Origin":origin,"Cache-Control":"no-store",
     "Content-Type":"application/json; charset=utf-8","X-Content-Type-Options":"nosniff"};
   if(path==="/status") {
-    const {checked,failed,pending,sent,error,retry}=await storage.get("monitor")||{};
-    return Response.json({checked,failed,pending,sent,error,retry},{headers});
+    const {checked,failed,pending,sent,error,retry,history}=await storage.get("monitor")||{};
+    return Response.json({checked,failed,pending,sent,error,retry,history},{headers});
   }
   if(path!=="/source.json") return new Response(null,{status:404});
   const data=await storage.get("source");

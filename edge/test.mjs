@@ -55,7 +55,7 @@ test("13 sources, conditional requests, dispatch coalescing, recovery and cache"
   assert.equal(posted,1);
   live.markers.LCSign=state.records.LCSign.key;
   await tick(db,env,now+60000);
-  assert.equal(hit,12);
+  assert.equal(hit,13);
   assert.deepEqual((await db.get("monitor")).pending,[]);
   assert.equal(posted,1);
   state=await db.get("monitor");
@@ -71,6 +71,8 @@ test("13 sources, conditional requests, dispatch coalescing, recovery and cache"
   assert.deepEqual(await response("source.json"),source);
   const publicState=await response("status");
   assert.equal(publicState.error,true);
+  assert.deepEqual(publicState.history.map(x=>x.result),["failed","ok","ok"]);
+  assert.equal(publicState.history[1].scheduled-publicState.history[2].scheduled,60000);
   assert.equal(publicState.records,undefined);
   assert.ok(!JSON.stringify(publicState).includes("mock-only"));
 });
