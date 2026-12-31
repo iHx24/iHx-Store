@@ -201,9 +201,10 @@ export async function edit(storage,env,now=Date.now()){
     const sample=!fresh&&v.localizedDescription!==placeholder&&jobs[n]?.sample&&jobs[n].id===record.sha;
     if(!fresh&&v.localizedDescription!==placeholder&&!sample)continue;
     const id=record.sha;
-    const job=jobs[n]?.revision===2&&jobs[n].id===id&&jobs[n].url===record.url?jobs[n]:{id,attempts:0,revision:2};
-    if(job.notes||job.attempts>=3||job.next>now)continue;
-    candidates.push({n,c,record,job,sample});
+    const current=jobs[n]?.revision===2&&jobs[n].id===id&&jobs[n].url===record.url?jobs[n]:{id,attempts:0,revision:2};
+    if(current.notes&&!/[.!؟]$/u.test(current.notes)){delete current.notes;current.result="length";current.next=0;}
+    if(current.notes||current.attempts>=3||current.next>now)continue;
+    candidates.push({n,c,record,job:current,sample});
   }
   const task=candidates.sort((a,b)=>Number(a.sample)-Number(b.sample)||a.job.attempts-b.job.attempts)[0];
   if(!task)return;
@@ -233,7 +234,7 @@ export async function edit(storage,env,now=Date.now()){
 export function ready(jobs){
   const drafts={};
   for(const [n,j] of Object.entries(jobs)){
-    if(j.revision!==2)continue;
+    if(j.revision!==2||(j.notes&&!/[.!؟]$/u.test(j.notes)))continue;
     const url=j.url;
     if(!url||!["verified","no-details"].includes(j.result))continue;
     drafts[n]={sha:j.id,url,notes:j.notes||"لم ينشر المطوّر تفاصيل التغييرات لهذا الإصدار."};

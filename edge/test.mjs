@@ -140,3 +140,8 @@ test("respring is not a device reboot",async()=>{
   await assert.rejects(compose(draft("• أُصلح خلل يعيد تشغيل الجهاز."),"app","1","Fixed respring"),/terminology/);
   assert.match(await compose(draft("• أُصلح خلل يعيد تشغيل واجهة النظام."),"app","1","Fixed respring"),/واجهة النظام/);
 });
+
+test("truncated output cannot be used as a release note",async()=>{
+  await assert.rejects(compose({run:async()=>({response:"• أضيف خيار جديد،"})},"x","1","New feature"),/length/);
+  assert.deepEqual(ready({x:{notes:"• أضيف خيار جديد،",url:"test",revision:2,result:"verified"}}),{});
+});
