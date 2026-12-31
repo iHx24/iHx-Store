@@ -441,6 +441,17 @@
       "subtitle": "معلومات إضافية في شريط الحالة ونوافذ عائمة",
       "versions": [
         {
+          "version": "2.3.0",
+          "buildVersion": "1",
+          "marketingVersion": "2.3.0",
+          "date": "2026-12-31T18:06:28Z",
+          "downloadURL": "https://github.com/34306/jinsb/releases/download/2.3.0/jinsb.ipa",
+          "size": 3764248,
+          "sha256": "27db0a4bd2a4cd285a3389b5fb4fea2bda5c97a90996a88fc6ad08b952aa7ce3",
+          "minOSVersion": "26.5",
+          "localizedDescription": "• تُفعَّل التعديلات الجديدة من تبويب Tweaks ثم زر الإجراءات “Inject”.\n• “KeyboardStyle” يتيح لوحة مفاتيح سوداء أو خلفية صورة/لون؛ ضع الصور في مجلد jinsb/Keyboard عبر تطبيق الملفات.\n• “Fonts” يغيّر خط SpringBoard دون تعديل ملفات النظام؛ ضع ملفات ttf/otf في مجلد jinsb/Fonts عبر تطبيق الملفات.\n• الخط الجديد يطّبق على تسميات شاشة القفل، الإشعارات وشريط الحالة فقط؛ يبقى الخط الأصلي في التطبيقات، نص الرسائل، الساعة الكبيرة والودجات.\n• تم اختبارها على iPhone Duo (iOS 27.1) بشاشة الغطاء فقط؛ قد لا تعمل على أجهزة أخرى أو في الوضع الأفقي أو على أسماء الأيقونات."
+        },
+        {
           "version": "2.2.2",
           "buildVersion": "1",
           "marketingVersion": "2.2.2",
@@ -470,17 +481,6 @@
           "downloadURL": "https://github.com/34306/jinsb/releases/download/2.2/jinsb.ipa",
           "size": 3708668,
           "sha256": "476134c6130714fc809fb41410624ae48f7eb98613f17fa9e6eef956a57a2718",
-          "minOSVersion": "26.5",
-          "localizedDescription": "ملاحظات هذا الإصدار قيد المراجعة."
-        },
-        {
-          "version": "2.1.2",
-          "buildVersion": "1",
-          "marketingVersion": "2.1.2",
-          "date": "2026-12-31T11:48:36Z",
-          "downloadURL": "https://github.com/34306/jinsb/releases/download/2.1.2/jinsb.ipa",
-          "size": 3830075,
-          "sha256": "2073e04b6f2fa3722823489d3f4cc522f1c193b45a6594a8b4dd475020fb2d2a",
           "minOSVersion": "26.5",
           "localizedDescription": "ملاحظات هذا الإصدار قيد المراجعة."
         }
