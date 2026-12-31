@@ -51,8 +51,8 @@
     {
       "name": "Feather",
       "bundleIdentifier": "thewonderofyou.Feather",
-      "developerName": "claration",
-      "iconURL": "https://raw.githubusercontent.com/claration/feather/main/Feather/Resources/Assets.xcassets/AppIcon.appiconset/feather.png",
+      "developerName": "Samara",
+      "iconURL": "https://raw.githubusercontent.com/claration/feather/v1.x/iOS/Resources/Icons/Main/Mac@3x.png",
       "localizedDescription": "أدِر تطبيقاتك على آيفون وآيباد، من استيراد ملف التطبيق إلى توقيعه وتثبيته على الجهاز.\n\nأبرز المزايا\n• تصفّح مصادر التطبيقات وراجع تفاصيل كل إصدار.\n• نظّم التطبيقات في المكتبة وتحقّق من توفّر تحديثات لها.\n• أدِر شهادات المطوّرين وملفات تعريف التزويد وخيارات التوقيع.\n\nيتطلّب التوقيع شهادة صالحة وملف تعريف مناسبًا للتطبيق والجهاز.",
       "subtitle": "تطبيقاتك ومصادرها وشهادات التوقيع في مكان واحد",
       "versions": [
@@ -71,12 +71,19 @@
       "appPermissions": {
         "entitlements": [],
         "privacy": {}
-      }
+      },
+      "tintColor": "848EF9",
+      "screenshotURLs": [
+        "https://raw.githubusercontent.com/claration/feather/v1.x/Images/Library.png",
+        "https://raw.githubusercontent.com/claration/feather/v1.x/Images/Repos.png",
+        "https://raw.githubusercontent.com/claration/feather/v1.x/Images/Sign.png",
+        "https://raw.githubusercontent.com/claration/feather/v1.x/Images/Store.png"
+      ]
     },
     {
-      "name": "NeoFreeBird X",
+      "name": "X",
       "bundleIdentifier": "com.atebits.Tweetie2",
-      "developerName": "NeoFreeBird",
+      "developerName": "actuallyaridan, orionblur, nyaathea",
       "iconURL": "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/x_icon_rounded.png",
       "localizedDescription": "نسخة معدّلة من طرف ثالث تحتفظ بالواجهة الحديثة لمنصة X وتمنحك خيارات إضافية لعرض المحتوى ومشاركته.\n\nأبرز المزايا\n• اختر فتح التطبيق على تبويب «أتابعهم».\n• خصّص طريقة عرض تاريخ الانضمام ووقته في الملف الشخصي.\n• احفظ الصوت وحده من مقاطع الفيديو.\n\nتتشارك هذه النسخة ونسخة Twitter معرّف التطبيق نفسه، لذا اختر إحداهما فقط.",
       "subtitle": "خصّص تجربة تصفّح X مع NeoFreeBird",
@@ -84,7 +91,6 @@
         {
           "version": "12.53",
           "buildVersion": "29",
-          "marketingVersion": "7.5.0 (12.53)",
           "date": "2026-12-17T18:40:51Z",
           "downloadURL": "https://github.com/NeoFreeBird/app/releases/download/v7.5.0/NeoFreeBird-sideloaded-X_7.5.0_12.53.ipa",
           "size": 280271774,
@@ -130,12 +136,20 @@
           "NSContactsUsageDescription": "We will securely upload your contacts to our servers to help you connect with friends and suggest users to follow on X.",
           "NSPhotoLibraryUsageDescription": "Allow access to share photos from your camera roll."
         }
-      }
+      },
+      "tintColor": "000000",
+      "screenshotURLs": [
+        "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/timeline/timeline1.png",
+        "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/timeline/timeline2.png",
+        "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/timeline/timeline3.png",
+        "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/timeline/timeline4.png",
+        "https://raw.githubusercontent.com/NeoFreeBird/app/v7/resources/timeline/timeline5.png"
+      ]
     },
     {
       "name": "RXTikTok",
       "bundleIdentifier": "com.zhiliaoapp.musically",
-      "developerName": "RXTikTok",
+      "developerName": "raulsaeed",
       "iconURL": "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/icons/RXLogo.jpg",
       "localizedDescription": "نسخة معدّلة من طرف ثالث تضيف إلى تيك توك أدوات لإدارة التفاعل اليومي والمحادثات ومتابعة وقت المشاهدة.\n\nأبرز المزايا\n• خصّص الردود النصية والملصقات المحفوظة لكل محادثة.\n• تابع سلاسل التفاعل اليومي في المحادثات الفردية والجماعية.\n• حدّد وقت المشاهدة أو عدد المقاطع وراجع استخدامك خلال الأسبوع.\n\nقد تتطلّب بعض المزايا ترخيصًا من المطوّر.",
       "subtitle": "نظّم محادثاتك ووقت المشاهدة في تيك توك",
@@ -143,7 +157,7 @@
         {
           "version": "48.3.0",
           "buildVersion": "483034",
-          "marketingVersion": "2.2.2 (48.3.0)",
+          "marketingVersion": "2.2.2",
           "date": "2026-12-27T18:27:36Z",
           "downloadURL": "https://github.com/RXTikTok/rxtiktok.github.io/releases/download/2.2.2/RXTikTok-v2.2.2-48.3.0.ipa",
           "size": 548287879,
@@ -192,7 +206,32 @@
           "NSUserTrackingUsageDescription": "This allows TikTok to provide you with a better ads experience.",
           "NSPhotoLibraryAddUsageDescription": "To upload from or download to your device, allow access to your photos in your phone settings."
         }
-      }
+      },
+      "tintColor": "9B54FD",
+      "screenshotURLs": [
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5048.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5049.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5050.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5051.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5052.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5053.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5054.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5055.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5056.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5057.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5058.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5059.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5060.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5061.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5062.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5063.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5064.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5065.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5066.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5067.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5068.PNG",
+        "https://raw.githubusercontent.com/RXTikTok/rxtiktok.github.io/main/screenshots/IMG_5069.PNG"
+      ]
     },
     {
       "name": "LCSign",
@@ -235,7 +274,6 @@
         {
           "version": "0.9.95",
           "buildVersion": "164",
-          "marketingVersion": "0.9.95",
           "date": "2026-12-28T20:18:12Z",
           "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.95/WQFiles.ipa",
           "size": 4448155,
@@ -252,25 +290,25 @@
           "NSLocalNetworkUsageDescription": "Wi-Fi Sharing lets browsers on your network open the folder you share.",
           "NSPhotoLibraryUsageDescription": "WQ Files needs this to delete photos and videos from Photos when you choose Delete from Photos."
         }
-      }
+      },
+      "tintColor": "1E8FC7"
     },
     {
-      "name": "Cyanide Terminus",
+      "name": "Cyanide",
       "bundleIdentifier": "com.zeroxjf.ios-cyanide1",
       "developerName": "kolbicz",
-      "iconURL": "https://raw.githubusercontent.com/kolbicz/Cyanide-terminus/main/Cyanide/Assets.xcassets/AppIcon.appiconset/icon-ios-60x60@3x.png",
+      "iconURL": "https://raw.githubusercontent.com/kolbicz/Cyanide-terminus/main/Cyanide/Assets.xcassets/AppIcon.appiconset/icon-ios-1024x1024.png",
       "localizedDescription": "يتيح Cyanide Terminus تخصيص واجهة آيفون وآيباد على الأجهزة المدعومة من iOS وiPadOS بإصدارات من 27.0 إلى 27.2.1 فقط. للأنظمة الأقدم، يوفّر المطوّر إصدار Cyanide 1.x المنفصل.\n\nأبرز المزايا\n• غيّر شكل أيقونات التطبيقات والمجلدات إلى الشكل الدائري.\n• طبّق السمات عبر SnowBoard Lite ثم أغلق التطبيق.\n• نفّذ أكثر من تعديل دون الحاجة إلى إغلاق التطبيق بين المحاولات.\n\nتحذير من المطوّر — هذه نسخة تجريبية مبكرة. قد يتعطّل الجهاز أو يُعيد التشغيل، وقد تبقى بعض التغييرات بعد إعادة التشغيل. احتفظ بنسخة احتياطية من بياناتك المهمة.",
       "subtitle": "تخصيص مظهر النظام في نسخة تجريبية",
       "versions": [
         {
           "version": "2.0.12",
           "buildVersion": "2000012",
-          "marketingVersion": "beta-10 (2.0.12)",
           "date": "2026-12-31T14:34:40Z",
           "downloadURL": "https://github.com/kolbicz/Cyanide-terminus/releases/download/beta-10/Cyanide-2.0.12-beta10.ipa",
           "size": 8393544,
           "sha256": "e911d4df14d7e83d2d5f89ec5e7b38ac2038cab694af03e914e7e826a4a9f71b",
-          "minOSVersion": "17.0",
+          "minOSVersion": "27.0",
           "localizedDescription": "• اختر شكلًا دائريًا لأيقونات التطبيقات والمجلدات، وجرّب الوضع التجريبي على معظم أجهزة آيباد المدعومة.\n• يطبّق SnowBoard Lite السمة مرة واحدة، ويمكنك بعدها إغلاق التطبيق. أعد تطبيق السمة لتشمل التطبيقات التي تثبّتها لاحقًا.\n• أُزيلت ست أدوات كانت تتطلّب تشغيل التطبيق في الخلفية، منها StatBar وNSBar وAxon Lite.\n\nقبل الانتقال من Beta 9، أوقف التعديلات النشطة وأغلق التطبيق وأعد تشغيل الجهاز. هذه نسخة تجريبية لأنظمة 27.0 إلى 27.2.1 فقط. قد يتعطّل الجهاز أو يُعيد التشغيل، وقد تبقى بعض التغييرات حتى تتراجع عنها. احتفظ بنسخة احتياطية."
         },
         {
@@ -290,7 +328,8 @@
         "privacy": {
           "NSLocationWhenInUseUsageDescription": "Cyanide uses your location to show local weather in NiceBar Lite."
         }
-      }
+      },
+      "tintColor": "02D7E0"
     },
     {
       "name": "Samae",
@@ -481,7 +520,7 @@
     {
       "name": "SideInstaller",
       "bundleIdentifier": "com.frizzlem.sideinstaller",
-      "developerName": "FrizzleM",
+      "developerName": "FrizzleM & Cyberfilo",
       "iconURL": "https://raw.githubusercontent.com/FrizzleM/SideInstaller/main/ios-app/Assets.xcassets/AppIcon.appiconset/AppIcon~ios-marketing.png",
       "localizedDescription": "أداة لتثبيت SideStore وLiveContainer على آيفون وآيباد، تجمع خطوات الإعداد وتصفّح المصادر في تطبيق واحد.\n\nأبرز المزايا\n• اختر التطبيق المطلوب وتابع مراحل الإعداد.\n• تصفّح قوائم التطبيقات وأيقوناتها في المصادر المضافة.\n\nبدءًا من iOS 27 يمكن إتمام الإعداد على الجهاز نفسه. تتطلّب الإصدارات الأقدم المدعومة ملف إقران يُنشأ على حاسوب.",
       "subtitle": "إعداد SideStore وLiveContainer على جهازك",
@@ -489,7 +528,6 @@
         {
           "version": "2.7.4",
           "buildVersion": "1",
-          "marketingVersion": "2.7.4",
           "date": "2026-12-29T17:56:20Z",
           "downloadURL": "https://github.com/FrizzleM/SideInstaller/releases/download/v2.7.4/SideInstaller.ipa",
           "size": 14075619,
