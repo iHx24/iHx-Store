@@ -304,12 +304,11 @@
         {
           "version": "2.0.13",
           "buildVersion": "2000013",
-          "marketingVersion": "beta-11 (2.0.13)",
           "date": "2026-12-31T21:05:53Z",
           "downloadURL": "https://github.com/kolbicz/Cyanide-terminus/releases/download/beta-11/Cyanide-2.0.13-beta11.ipa",
           "size": 8439070,
           "sha256": "3c4c3ba8dadf483a9a5e65798b5eddae4c1ae73933a0aa385630f45ee77a5c1c",
-          "minOSVersion": "17.0",
+          "minOSVersion": "27.0",
           "localizedDescription": "ملاحظات هذا الإصدار قيد المراجعة."
         },
         {
