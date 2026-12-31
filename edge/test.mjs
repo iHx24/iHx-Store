@@ -37,6 +37,7 @@ test("13 sources, conditional requests, dispatch coalescing, recovery and cache"
   let posted=0,hit=0,busy=false,fail=false;
   const live=structuredClone(status);
   global.fetch=async(url,o)=>{
+    assert.equal(o.redirect,"manual");
     assert.equal(Boolean(o.headers.Authorization),url.startsWith("https://api.github.com/"));
     if(url.endsWith("/dispatches")){assert.deepEqual(JSON.parse(o.body),{ref:"main"});posted++;return new Response(null,{status:204});}
     if(url.includes("/runs?"))return Response.json({workflow_runs:busy?[{status:"queued"}]:[]});
@@ -71,6 +72,7 @@ test("13 sources, conditional requests, dispatch coalescing, recovery and cache"
   assert.deepEqual(await response("source.json"),source);
   const publicState=await response("status");
   assert.equal(publicState.error,true);
+  assert.equal(publicState.history[1].successful,13);
   assert.deepEqual(publicState.history.map(x=>x.result),["failed","ok","ok"]);
   assert.equal(publicState.history[1].scheduled-publicState.history[2].scheduled,60000);
   assert.equal(publicState.records,undefined);
