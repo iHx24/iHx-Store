@@ -31,7 +31,8 @@ class Direct(urllib.request.HTTPRedirectHandler):
 
 
 def fetch(url):
-    with urllib.request.build_opener(Direct).open(url,timeout=6) as response:
+    request = urllib.request.Request(url, headers={"User-Agent": "ihx-store-monitor"})
+    with urllib.request.build_opener(Direct).open(request,timeout=6) as response:
         data = response.read(1048577)
         if len(data) <= 1048576:
             return json.loads(data)
@@ -52,7 +53,10 @@ def image(url,c):
     base = "https://raw.githubusercontent.com/"
     for old,new in (("orionblur/NeoFreeBird","NeoFreeBird/app"),("khcrysalis/Feather","claration/feather")):
         url = url.replace(base+old+"/",base+new+"/")
-    if url.startswith((base+c["repo"]+"/",feed(c).rsplit("/",1)[0]+"/" if feed(c).startswith("https://sidestore.io/") else base+c["repo"]+"/")) and re.fullmatch(r"https://[\w./~@+-]+\.(png|jpe?g|webp)",url,re.I):
+    roots = [base+c["repo"]+"/"]
+    if feed(c) == "https://sidestore.io/apps-v2.json/":
+        roots.append(feed(c))
+    if url.startswith(tuple(roots)) and re.fullmatch(r"https://[\w./~@+-]+\.(png|jpe?g|webp)",url,re.I):
         return url
 
 
@@ -178,7 +182,9 @@ def merge(apps,existing,prev):
             continue
         try:
             candidate,row=overlay(a,CAT[n],jobs[n].result(timeout=1))
-            if allowed(candidate,dict(a,versions=candidate["versions"])):
+            if allowed(candidate,dict(a,versions=candidate["versions"])) and (
+                    candidate["versions"][0]["sha256"] != old["versions"][0]["sha256"]
+                    or osnum(candidate["versions"][0]["minOSVersion"]) >= osnum(old["versions"][0]["minOSVersion"])):
                 apps[i]=candidate
                 if len(json.dumps(apps,ensure_ascii=False,indent=4).encode())>85000:
                     apps[i]=a

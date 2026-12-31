@@ -1055,6 +1055,7 @@
               ["رقم البناء", v.buildVersion],
               ["حجم الملف", (v.size / 1e6).toFixed(1) + " MB"],
               ["الحد الأدنى للنظام", "iOS " + v.minOSVersion],
+              ...(v.maxOSVersion ? [["الحد الأعلى للنظام", "iOS " + v.maxOSVersion]] : []),
               ["تاريخ إتاحة الملف", date(v.date)],
             ]) {
               el(fields, "dt", title);
@@ -1065,7 +1066,7 @@
             el(
               more,
               "p",
-              "الحد الأدنى مذكور في ملف التطبيق. قد يفرض المطوّر شروطًا إضافية تتعلّق بطراز الجهاز أو إصدار النظام أو طريقة التوقيع.",
+              "نعتمد الحد الأدنى الأعلى بين ملف التطبيق وبيانات الإصدار المطابق لدى المطوّر. قد يفرض المطوّر شروطًا إضافية تتعلّق بطراز الجهاز أو إصدار النظام أو طريقة التوقيع.",
             );
             if (a.appPermissions?.entitlements?.length)
               el(
@@ -1167,7 +1168,7 @@
                           .filter(Boolean)
                           .join(" "),
                       )
-                    : a.name.toLowerCase()
+                    : [a.name, a.displayName].filter(Boolean).join(" ").toLowerCase()
                 ).includes(query)
               : mode === "error"
                 ? !issue
