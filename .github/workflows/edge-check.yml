@@ -2,7 +2,7 @@ name: Monitor regression
 on:
   push:
     branches: [monitor-free, main]
-    paths: ['edge/**','wrangler.toml','docs/index.html','docs/health221.js','ui.cjs','catalog.json']
+    paths: ['.github/workflows/edge-check.yml','edge/**','wrangler.toml','docs/index.html','docs/health221.js','ui.cjs','catalog.json']
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,3 +19,8 @@ jobs:
       - run: |
           npm ci --prefix qa --ignore-scripts --no-fund --no-audit
           NODE_PATH="$GITHUB_WORKSPACE/qa/node_modules" CHROME="$(command -v google-chrome)" node ui.cjs
+      - name: Validate Workers bundle without publishing or credentials
+        run: |
+          npx --yes wrangler@4 deploy --dry-run --outdir "$RUNNER_TEMP/worker"
+        env:
+          WRANGLER_SEND_METRICS: 'false'
