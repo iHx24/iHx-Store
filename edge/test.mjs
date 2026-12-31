@@ -91,3 +91,46 @@ test("13 sources, conditional requests, dispatch coalescing, recovery and cache"
   assert.equal(publicState.records,undefined);
   assert.ok(!JSON.stringify(publicState).includes("mock-only"));
 });
+
+import {compose} from "./arabic.mjs";
+import {ready,edit,followUp} from "./worker.mjs";
+test("only accurate Arabic copy is released and only for the matching file",async t=>{
+  const ai=(...xs)=>({run:async()=>({response:xs.shift()})});
+  const text="• عولج خلل في عرض أسماء التطبيقات.";
+  assert.equal(await compose(ai(text,"PASS"),"app","1","Fixed labels"),text);
+  await assert.rejects(compose(ai(text,"REJECT"),"app","1","Fixed labels"),/audit/);
+  await assert.rejects(compose(ai("• رابط https://example.net"),"app","1","hi"),/format/);
+  assert.equal(await compose(ai(),"app","1",""),null);
+  const a=source.apps.find(x=>x.name==="Samae"),v=a.versions[0],n=a.name;
+  const old=global.fetch;
+  const cache=new Map();
+  const db={get:async k=>structuredClone(cache.get(k)),put:async(k,v)=>cache.set(k,structuredClone(v))};
+  const url=v.downloadURL, sha="f".repeat(64);
+  const item={browser_download_url:url,digest:"sha256:"+sha,name:url.split("/").at(-1),state:"uploaded",size:22};
+  await db.put("monitor",{records:{[n]:{sha,url}},failed:[],pending:[]});
+  let send=0;
+  global.fetch=async (path,opts)=>{
+    if(path.includes("/runs?"))return Response.json({workflow_runs:[]});
+    if(path.endsWith("/dispatches")){send++;return new Response(null,{status:204})}
+    return Response.json({tag_name:url.split("/").at(-2),body:"Fixed labels",assets:[item]});
+  };
+  const env={AI:ai(text,"PASS"),GH_TOKEN:"test"};
+  const doc=(await import("../docs/source.json",{with:{type:"json"}})).default;
+  const current=doc.apps.find(x=>x.name===n).versions[0], original={...current};
+  t.after(()=>{global.fetch=old;Object.assign(current,original)});
+  await edit(db,env,now);
+  const jobs=await db.get("writing");
+  assert.equal(ready(jobs)[n].notes,text);
+  assert.deepEqual(ready({test:{...jobs[n],result:"audit"}}),{});
+  current.localizedDescription="ملاحظات هذا الإصدار قيد المراجعة.";
+  await followUp(db,env,now);
+  assert.equal(send,0);
+  current.sha256=sha;
+  await followUp(db,env,now);
+  await followUp(db,env,now+60000);
+  assert.equal(send,1);
+  await db.put("writing",{});
+  await edit(db,{...env,AI:{run:async()=>{throw Error("quota limit")}}},now);
+  assert.equal((await db.get("writing"))[n].result,"limit");
+  assert.deepEqual(ready(await db.get("writing")),{});
+});

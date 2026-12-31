@@ -171,6 +171,10 @@ export async function serve(req,storage) {
   const path=new URL(req.url).pathname;
   const headers={"Access-Control-Allow-Origin":origin,"Cache-Control":"no-store",
     "Content-Type":"application/json; charset=utf-8","X-Content-Type-Options":"nosniff"};
+  if(path==="/notes") {
+    const jobs=await storage.get("writing")||{};
+    return Response.json(ready(jobs),{headers});
+  }
   if(path==="/status") {
     const {checked,failed,failures,problem,pending,sent,error,retry,history}=await storage.get("monitor")||{};
     const drafts=await storage.get("writing")||{};
@@ -205,6 +209,7 @@ export async function edit(storage,env,now=Date.now()){
   if(!task)return;
   const {n,c,record,job,sample}=task;
   jobs[n]=job;
+  job.url=record.url;
   job.next=now+[180000,900000,3600000][job.attempts++];
   job.result="editing";
   job.sample=sample;
@@ -223,4 +228,33 @@ export async function edit(storage,env,now=Date.now()){
       /limit|quota|neuron/i.test(e.message)?"limit":/model|inference|AI_|AiError/i.test(e.message)?"inference":reason(e);
   }
   await storage.put("writing",jobs);
+}
+
+export function ready(jobs){
+  const drafts={};
+  for(const [n,j] of Object.entries(jobs)){
+    if(!j.url||!["verified","no-details"].includes(j.result))continue;
+    drafts[n]={sha:j.id,url:j.url,notes:j.notes||"لم ينشر المطوّر تفاصيل التغييرات لهذا الإصدار."};
+  }
+  return drafts;
+}
+
+// Only retry metadata for the actual deployed version. New releases take priority.
+export async function followUp(storage,env,now=Date.now()){
+  const needs=approved.apps.filter(a=>a.versions[0].localizedDescription===placeholder);
+  if(!needs.length||!env.GH_TOKEN)return;
+  const state=await storage.get("monitor");
+  if(!state||state.pending?.length||state.error)return;
+  const drafts=ready(await storage.get("writing")||{});
+  const ids=needs.filter(a=>drafts[a.name]?.sha===a.versions[0].sha256&&
+    drafts[a.name].url===a.versions[0].downloadURL).map(a=>a.versions[0].sha256).join(",");
+  if(!ids)return;
+  const last=await storage.get("delivery");
+  const attempts=last?.ids===ids?last.attempts:0;
+  if(attempts>=3||last?.next>now)return;
+  const path=api+repo+"/actions/workflows/sync.yml/";
+  const runs=await (await query(path+"runs?branch=main&per_page=5",env)).json();
+  if(runs.workflow_runs.some(x=>x.status!=="completed"))return;
+  await query(path+"dispatches",env,{method:"POST",body:JSON.stringify({ref:"main"})});
+  await storage.put("delivery",{ids,attempts:attempts+1,next:now+[3,10,30][attempts]*60000});
 }

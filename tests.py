@@ -21,6 +21,30 @@ class Checks(unittest.TestCase):
         self.d["history"] = [{"date": self.d["changed"], "issues": []}]
         m.validate_pair(self.s, self.d)
 
+    def test_verified_note_is_bound_to_the_file(self):
+        import release_notes as rn
+        self.v["localizedDescription"] = rn.PENDING
+        old = copy.deepcopy(self.a)
+        note = "• عولج خلل في عرض أسماء التطبيقات."
+        draft = dict(sha=self.v["sha256"], url=self.v["downloadURL"], notes=note)
+        with patch.dict(rn.DRAFTS, {self.a["name"]:draft}):
+            new = rn.fill([self.a])[0]
+            self.assertEqual(old, self.a)
+            self.assertEqual(new["versions"][0]["localizedDescription"], note)
+            self.assertTrue(rn.copy_only(old["versions"], new["versions"]))
+            self.assertFalse(rn.copy_only(new["versions"], old["versions"]))
+            for change in [dict(sha="0"*64),dict(url="wrong"),dict(notes="<script>عربي</script>")]:
+                with patch.dict(draft, change):
+                    self.assertEqual(rn.fill([self.a])[0], old)
+            new["versions"][0]["size"] += 1
+            self.assertFalse(rn.copy_only(old["versions"], new["versions"]))
+
+    def test_notes_offline(self):
+        import release_notes as rn
+        with patch.dict(rn.DRAFTS, {}, clear=True), patch.object(rn.subprocess,"check_output",side_effect=OSError):
+            rn.fetch()
+            self.assertEqual(rn.fill(self.s["apps"]), self.s["apps"])
+
     def test_schema(self):
         m.validate_pair(self.s, self.d)
         self.assertEqual(set(self.d["records"]), set(m.CAT) - set(m.store()))

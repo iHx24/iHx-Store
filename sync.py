@@ -1,6 +1,7 @@
 """iHx-Store 3.0.0 • Read published metadata. Never run downloaded packages."""
 
 import datetime as dt
+import release_notes
 import hashlib
 import json
 import os
@@ -405,7 +406,7 @@ def package(name, item, tag, old=None, local=None):
         "size": item["size"],
         "sha256": item["digest"][7:],
         "minOSVersion": p["MinimumOSVersion"],
-        "localizedDescription": "ملاحظات هذا الإصدار قيد المراجعة.",
+        "localizedDescription": release_notes.initial(c),
     }
     return present(
         name,
@@ -861,7 +862,7 @@ def run(seed=None):
                 issues[name] = "check failed"
                 row = prev["records"][name]
             records[name] = row
-    s = source(apps)
+    s = source(release_notes.fill(apps))
     validate(s, approved=prev["published"])
     data = {
         "schemaVersion": SCHEMA,
@@ -942,7 +943,7 @@ def gate():
         )
         v = new["versions"][0]
         before = old["versions"][0]
-        if v != before:
+        if v["sha256"] != before["sha256"]:
             guard(
                 before,
                 v["version"],
@@ -964,7 +965,7 @@ def gate():
                 "history changed",
             )
         else:
-            require(new["versions"] == old["versions"], "history changed")
+            require(release_notes.copy_only(old["versions"], new["versions"]), "history changed")
     write("source.json", s)
     write("status.json", d)
 
@@ -1010,6 +1011,8 @@ def main():
     else:
         require(not sys.argv[1:], "unknown command")
         start = time.monotonic()
+        if __name__ == "__main__":
+            release_notes.start()
         run()
         report = read(OUT / "status.json")
         line = (
