@@ -1,4 +1,43 @@
 {
+  "schemaVersion": 2,
+  "manifest": {
+    "header": "1cc50a76e8acf2204bdb361c940b8104fe97d00e1aa5df505c73d4757a725c12",
+    "apps": {
+      "BattLab": "e5b772f2bc6cc904a8d8c86f6c9c2cf4416421786edcdc3e1c73cf8c09728a4e",
+      "Feather": "fc77db93e556566f084bdbd48edce3a9316183bb7ed76b04b168c333f7bcf502",
+      "NeoFreeBird X": "07f0cddcf3d6fc344d1f4add58d91e9ae65aa84b5357748983ba1412de197d60",
+      "RXTikTok": "b3c0cd8d8b256c9cedc1c0a6a09ea7af7302f50cd03d13af295c1ded534ada9e",
+      "LCSign": "79f1f88c569ff416c790f8cb31f4b927914c527a464617d10c88101a7b08927c",
+      "WQ Files": "874e93bb817a27d381630c666610301dc392830fdb5b5f0af2097ad10f63bfd2",
+      "Cyanide Terminus": "9c9d89258ce9dc7c2a36610f144ddb545af4e450f15b621aa77255d591914f0e",
+      "Samae": "7ff81dfd815f4ce612246b320dc786bda0c26bb46a701bda5524135601c1b09c",
+      "FilzaJailed27": "b41b5aa8bff967b7266613f5a177d9a60b79fe3c54e0a755aa18f5e36ecf07b2",
+      "Jinsb": "e77647b3fbbdb24bf82eba6d0e7718e7623015d394c97e8908acfbccfaeaefae",
+      "Lara-F2": "bcff2ed29a1d2d92531df5b7c96af11c5bdb9cc81e3f9ec15a690951eb45ef13",
+      "SideInstaller": "3b773d67fc23e2bf16cd192aae5a30f97767e1905700c8d6f77363692cd9286d",
+      "SideStore": "fcb22b543c916077f002eefd40f47e21d52feb09775e00d94187f7c0eda71d7c"
+    },
+    "records": {
+      "NeoFreeBird Twitter": "d6f0586b5531e1624c76d3aabbb21a5094a83cbb7a21b6fcb309db3245237d9e",
+      "iPadn": "f7c7bd8be39b7741ce0b0e9511158e59a828d54576164a624b9264e17e615174",
+      "LocalDevVPN": "2875a40258cfba5b24e1ad54bb93e7c796389a32a54b786ef433e1a3fee45817"
+    }
+  },
+  "published": [
+    "BattLab",
+    "Feather",
+    "NeoFreeBird X",
+    "RXTikTok",
+    "LCSign",
+    "WQ Files",
+    "Cyanide Terminus",
+    "Samae",
+    "FilzaJailed27",
+    "Jinsb",
+    "Lara-F2",
+    "SideInstaller",
+    "SideStore"
+  ],
   "version": "3.0.0",
   "records": {
     "NeoFreeBird Twitter": {
@@ -13,7 +52,7 @@
       "note": "يتيح iPadn تنزيل تطبيقات App Store وتثبيتها. بعد ربط ترخيص الداعم، افتح «تحديث البرنامج» في إعدادات التطبيق أو أرسل الأمر /altsource إلى بوت المطوّر لإنشاء مصدر تحديث شخصي. لا تشارك رابط المصدر مع الآخرين.",
       "page": "https://t.me/ipadn_bot",
       "reference": "https://t.me/s/ipadn_official",
-      "value": "3.0.5",
+      "value": "3.0.6",
       "kind": "announcement"
     },
     "LocalDevVPN": {
@@ -24,12 +63,23 @@
       "kind": "code"
     }
   },
-  "issues": {},
+  "issues": {
+    "Samae": "permission change"
+  },
   "markers": {
     "LCSign": "2551a5b9df42b89beabb8c32f5d56722599f6d6337a0f65cdcc7a5a00c24a97d"
   },
-  "changed": "2026-12-31T02:54:58+00:00",
+  "evidence": {
+    "run": "52968098844",
+    "head": "41f7dbf520e0ced9b7ac58dba8803f865c0e7137"
+  },
+  "changed": "2026-12-31T12:53:20+00:00",
   "history": [
+    {
+      "date": "2026-12-31T02:54:58+00:00",
+      "reasons": {},
+      "issues": []
+    },
     {
       "date": "2026-12-31T02:33:01+00:00",
       "issues": [],
@@ -77,48 +127,5 @@
       "date": "2026-12-30T22:50:44+00:00",
       "issues": []
     }
-  ],
-  "schemaVersion": 2,
-  "published": [
-    "BattLab",
-    "Feather",
-    "NeoFreeBird X",
-    "RXTikTok",
-    "LCSign",
-    "WQ Files",
-    "Cyanide Terminus",
-    "Samae",
-    "FilzaJailed27",
-    "Jinsb",
-    "Lara-F2",
-    "SideInstaller",
-    "SideStore"
-  ],
-  "manifest": {
-    "header": "1cc50a76e8acf2204bdb361c940b8104fe97d00e1aa5df505c73d4757a725c12",
-    "apps": {
-      "BattLab": "e5b772f2bc6cc904a8d8c86f6c9c2cf4416421786edcdc3e1c73cf8c09728a4e",
-      "Feather": "fc77db93e556566f084bdbd48edce3a9316183bb7ed76b04b168c333f7bcf502",
-      "NeoFreeBird X": "07f0cddcf3d6fc344d1f4add58d91e9ae65aa84b5357748983ba1412de197d60",
-      "RXTikTok": "b3c0cd8d8b256c9cedc1c0a6a09ea7af7302f50cd03d13af295c1ded534ada9e",
-      "LCSign": "79f1f88c569ff416c790f8cb31f4b927914c527a464617d10c88101a7b08927c",
-      "WQ Files": "874e93bb817a27d381630c666610301dc392830fdb5b5f0af2097ad10f63bfd2",
-      "Cyanide Terminus": "9c9d89258ce9dc7c2a36610f144ddb545af4e450f15b621aa77255d591914f0e",
-      "Samae": "7ff81dfd815f4ce612246b320dc786bda0c26bb46a701bda5524135601c1b09c",
-      "FilzaJailed27": "b41b5aa8bff967b7266613f5a177d9a60b79fe3c54e0a755aa18f5e36ecf07b2",
-      "Jinsb": "9cf3a83da382233a134b7b7272fabea3bf7b6ef9ef18bf97a35039e349ff8fe1",
-      "Lara-F2": "bcff2ed29a1d2d92531df5b7c96af11c5bdb9cc81e3f9ec15a690951eb45ef13",
-      "SideInstaller": "3b773d67fc23e2bf16cd192aae5a30f97767e1905700c8d6f77363692cd9286d",
-      "SideStore": "fcb22b543c916077f002eefd40f47e21d52feb09775e00d94187f7c0eda71d7c"
-    },
-    "records": {
-      "NeoFreeBird Twitter": "d6f0586b5531e1624c76d3aabbb21a5094a83cbb7a21b6fcb309db3245237d9e",
-      "iPadn": "0e1e4b38445fba8bf3a3e8ad50064d0f26f3a140564eec3d4a52a7c6576e9215",
-      "LocalDevVPN": "2875a40258cfba5b24e1ad54bb93e7c796389a32a54b786ef433e1a3fee45817"
-    }
-  },
-  "evidence": {
-    "run": "",
-    "head": ""
-  }
+  ]
 }
