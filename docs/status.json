@@ -107,16 +107,23 @@
       "mode": "different-release"
     }
   },
-  "issues": {},
+  "issues": {
+    "Cyanide Terminus": "ambiguous asset"
+  },
   "markers": {
     "LCSign": "2551a5b9df42b89beabb8c32f5d56722599f6d6337a0f65cdcc7a5a00c24a97d"
   },
   "evidence": {
-    "run": "53133991478",
-    "head": "bff4148cac0c5003dc45b03615b9927f0091b9be"
+    "run": "53146552426",
+    "head": "ef040bfe0bc199aff973b56027a01cff998b6790"
   },
-  "changed": "2027-01-01T11:47:02+00:00",
+  "changed": "2027-01-01T13:41:38+00:00",
   "history": [
+    {
+      "date": "2027-01-01T11:47:02+00:00",
+      "reasons": {},
+      "issues": []
+    },
     {
       "date": "2027-01-01T11:44:50+00:00",
       "reasons": {},
@@ -171,39 +178,6 @@
       "date": "2026-12-31T22:41:47+00:00",
       "issues": [],
       "reasons": {}
-    },
-    {
-      "date": "2026-12-31T22:40:37+00:00",
-      "reasons": {
-        "BattLab": "check failed",
-        "Feather": "check failed",
-        "NeoFreeBird X": "check failed",
-        "RXTikTok": "check failed",
-        "WQ Files": "check failed",
-        "Cyanide Terminus": "check failed",
-        "Samae": "check failed",
-        "FilzaJailed27": "check failed",
-        "Jinsb": "check failed",
-        "Lara-F2": "check failed",
-        "SideInstaller": "check failed",
-        "SideStore": "check failed",
-        "LocalDevVPN": "check failed"
-      },
-      "issues": [
-        "BattLab",
-        "Feather",
-        "NeoFreeBird X",
-        "RXTikTok",
-        "WQ Files",
-        "Cyanide Terminus",
-        "Samae",
-        "FilzaJailed27",
-        "Jinsb",
-        "Lara-F2",
-        "SideInstaller",
-        "SideStore",
-        "LocalDevVPN"
-      ]
     }
   ]
 }
