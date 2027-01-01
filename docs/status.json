@@ -12,7 +12,7 @@
       "Cyanide Terminus": "ee89f342fa0706e8c5cf8147e6999b79b1f46266929db756cc2f7901b340ae3b",
       "Samae": "110d2117bb1463a027d4bc5ba6d9ecf42ea9c17f2ef4a22558c5b17df82ba7c3",
       "FilzaJailed27": "b41b5aa8bff967b7266613f5a177d9a60b79fe3c54e0a755aa18f5e36ecf07b2",
-      "Jinsb": "d5a9a0a52fda1410fb0fbe9aed2392bd7178ca1760ee6f0c73a2889a97426cf7",
+      "Jinsb": "dc37822b485173cad8d75bf7d4dee0a9597f93da9d03bb56cc6d1d0980ec153b",
       "Lara-F2": "bcff2ed29a1d2d92531df5b7c96af11c5bdb9cc81e3f9ec15a690951eb45ef13",
       "SideInstaller": "8d76a3ae19a136592118423be39509ec78b467161c17da8cd09903b750adcd8c",
       "SideStore": "fcb22b543c916077f002eefd40f47e21d52feb09775e00d94187f7c0eda71d7c",
@@ -22,7 +22,7 @@
     },
     "records": {
       "NeoFreeBird Twitter": "d6f0586b5531e1624c76d3aabbb21a5094a83cbb7a21b6fcb309db3245237d9e",
-      "iPadn": "064b233afe9381e565a856f6ae0fefbc0d2b0e5e6d460035488a219aab7ca42b",
+      "iPadn": "d19d654ffd44ccd990ab587feb5fa88121eb03ad1a6e3ace8ea3e4cb1783bce3",
       "LocalDevVPN Builds": "ea5780399776330211b0f233b963945a394b11cdbd42943815e1e96dc3d01de7"
     }
   },
@@ -58,7 +58,7 @@
       "note": "يتيح iPadn تنزيل تطبيقات App Store وتثبيتها. بعد ربط ترخيص الداعم، افتح «تحديث البرنامج» في إعدادات التطبيق أو أرسل الأمر /altsource إلى بوت المطوّر لإنشاء مصدر تحديث شخصي. لا تشارك رابط المصدر مع الآخرين.",
       "page": "https://t.me/ipadn_bot",
       "reference": "https://t.me/s/ipadn_official",
-      "value": "3.0.7",
+      "value": "3.0.8",
       "kind": "announcement"
     },
     "LocalDevVPN Builds": {
@@ -112,11 +112,16 @@
     "LCSign": "2551a5b9df42b89beabb8c32f5d56722599f6d6337a0f65cdcc7a5a00c24a97d"
   },
   "evidence": {
-    "run": "",
-    "head": ""
+    "run": "53113523577",
+    "head": "03724065b6c530fa2632206bc942929f57648e71"
   },
-  "changed": "2027-01-01T05:49:50+00:00",
+  "changed": "2027-01-01T08:31:50+00:00",
   "history": [
+    {
+      "date": "2027-01-01T05:49:50+00:00",
+      "reasons": {},
+      "issues": []
+    },
     {
       "date": "2027-01-01T05:11:49+00:00",
       "issues": [],
@@ -197,11 +202,6 @@
     },
     {
       "date": "2026-12-31T21:06:49+00:00",
-      "reasons": {},
-      "issues": []
-    },
-    {
-      "date": "2026-12-31T21:06:07+00:00",
       "reasons": {},
       "issues": []
     }

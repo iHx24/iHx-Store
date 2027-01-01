@@ -454,6 +454,17 @@
       "subtitle": "تخصيص شريط الحالة والنوافذ ولوحة المفاتيح",
       "versions": [
         {
+          "version": "2.5.0",
+          "buildVersion": "1",
+          "marketingVersion": "2.5.0",
+          "date": "2027-01-01T08:30:54Z",
+          "downloadURL": "https://github.com/34306/jinsb/releases/download/2.5.0/jinsb.ipa",
+          "size": 4084382,
+          "sha256": "c2d0b355603edc2c8ee56af8a306e5c140c8cb67b3c6d3dc3b278cfd9efb21c8",
+          "minOSVersion": "26.5",
+          "localizedDescription": "ملاحظات هذا الإصدار قيد المراجعة."
+        },
+        {
           "version": "2.4.0",
           "buildVersion": "1",
           "marketingVersion": "2.4.0",
@@ -485,17 +496,6 @@
           "sha256": "2a17926ee7d2765be0044a89aaf2a7c5c8a2c1707bfa80bb1f8003ee9cb58687",
           "minOSVersion": "26.5",
           "localizedDescription": "• أُصلح عطل لوحة المفاتيح الذي كان يُظهر رسائل “The keyboard could not be prepared” أو “no usable the app thread”، الآن تُظهر المظهر الصحيح.\n• تم اختبار الإصلاح على iPhone Duo بنظام iOS 27.1، ولا يزال يعمل على الأجهزة المتأثرة."
-        },
-        {
-          "version": "2.3.0",
-          "buildVersion": "1",
-          "marketingVersion": "2.3.0",
-          "date": "2026-12-31T18:06:28Z",
-          "downloadURL": "https://github.com/34306/jinsb/releases/download/2.3.0/jinsb.ipa",
-          "size": 3764248,
-          "sha256": "27db0a4bd2a4cd285a3389b5fb4fea2bda5c97a90996a88fc6ad08b952aa7ce3",
-          "minOSVersion": "26.5",
-          "localizedDescription": "• اختر لوحة مفاتيح سوداء، أو ضع صورة أو لونًا خلف المفاتيح في جميع التطبيقات.\n• غيّر خط التسميات في شاشة القفل والإشعارات وشريط الحالة دون تعديل ملفات النظام. يمكنك اختيار خط مدمج أو إضافة خط بصيغة TTF أو OTF.\n• يبقى الخط الأصلي داخل التطبيقات وفي نص الرسائل ضمن الإشعارات والساعة الكبيرة والأدوات المصغّرة.\n\nالميزتان معطّلتان افتراضيًا. لتفعيلهما، افتح تبويب Tweaks ثم اضغط على Inject.\n\nاقتصر اختبار المطوّر على الشاشة الخارجية لجهاز iPhone Duo بنظام iOS 27.1. لم يختبر الشاشة الداخلية أو الوضع الأفقي أو أسماء الأيقونات أو أجهزة آيفون الأخرى."
         }
       ],
       "appPermissions": {
