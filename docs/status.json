@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "manifest": {
-    "header": "385c14b6ef86323e851b7d3c1618af89da3d2f82c797669edfe4ffb6538c565a",
+    "header": "67a2c15965451e2bdb8fa8752761ba7f3248c6915bdb3d0a67986263b3b9c105",
     "apps": {
       "BattLab": "e5b772f2bc6cc904a8d8c86f6c9c2cf4416421786edcdc3e1c73cf8c09728a4e",
       "Feather": "bfc2e051edf04548e2bd175f20692160fc1ff6fb66c3d54e5031cf5a72ef3e87",
@@ -16,12 +16,13 @@
       "Lara-F2": "bcff2ed29a1d2d92531df5b7c96af11c5bdb9cc81e3f9ec15a690951eb45ef13",
       "SideInstaller": "8d76a3ae19a136592118423be39509ec78b467161c17da8cd09903b750adcd8c",
       "SideStore": "fcb22b543c916077f002eefd40f47e21d52feb09775e00d94187f7c0eda71d7c",
-      "Facet": "a55de4af10295d37732a8e72d7adecdb91ebf5f6230be4bd8c418901add5d5d1"
+      "Facet": "a55de4af10295d37732a8e72d7adecdb91ebf5f6230be4bd8c418901add5d5d1",
+      "LocalDevVPN": "ce394c53537adcd5b33080cbf2c98c71edc48bc8999824d59660513c7e1b2707"
     },
     "records": {
       "NeoFreeBird Twitter": "d6f0586b5531e1624c76d3aabbb21a5094a83cbb7a21b6fcb309db3245237d9e",
       "iPadn": "f7c7bd8be39b7741ce0b0e9511158e59a828d54576164a624b9264e17e615174",
-      "LocalDevVPN": "2875a40258cfba5b24e1ad54bb93e7c796389a32a54b786ef433e1a3fee45817"
+      "LocalDevVPN Builds": "ea5780399776330211b0f233b963945a394b11cdbd42943815e1e96dc3d01de7"
     }
   },
   "published": [
@@ -38,7 +39,8 @@
     "Lara-F2",
     "SideInstaller",
     "SideStore",
-    "Facet"
+    "Facet",
+    "LocalDevVPN"
   ],
   "version": "3.0.0",
   "records": {
@@ -57,9 +59,9 @@
       "value": "3.0.6",
       "kind": "announcement"
     },
-    "LocalDevVPN": {
+    "LocalDevVPN Builds": {
       "section": "sources",
-      "note": "أداة لإنشاء اتصالات شبكية محلية على جهازك، وتعمل مع SideStore وStikJIT. أُزيل التطبيق من App Store. إذا سبق أن نزّلته، فيمكنك إعادة تنزيله من مشترياتك. يشترط التوقيع الذاتي توفّر إذن VPN وحساب مطوّر مدفوع لدى Apple.",
+      "note": "متابعة الشفرة والإصدارات من مستودع المطوّر. يتوفر البناء المعتمد ضمن تطبيقات المتجر، وقد يختلف عن رقم نسخة الشفرة.",
       "page": "https://github.com/jkcoxson/LocalDevVPN",
       "value": "1.4.0",
       "kind": "code"
@@ -111,8 +113,13 @@
     "run": "",
     "head": ""
   },
-  "changed": "2026-12-31T23:18:30+00:00",
+  "changed": "2027-01-01T01:37:18+00:00",
   "history": [
+    {
+      "date": "2026-12-31T23:18:30+00:00",
+      "issues": [],
+      "reasons": {}
+    },
     {
       "date": "2026-12-31T22:41:47+00:00",
       "issues": [],
@@ -221,11 +228,6 @@
     },
     {
       "date": "2026-12-31T18:02:52+00:00",
-      "reasons": {},
-      "issues": []
-    },
-    {
-      "date": "2026-12-31T17:58:35+00:00",
       "reasons": {},
       "issues": []
     }

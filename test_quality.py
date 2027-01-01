@@ -235,7 +235,7 @@ class Quality(unittest.TestCase):
     def test_candidate_and_fallback(self):
         saved = {}
         rows = self.d["records"]
-        rows["LocalDevVPN"].update(kind="candidate", value="1")
+        rows["LocalDevVPN Builds"].update(kind="candidate", value="1")
         rows["iPadn"].update(kind="last-confirmed")
         with (
             patch.object(m, "external", side_effect=lambda n: rows[n]),
@@ -243,7 +243,7 @@ class Quality(unittest.TestCase):
             patch.object(m, "write", side_effect=lambda k, d: saved.update({k: d})),
         ):
             m.run()
-        self.assertEqual(saved["status.json"]["issues"]["LocalDevVPN"], "new candidate")
+        self.assertEqual(saved["status.json"]["issues"]["LocalDevVPN Builds"], "new candidate")
 
     def test_empty_history_fixture(self):
         p = {
@@ -329,15 +329,15 @@ class Quality(unittest.TestCase):
                 d = copy.deepcopy(self.d)
                 d["issues"] = {}
                 d["records"]["iPadn"].update(kind="announcement", value="1.0.0")
-                d["records"]["LocalDevVPN"].update(kind="code", value="1.0")
+                d["records"]["LocalDevVPN Builds"].update(kind="code", value="1.0")
                 if mask & 1:
                     d["records"]["iPadn"]["kind"] = "last-confirmed"
                     d["issues"]["iPadn"] = "last-confirmed"
                 if mask & 2:
-                    d["records"]["LocalDevVPN"].update(
+                    d["records"]["LocalDevVPN Builds"].update(
                         kind="candidate", value="v1.0-rc1"
                     )
-                    d["issues"]["LocalDevVPN"] = "new candidate"
+                    d["issues"]["LocalDevVPN Builds"] = "new candidate"
                 if mask & 4:
                     d["issues"]["Feather"] = "check failed"
                 d["manifest"] = m.manifest(self.s, d["records"])

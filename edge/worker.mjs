@@ -11,6 +11,7 @@ const origin = "https://ihx24.github.io";
 const limit = 1024 * 1024;
 
 export function endpoint(name,c,tag) {
+  if (c?.provider==="pinned") return api+c.repo+"/actions/workflows/build.yml/runs?branch=main&event=push&status=success&per_page=1";
   if (name === "LCSign") return publisherURL;
   if (!/^[\w.-]+\/[\w.-]+$/.test(c.repo)) throw Error("repository");
   if (name === "RXTikTok") {
@@ -52,6 +53,18 @@ export function asset(c,data) {
 
 async function probe(name,c,old,env) {
   let url = endpoint(name,c);
+  if(c.provider==="pinned"){
+    const p=c.pin;
+    const head=await query(p.downloadURL,env,{method:"HEAD"});
+    const length=head.headers.get("Content-Length");
+    if(length && !head.headers.has("Content-Encoding") && Number(length)!==p.size)throw Error("size");
+    const r=await query(url,env,{},old?.endpoint===url?old.etag:null);
+    if(r.status===304)return old;
+    const run=(await r.json()).workflow_runs[0];
+    if(!run || run.event!=="push" || run.conclusion!=="success" || run.head_branch!=="main")throw Error("channel");
+    return {key:p.sha256,url:p.downloadURL,sha:p.sha256,size:p.size,endpoint:url,etag:r.headers.get("etag"),
+      upstreamRun:run.id,review:run.id!==c.run};
+  }
   if (name === "RXTikTok") {
     const doc = await (await query(url,env)).json();
     url = endpoint(name,c,doc.apps[0].version);
@@ -229,7 +242,10 @@ export async function serve(req,storage) {
     const {checked,failed,failures,problem,pending,sent,error,retry,history,feeds}=await storage.get("monitor")||{};
     const drafts=await storage.get("writing")||{};
     const editor=Object.fromEntries(Object.entries(drafts).map(([n,j])=>[n,[j.result,j.attempts,j.notes?.length||0]]));
-    return Response.json({editor,checked,failed,failures,problem,pending,sent,error,retry,history,feeds},{headers});
+    const records=(await storage.get("monitor"))?.records||{};
+    const mirrors=Object.fromEntries(apps.filter(([,c])=>c.provider==="pinned").map(([n,c])=>[n,
+      {publishedRun:c.run,latestRun:records[n]?.upstreamRun,review:records[n]?.review}]));
+    return Response.json({mirrors,editor,checked,failed,failures,problem,pending,sent,error,retry,history,feeds},{headers});
   }
   if(path!=="/source.json") return new Response(null,{status:404});
   return Response.json(approved,{headers});

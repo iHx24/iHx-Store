@@ -705,7 +705,7 @@
       const explain = {
         pending: "تنتظر هذه التطبيقات المراجعة قبل إضافتها إلى المصدر الرئيسي.",
         store:
-          "ينزّل AltStore كل تطبيق من ناشره مباشرةً. افتح «تفاصيل التطبيق» للاطّلاع على رقم الإصدار وبصمة الملف.",
+          "يتوفر LocalDevVPN من نسخة يستضيفها المتجر بإذن، وبقية التطبيقات من ناشريها. افتح «تفاصيل التطبيق» للاطّلاع على رقم الإصدار وبصمة الملف.",
         sources:
           "تُدار هذه المصادر بصورة مستقلة عن المتجر. احتفظ بروابط الترخيص الشخصية على جهازك ولا تشاركها مع الآخرين.",
         monitor:
@@ -804,7 +804,7 @@
               /^[0-9]+([.][0-9]+){0,2}$/.test(v.minOSVersion) &&
               safeLink(v.downloadURL) &&
               v.downloadURL.startsWith(
-                a.name === "LCSign"
+                appKey(a) === "LocalDevVPN" ? "https://raw.githubusercontent.com/iHx24/iHx-Store/" : a.name === "LCSign"
                   ? "https://res.lcsignx.com/"
                   : "https://github.com/",
               ),
@@ -1023,8 +1023,8 @@
           tile.className = "tile";
           tile.setAttribute("aria-hidden", "true");
           const idx = names.indexOf(n);
-          if (n === "SideStore" || n === "Facet") {
-            const localIcon = n === "Facet" ? "facet.webp" : "sidestore.webp";
+          if (["SideStore", "Facet", "LocalDevVPN"].includes(n)) {
+            const localIcon = n === "LocalDevVPN" ? "localdevvpn.webp" : n === "Facet" ? "facet.webp" : "sidestore.webp";
             const icon = new Image();
             icon.onload = () => {
               tile.style.backgroundImage = "url(" + localIcon + ")";
@@ -1093,7 +1093,7 @@
               "a",
               n === "LCSign" ? "موقع الناشر ↗" : "صفحة الإصدار ↗",
             ).href =
-              n === "LCSign"
+              n === "LocalDevVPN" ? "https://github.com/jkcoxson/LocalDevVPN/actions/runs/48441442317" : n === "LCSign"
                 ? "https://www.sign.lc/"
                 : v.downloadURL
                     .replace("/download/", "/tag/")
@@ -1142,7 +1142,7 @@
         const sprite = new Image();
         sprite.onload = () =>
           cards.forEach((c) => {
-            if (c.v && !["SideStore", "Facet"].includes(c.a.name)) c.tile.classList.add("thumb");
+            if (c.v && !["SideStore", "Facet", "LocalDevVPN"].includes(c.a.name)) c.tile.classList.add("thumb");
           });
         sprite.src = "icons22.webp";
         const empty = el(

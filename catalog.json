@@ -226,13 +226,6 @@
     "announcement": "3.0.5",
     "reference": "https://t.me/s/ipadn_official"
   },
-  "LocalDevVPN": {
-    "section": "sources",
-    "provider": "build",
-    "repo": "jkcoxson/LocalDevVPN",
-    "page": "https://github.com/jkcoxson/LocalDevVPN",
-    "note": "أداة لإنشاء اتصالات شبكية محلية على جهازك، وتعمل مع SideStore وStikJIT. أُزيل التطبيق من App Store. إذا سبق أن نزّلته، فيمكنك إعادة تنزيله من مشترياتك. يشترط التوقيع الذاتي توفّر إذن VPN وحساب مطوّر مدفوع لدى Apple."
-  },
   "SideStore": {
     "section": "store",
     "provider": "github",
@@ -268,6 +261,39 @@
       "buildVersion": "13",
       "sha256": "01daf3bec071e8684c18cc034660e96981f3e47d2a205b8522a9e3040d96c39a",
       "notes": "• أصبحت النقطتان في عرض الوقت أوضح بعد إصلاح تداخلهما مع الأرقام في بعض الخطوط.\n• صُحّحت محاذاة الحروف والأرقام وعلامات الترقيم ومحارف الكانا اليابانية بعد تطبيق الخط.\n• أصبحت تعديلات حجم الأحرف وتباعد الأسطر تنعكس على النصوص الإنجليزية واليابانية والأرقام.\n• أُضيف خيار لضبط المسافات حول علامات الترقيم الصينية.\n\nيدعم هذا الإصدار iOS وiPadOS من 27.0 إلى 27.2.1 بحسب المطوّر."
+    }
+  },
+  "LocalDevVPN Builds": {
+    "section": "sources",
+    "provider": "build",
+    "repo": "jkcoxson/LocalDevVPN",
+    "page": "https://github.com/jkcoxson/LocalDevVPN",
+    "note": "متابعة الشفرة والإصدارات من مستودع المطوّر. يتوفر البناء المعتمد ضمن تطبيقات المتجر، وقد يختلف عن رقم نسخة الشفرة."
+  },
+  "LocalDevVPN": {
+    "section": "store",
+    "provider": "pinned",
+    "repo": "jkcoxson/LocalDevVPN",
+    "publisher": "jkcoxson",
+    "channel": "stable",
+    "bundle": "com.jkcoxson.LocalDevVPN",
+    "icon": "https://raw.githubusercontent.com/jkcoxson/LocalDevVPN/7b4ebe74c42ec05a02f91b44c62c42b1cfd9240d/LocalDevVPN/Assets.xcassets/AppIcon.appiconset/image-5.png",
+    "ar": "اتصال محلي على جهازك لتشغيل SideStore وStikJIT",
+    "descriptionAR": "ينشئ LocalDevVPN اتصالًا شبكيًا محليًا بين التطبيقات وخدمات التطوير على جهازك. يبقى الاتصال داخل الجهاز، ولا يوفّر خدمة لتغيير موقعك الجغرافي أو عنوان الإنترنت العام.\n\nأبرز المزايا\n• اتصل أو افصل الاتصال بلمسة واحدة، وتابع حالته ومدته.\n• فعّل الاتصال التلقائي عند فتح التطبيق.\n• خصّص إعدادات الشبكة المحلية وراجع سجل الاتصال عند حدوث مشكلة.\n\nيتطلّب التوقيع الذاتي حساب مطوّر Apple مدفوعًا وتفعيل أذونات الشبكة الخاصة الافتراضية وامتداد الشبكة. تأكّد من توقيع امتداد النفق مع التطبيق.\n\nطوّر التطبيق jkcoxson والمساهمون في المشروع. حقوق النشر لفريق SideStore. يستضيف المتجر هذا البناء بإذن ودون تعديل.",
+    "pin": {
+      "version": "1.4.0",
+      "buildVersion": "1",
+      "size": 5981318,
+      "sha256": "b7f4d08c24b5de7490851dff3dc15693dc0311dc9b9d2e8d4f083b365c85795f",
+      "downloadURL": "https://raw.githubusercontent.com/iHx24/iHx-Store/32dcb0e5cd6a7404455e3605a95c5fdbdc2ef5cc/packages/LocalDevVPN/1.4.0-1/LocalDevVPN-fakesigned.ipa",
+      "minOSVersion": "15.0"
+    },
+    "run": 48441442317,
+    "reviewAR": {
+      "version": "1.4.0",
+      "buildVersion": "1",
+      "sha256": "b7f4d08c24b5de7490851dff3dc15693dc0311dc9b9d2e8d4f083b365c85795f",
+      "notes": "البناء رقم 57 من الفرع الرئيسي للمطوّر. يتضمن التطبيق وامتداد النفق معًا، ويحتاج إلى إعادة التوقيع قبل التثبيت. لم ينشر المطوّر قائمة تغييرات مستقلة لهذا البناء."
     }
   }
 }

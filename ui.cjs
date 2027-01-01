@@ -57,6 +57,7 @@ const engine = process.env.ENGINE || "chromium";
           "icons22.webp",
           "sidestore.webp",
           "facet.webp",
+          "localdevvpn.webp",
         ].includes(f)
       )
         return r.fulfill({ path: "docs/" + f });
@@ -69,7 +70,7 @@ const engine = process.env.ENGINE || "chromium";
       d.evidence = { run: "", head: "" };
       for (const [n, kind] of [
         ["iPadn", "announcement"],
-        ["LocalDevVPN", "code"],
+        ["LocalDevVPN Builds", "code"],
         ["NeoFreeBird Twitter", "official"],
       ]) {
         const row = d.records[n];
@@ -104,6 +105,9 @@ const engine = process.env.ENGINE || "chromium";
     await p.waitForFunction(
       (size) => document.querySelectorAll(".thumb").length === size, total,
     );
+    await p.fill("#search", "LocalDevVPN");
+    assert.equal(await count(), 2);
+    assert.equal(await p.locator("article:visible .thumb").count(), 1);
     await p.fill("#search", "Facet");
     assert.equal(await count(), 1);
     assert.match(await p.locator("article:visible .thumb").evaluate(el=>el.style.backgroundImage), /facet[.]webp/);

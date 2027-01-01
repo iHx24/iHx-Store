@@ -43,6 +43,11 @@ test("All sources, conditional requests, dispatch coalescing, recovery and cache
     assert.equal(o.redirect,"manual");
     assert.equal(Boolean(o.headers.Authorization),url.startsWith("https://api.github.com/"));
     if(url.endsWith("/dispatches")){assert.deepEqual(JSON.parse(o.body),{ref:"main"});posted++;return new Response(null,{status:204});}
+    if(url===catalog.LocalDevVPN.pin.downloadURL)return new Response(null,{headers:{"content-length":String(catalog.LocalDevVPN.pin.size)}});
+    if(url.includes("/actions/workflows/build.yml/")){
+      if(o.headers["If-None-Match"]){hit++;return new Response(null,{status:304});}
+      return Response.json({workflow_runs:[{id:999,event:"push",conclusion:"success",head_branch:"main"}]},{headers:{etag:"new"}});
+    }
     if(url.includes("/runs?"))return fail?new Response("",{status:500}):Response.json({workflow_runs:busy?[{status:"queued"}]:[]});
     if(url.startsWith("https://raw.") && !url.includes("/RXTikTok/") || url.includes("sidestore.io/"))return new Response("",{status:404});
     if(url.endsWith("/main/source.json"))return Response.json({apps:[{version:"1.0"}]});
@@ -54,6 +59,8 @@ test("All sources, conditional requests, dispatch coalescing, recovery and cache
   await tick(db,env,now);
   let state=await db.get("monitor");
   assert.deepEqual(state.failed,[]);
+  assert.equal(state.records.LocalDevVPN.review,true);
+  assert.equal(state.records.LocalDevVPN.sha,catalog.LocalDevVPN.pin.sha256);
   assert.deepEqual(state.pending,["LCSign"]);
   assert.equal(posted,1);
   live.markers.LCSign=state.records.LCSign.key;

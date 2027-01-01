@@ -15,7 +15,8 @@ const contract = {
     "Lara-F2": "com.roooot.lara",
     "SideInstaller": "com.frizzlem.sideinstaller",
     "SideStore": "com.SideStore.SideStore",
-    "Facet": "com.huami.facet"
+    "Facet": "com.huami.facet",
+    "LocalDevVPN": "com.jkcoxson.LocalDevVPN"
   },
   "external": {
     "NeoFreeBird Twitter": {
@@ -25,7 +26,7 @@ const contract = {
       "page": "https://t.me/ipadn_bot",
       "reference": "https://t.me/s/ipadn_official"
     },
-    "LocalDevVPN": {
+    "LocalDevVPN Builds": {
       "page": "https://github.com/jkcoxson/LocalDevVPN"
     }
   },
@@ -34,7 +35,7 @@ const contract = {
       "announcement",
       "last-confirmed"
     ],
-    "LocalDevVPN": [
+    "LocalDevVPN Builds": [
       "code",
       "candidate"
     ],

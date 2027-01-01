@@ -80,7 +80,7 @@ def config(approved=None):
         require(
             c["provider"]
             in {
-                "store": ["github", "publisher"],
+                "store": ["github", "publisher", "pinned"],
                 "sources": ["feed", "personal", "build"],
                 "monitor": ["label"],
             }[c["section"]],
@@ -471,7 +471,7 @@ def source(apps):
         "name": "iHx-Store",
         "identifier": ID,
         "subtitle": "تطبيقات مختارة من مصادر ناشريها",
-        "description": "تُنزَّل ملفات التطبيقات مباشرةً من ناشريها. افتح لوحة المتجر لمتابعة الإصدارات والاطّلاع على المصادر المستقلة.",
+        "description": "تأتي التطبيقات من ناشريها، ويستضيف المتجر نسخة LocalDevVPN المصرّح بها. افتح لوحة المتجر لمتابعة الإصدارات والاطّلاع على المصادر المستقلة.",
         "website": SITE,
         "iconURL": ROOT + "icon.png",
         "headerURL": ROOT + "banner.png",
@@ -502,7 +502,7 @@ def validate(s, approved=None):
         require(bid not in ids and bid == c["bundle"], "identity")
         ids.add(bid)
         require(
-            1 <= len(a["versions"]) <= (1 if c["provider"] == "publisher" else 4),
+            1 <= len(a["versions"]) <= (1 if c["provider"] in ("publisher","pinned") else 4),
             "version count",
         )
         require(
@@ -551,6 +551,8 @@ def validate(s, approved=None):
             link = v["downloadURL"]
             if c["provider"] == "publisher":
                 lc_url(link)
+            elif c["provider"] == "pinned":
+                require(c["pin"].items() <= v.items(), "unapproved mirror")
             else:
                 require(
                     re.fullmatch(
@@ -814,7 +816,9 @@ def run(seed=None):
                         name, previous, prev.get("markers", {}).get(name), seed
                     )
                 else:
-                    app = package(name, *asset(c, release(c)), previous)
+                    app = (present(name, previous["versions"], previous["appPermissions"])
+                           if c["provider"] == "pinned"
+                           else package(name, *asset(c, release(c)), previous))
                 if app != previous:
                     require(appkey(app) == name, "identity")
                     validate(source([app]), approved=[name])

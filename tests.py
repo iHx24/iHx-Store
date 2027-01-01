@@ -244,6 +244,18 @@ class Checks(unittest.TestCase):
             self.assertEqual(self.a, m.package(self.a["name"], item, "v1", self.a))
             http.assert_not_called()
 
+    def test_authorized_mirror(self):
+        c=m.CAT["LocalDevVPN"]
+        a=next(x for x in self.s["apps"] if x["bundleIdentifier"]==c["bundle"])
+        v=a["versions"][0]
+        path=m.Path("packages/LocalDevVPN/1.4.0-1/LocalDevVPN-fakesigned.ipa")
+        info,perms=m.inspect_ipa(path,c["bundle"],dict(size=v["size"],digest="sha256:"+v["sha256"]))
+        self.assertEqual((info["CFBundleShortVersionString"],str(info["CFBundleVersion"])),(v["version"],v["buildVersion"]))
+        self.assertEqual(perms,a["appPermissions"])
+        for k in ["version","buildVersion","sha256","downloadURL"]:
+            with patch.dict(v,{k:"changed"}),self.assertRaisesRegex(ValueError,"unapproved mirror"):
+                m.validate(self.s)
+
     def test_offline(self):
         saved = {}
         with (
@@ -256,7 +268,7 @@ class Checks(unittest.TestCase):
         self.assertEqual(saved["source.json"], self.s)
         self.assertEqual(
             set(saved["status.json"]["issues"]),
-            set(m.CAT),
+            {n for n,c in m.CAT.items() if c["provider"]!="pinned"},
         )
         self.assertEqual(saved["status.json"]["markers"], self.d["markers"])
         self.assertEqual(saved["status.json"]["issues"]["iPadn"], "last-confirmed")
@@ -323,7 +335,7 @@ class Checks(unittest.TestCase):
         with patch.object(
             m, "request", side_effect=[b"[]", b"MARKETING_VERSION = 1.4.0"]
         ):
-            r = m.external("LocalDevVPN")
+            r = m.external("LocalDevVPN Builds")
             self.assertEqual((r["kind"], r["value"]), ("code", "1.4.0"))
 
     def test_candidate_held(self):
@@ -340,8 +352,8 @@ class Checks(unittest.TestCase):
                 ]
             ).encode(),
         ):
-            self.assertEqual(m.external("LocalDevVPN")["kind"], "candidate")
-        self.assertNotIn("LocalDevVPN", m.store())
+            self.assertEqual(m.external("LocalDevVPN Builds")["kind"], "candidate")
+        self.assertNotIn("LocalDevVPN Builds", m.store())
 
     def test_lc_guard(self):
         self.assertRaises(ValueError, m.lc_url, self.lcv["downloadURL"] + "x")

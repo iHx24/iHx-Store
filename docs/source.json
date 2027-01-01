@@ -2,7 +2,7 @@
   "name": "iHx-Store",
   "identifier": "io.github.ihx24.ihxstore",
   "subtitle": "تطبيقات مختارة من مصادر ناشريها",
-  "description": "تُنزَّل ملفات التطبيقات مباشرةً من ناشريها. افتح لوحة المتجر لمتابعة الإصدارات والاطّلاع على المصادر المستقلة.",
+  "description": "تأتي التطبيقات من ناشريها، ويستضيف المتجر نسخة LocalDevVPN المصرّح بها. افتح لوحة المتجر لمتابعة الإصدارات والاطّلاع على المصادر المستقلة.",
   "website": "https://ihx24.github.io/iHx-Store/",
   "iconURL": "https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/icon.png",
   "headerURL": "https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/banner.png",
@@ -21,7 +21,8 @@
     "com.roooot.lara",
     "com.frizzlem.sideinstaller",
     "com.SideStore.SideStore",
-    "com.huami.facet"
+    "com.huami.facet",
+    "com.jkcoxson.LocalDevVPN"
   ],
   "apps": [
     {
@@ -619,6 +620,34 @@
         "https://raw.githubusercontent.com/huami1314/Facet/main/docs/facet-tools.png",
         "https://raw.githubusercontent.com/huami1314/Facet/main/docs/statusbar-page.png"
       ]
+    },
+    {
+      "name": "LocalDevVPN",
+      "bundleIdentifier": "com.jkcoxson.LocalDevVPN",
+      "developerName": "jkcoxson",
+      "iconURL": "https://raw.githubusercontent.com/jkcoxson/LocalDevVPN/7b4ebe74c42ec05a02f91b44c62c42b1cfd9240d/LocalDevVPN/Assets.xcassets/AppIcon.appiconset/image-5.png",
+      "localizedDescription": "ينشئ LocalDevVPN اتصالًا شبكيًا محليًا بين التطبيقات وخدمات التطوير على جهازك. يبقى الاتصال داخل الجهاز، ولا يوفّر خدمة لتغيير موقعك الجغرافي أو عنوان الإنترنت العام.\n\nأبرز المزايا\n• اتصل أو افصل الاتصال بلمسة واحدة، وتابع حالته ومدته.\n• فعّل الاتصال التلقائي عند فتح التطبيق.\n• خصّص إعدادات الشبكة المحلية وراجع سجل الاتصال عند حدوث مشكلة.\n\nيتطلّب التوقيع الذاتي حساب مطوّر Apple مدفوعًا وتفعيل أذونات الشبكة الخاصة الافتراضية وامتداد الشبكة. تأكّد من توقيع امتداد النفق مع التطبيق.\n\nطوّر التطبيق jkcoxson والمساهمون في المشروع. حقوق النشر لفريق SideStore. يستضيف المتجر هذا البناء بإذن ودون تعديل.",
+      "subtitle": "اتصال محلي على جهازك لتشغيل SideStore وStikJIT",
+      "versions": [
+        {
+          "version": "1.4.0",
+          "buildVersion": "1",
+          "marketingVersion": "1.4.0",
+          "date": "2026-12-10T00:39:35Z",
+          "downloadURL": "https://raw.githubusercontent.com/iHx24/iHx-Store/32dcb0e5cd6a7404455e3605a95c5fdbdc2ef5cc/packages/LocalDevVPN/1.4.0-1/LocalDevVPN-fakesigned.ipa",
+          "size": 5981318,
+          "sha256": "b7f4d08c24b5de7490851dff3dc15693dc0311dc9b9d2e8d4f083b365c85795f",
+          "minOSVersion": "15.0",
+          "localizedDescription": "البناء رقم 57 من الفرع الرئيسي للمطوّر. يتضمن التطبيق وامتداد النفق معًا، ويحتاج إلى إعادة التوقيع قبل التثبيت. لم ينشر المطوّر قائمة تغييرات مستقلة لهذا البناء."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.developer.networking.networkextension",
+          "com.apple.developer.networking.vpn.api"
+        ],
+        "privacy": {}
+      }
     }
   ],
   "news": []
