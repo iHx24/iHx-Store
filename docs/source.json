@@ -305,6 +305,16 @@
       "subtitle": "تخصيص الشاشة الرئيسية وحفظ ترتيب الأيقونات",
       "versions": [
         {
+          "version": "2.0.14",
+          "buildVersion": "2000014",
+          "date": "2027-01-01T15:47:48Z",
+          "downloadURL": "https://github.com/kolbicz/Cyanide-terminus/releases/download/beta-12/Cyanide-2.0.14-beta12.ipa",
+          "size": 8547986,
+          "sha256": "dc21c17a4b01de11296b4d63cf165155b61221ac59691a61e19ae6ba85f09546",
+          "minOSVersion": "27.0",
+          "localizedDescription": "ملاحظات هذا الإصدار قيد المراجعة."
+        },
+        {
           "version": "2.0.13",
           "buildVersion": "2000013",
           "date": "2026-12-31T21:05:53Z",
