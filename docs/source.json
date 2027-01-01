@@ -22,7 +22,8 @@
     "com.frizzlem.sideinstaller",
     "com.SideStore.SideStore",
     "com.huami.facet",
-    "com.jkcoxson.LocalDevVPN"
+    "com.jkcoxson.LocalDevVPN",
+    "sb.moe.aircard"
   ],
   "apps": [
     {
@@ -645,6 +646,33 @@
         "entitlements": [
           "com.apple.developer.networking.networkextension",
           "com.apple.developer.networking.vpn.api"
+        ],
+        "privacy": {}
+      }
+    },
+    {
+      "name": "AirCard",
+      "bundleIdentifier": "sb.moe.aircard",
+      "developerName": "missuo",
+      "iconURL": "https://raw.githubusercontent.com/missuo/aircard-ios/main/AirCard/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon1024.png",
+      "localizedDescription": "خصّص مظهر بطاقات الدفع والنقل المدعومة في محفظة Apple، واحتفظ بالتصميم الأصلي لكل بطاقة لتستعيده متى شئت.\n\nأبرز المزايا\n• اختر صورة من مكتبتك واضبط موضعها وحجمها داخل إطار البطاقة.\n• استعد التصميم السابق لكل بطاقة عدّلتها عبر AirCard على حدة.\n• تصفّح النسخ الاحتياطية في مجلد Backups داخل مجلد AirCard في تطبيق «الملفات».\n\nلا يدعم التطبيق تغيير تصميم Apple Card. قد يؤثر تعديل ملفات المحفظة في استقرار النظام. احتفظ بنسخة من مجلد النسخ الاحتياطية خارج التطبيق قبل حذفه، لأن حذفه يزيل النسخ المحفوظة داخله.\n\nهذه النسخة القياسية من missuo. يتطلّب توقيعها دعم مجموعات التطبيقات (App Groups).",
+      "subtitle": "صمّم واجهة بطاقتك في محفظة Apple بصورة من اختيارك",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildVersion": "1",
+          "marketingVersion": "1.0.0",
+          "date": "2026-12-30T15:27:11Z",
+          "downloadURL": "https://github.com/missuo/aircard-ios/releases/download/v1.0.0/AirCard.ipa",
+          "size": 1334329,
+          "sha256": "febceab699345fb30f2f9951f25c409f7af8d6cbb2f35c45bbda43786f22c0ae",
+          "minOSVersion": "15.0",
+          "localizedDescription": "يتيح الإصدار الأول من نسخة missuo تخصيص صورة البطاقة مباشرةً من الآيفون دون توصيله بكمبيوتر. يمكنك تكبير الصورة وتحريكها قبل تطبيقها، ويحفظ التطبيق الملفات الأصلية قبل استبدالها. لاستعادة التصميم، افتح البطاقة واختر «استعادة الأصل» (Restore Original)."
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [
+          "com.apple.security.application-groups"
         ],
         "privacy": {}
       }

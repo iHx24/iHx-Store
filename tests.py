@@ -244,6 +244,16 @@ class Checks(unittest.TestCase):
             self.assertEqual(self.a, m.package(self.a["name"], item, "v1", self.a))
             http.assert_not_called()
 
+    def test_aircard_standard_only(self):
+        c=m.CAT["AirCard"]
+        app=next(a for a in self.s["apps"] if a["bundleIdentifier"]==c["bundle"])
+        self.assertEqual(c["repo"], "missuo/aircard-ios")
+        self.assertEqual(app["developerName"], "missuo")
+        for v in app["versions"]:
+            self.assertTrue(v["downloadURL"].endswith("/AirCard.ipa"))
+        for name in ["AirCard-unsigned.ipa","AirCard.tipa","AirCard-hotd0g-only.ipa","AirCardXipa"]:
+            self.assertIsNone(m.re.fullmatch(c["pattern"],name))
+
     def test_authorized_mirror(self):
         c=m.CAT["LocalDevVPN"]
         a=next(x for x in self.s["apps"] if x["bundleIdentifier"]==c["bundle"])
@@ -586,7 +596,7 @@ class Checks(unittest.TestCase):
         import os
 
         env = {
-            k: base64.b64encode(json.dumps(v).encode()).decode()
+            k: base64.b64encode(json.dumps(v, ensure_ascii=False, indent=2).encode()).decode()
             for k, v in (("SOURCE_DATA", self.s), ("STATUS_DATA", self.d))
         }
         with (

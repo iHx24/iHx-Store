@@ -366,8 +366,8 @@ class Quality(unittest.TestCase):
         )[:12]
         d["evidence"] = proof
         env = {
-            "SOURCE_DATA": base64.b64encode(json.dumps(self.s).encode()).decode(),
-            "STATUS_DATA": base64.b64encode(json.dumps(d).encode()).decode(),
+            "SOURCE_DATA": base64.b64encode(json.dumps(self.s, ensure_ascii=False, indent=2).encode()).decode(),
+            "STATUS_DATA": base64.b64encode(json.dumps(d, ensure_ascii=False, indent=2).encode()).decode(),
             "GITHUB_RUN_ID": "33",
             "GITHUB_SHA": proof["head"],
         }

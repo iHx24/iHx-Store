@@ -19,6 +19,7 @@ https://raw.githubusercontent.com/iHx24/iHx-Store/main/docs/source.json
 | التطبيق | الناشر | طريقة المتابعة |
 | --- | --- | --- |
 | LocalDevVPN | jkcoxson | نسخة محددة بإذن، تُراجع الإصدارات اللاحقة قبل نشرها |
+| [AirCard](https://github.com/missuo/aircard-ios) | missuo | ملف AirCard.ipa القياسي من أحدث إصدار مستقر، مع دعم مجموعات التطبيقات عند التوقيع |
 | BattLab | huami1314 | الإصدار المنشور على GitHub |
 | Feather | claration | رقما الإصدار والبناء كما يردان في ملف التطبيق |
 | NeoFreeBird X | NeoFreeBird | نسخة X وحدها في المصدر الرئيسي |

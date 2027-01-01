@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "manifest": {
-    "header": "67a2c15965451e2bdb8fa8752761ba7f3248c6915bdb3d0a67986263b3b9c105",
+    "header": "c224f9d499160bd83846640ba48617fe66a28486a2f3fccff67cff25467f2760",
     "apps": {
       "BattLab": "e5b772f2bc6cc904a8d8c86f6c9c2cf4416421786edcdc3e1c73cf8c09728a4e",
       "Feather": "bfc2e051edf04548e2bd175f20692160fc1ff6fb66c3d54e5031cf5a72ef3e87",
@@ -17,7 +17,8 @@
       "SideInstaller": "8d76a3ae19a136592118423be39509ec78b467161c17da8cd09903b750adcd8c",
       "SideStore": "fcb22b543c916077f002eefd40f47e21d52feb09775e00d94187f7c0eda71d7c",
       "Facet": "a55de4af10295d37732a8e72d7adecdb91ebf5f6230be4bd8c418901add5d5d1",
-      "LocalDevVPN": "ce394c53537adcd5b33080cbf2c98c71edc48bc8999824d59660513c7e1b2707"
+      "LocalDevVPN": "ce394c53537adcd5b33080cbf2c98c71edc48bc8999824d59660513c7e1b2707",
+      "AirCard": "c32e8cc8e53d33e29dd465609786efac3773e7c1abd069cf4e40ef3c394ca5d3"
     },
     "records": {
       "NeoFreeBird Twitter": "d6f0586b5531e1624c76d3aabbb21a5094a83cbb7a21b6fcb309db3245237d9e",
@@ -40,7 +41,8 @@
     "SideInstaller",
     "SideStore",
     "Facet",
-    "LocalDevVPN"
+    "LocalDevVPN",
+    "AirCard"
   ],
   "version": "3.0.0",
   "records": {
@@ -113,8 +115,13 @@
     "run": "",
     "head": ""
   },
-  "changed": "2027-01-01T01:37:18+00:00",
+  "changed": "2027-01-01T02:47:04+00:00",
   "history": [
+    {
+      "date": "2027-01-01T01:37:18+00:00",
+      "issues": [],
+      "reasons": {}
+    },
     {
       "date": "2026-12-31T23:18:30+00:00",
       "issues": [],
@@ -225,11 +232,6 @@
         "SideStore",
         "LocalDevVPN"
       ]
-    },
-    {
-      "date": "2026-12-31T18:02:52+00:00",
-      "reasons": {},
-      "issues": []
     }
   ]
 }

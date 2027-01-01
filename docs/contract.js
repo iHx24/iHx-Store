@@ -16,7 +16,8 @@ const contract = {
     "SideInstaller": "com.frizzlem.sideinstaller",
     "SideStore": "com.SideStore.SideStore",
     "Facet": "com.huami.facet",
-    "LocalDevVPN": "com.jkcoxson.LocalDevVPN"
+    "LocalDevVPN": "com.jkcoxson.LocalDevVPN",
+    "AirCard": "sb.moe.aircard"
   },
   "external": {
     "NeoFreeBird Twitter": {

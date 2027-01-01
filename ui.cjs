@@ -58,6 +58,7 @@ const engine = process.env.ENGINE || "chromium";
           "sidestore.webp",
           "facet.webp",
           "localdevvpn.webp",
+          "aircard.webp",
         ].includes(f)
       )
         return r.fulfill({ path: "docs/" + f });
@@ -108,6 +109,9 @@ const engine = process.env.ENGINE || "chromium";
     await p.fill("#search", "LocalDevVPN");
     assert.equal(await count(), 2);
     assert.equal(await p.locator("article:visible .thumb").count(), 1);
+    await p.fill("#search", "AirCard");
+    assert.equal(await count(), 1);
+    assert.match(await p.locator("article:visible .thumb").evaluate(el=>el.style.backgroundImage), /aircard[.]webp/);
     await p.fill("#search", "Facet");
     assert.equal(await count(), 1);
     assert.match(await p.locator("article:visible .thumb").evaluate(el=>el.style.backgroundImage), /facet[.]webp/);
