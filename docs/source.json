@@ -454,6 +454,17 @@
       "subtitle": "تخصيص شريط الحالة والنوافذ ولوحة المفاتيح",
       "versions": [
         {
+          "version": "2.6.0",
+          "buildVersion": "1",
+          "marketingVersion": "2.6.0",
+          "date": "2027-01-01T09:00:05Z",
+          "downloadURL": "https://github.com/34306/jinsb/releases/download/2.6.0/jinsb.ipa",
+          "size": 4102203,
+          "sha256": "b9745340e27287ef60cd2ee33fe0049e6d7ce77d8aedac6798bd087a0dce7824",
+          "minOSVersion": "26.5",
+          "localizedDescription": "ملاحظات هذا الإصدار قيد المراجعة."
+        },
+        {
           "version": "2.5.0",
           "buildVersion": "1",
           "marketingVersion": "2.5.0",
@@ -485,17 +496,6 @@
           "sha256": "887cdd91d3ef29893c6eebe87f73ef3be5fbb02c36c2dafab78d6595b6159cd9",
           "minOSVersion": "26.5",
           "localizedDescription": "• تم إصلاح مشكلة عدم كتابة الأحرف عند اختيار نمط لوحة المفاتيح بالصورة واللون.\n• لم يتأثر النمط الأسود بهذه التعديلات.\n• الآن تغطي الصورة صف الاقتراحات في لوحة المفاتيح.\n• تم اختبار الأداء على iPhone Duo (iOS 27.1) وتأكد من عمل الكتابة مع الصورة واللون.\n• لم يتم اختبار التطبيق على طرازات iPhone أخرى أو على الشاشة الداخلية."
-        },
-        {
-          "version": "2.3.1",
-          "buildVersion": "1",
-          "marketingVersion": "2.3.1",
-          "date": "2026-12-31T21:05:03Z",
-          "downloadURL": "https://github.com/34306/jinsb/releases/download/2.3.1/jinsb.ipa",
-          "size": 3764559,
-          "sha256": "2a17926ee7d2765be0044a89aaf2a7c5c8a2c1707bfa80bb1f8003ee9cb58687",
-          "minOSVersion": "26.5",
-          "localizedDescription": "• أُصلح عطل لوحة المفاتيح الذي كان يُظهر رسائل “The keyboard could not be prepared” أو “no usable the app thread”، الآن تُظهر المظهر الصحيح.\n• تم اختبار الإصلاح على iPhone Duo بنظام iOS 27.1، ولا يزال يعمل على الأجهزة المتأثرة."
         }
       ],
       "appPermissions": {
