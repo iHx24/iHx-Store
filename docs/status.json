@@ -108,17 +108,27 @@
     }
   },
   "issues": {
-    "Samae": "reused version"
+    "Samae": "reused version",
+    "Lara-F2": "version review"
   },
   "markers": {
     "LCSign": "2551a5b9df42b89beabb8c32f5d56722599f6d6337a0f65cdcc7a5a00c24a97d"
   },
   "evidence": {
-    "run": "53251118881",
-    "head": "660ebb7c2a0653f2a8a4f968d8fb884ffe348145"
+    "run": "53262873069",
+    "head": "99d7a50844abac32ed29a1d0df5378af678b67ac"
   },
-  "changed": "2027-01-02T04:57:50+00:00",
+  "changed": "2027-01-02T06:54:50+00:00",
   "history": [
+    {
+      "date": "2027-01-02T04:57:50+00:00",
+      "reasons": {
+        "Samae": "reused version"
+      },
+      "issues": [
+        "Samae"
+      ]
+    },
     {
       "date": "2027-01-02T04:55:48+00:00",
       "reasons": {},
@@ -183,11 +193,6 @@
     },
     {
       "date": "2027-01-01T11:44:50+00:00",
-      "reasons": {},
-      "issues": []
-    },
-    {
-      "date": "2027-01-01T09:03:49+00:00",
       "reasons": {},
       "issues": []
     }
