@@ -363,6 +363,17 @@
       "subtitle": "خصّص مظهر آيفون وآيباد",
       "versions": [
         {
+          "version": "3.9.11",
+          "buildVersion": "46",
+          "marketingVersion": "3.9.11",
+          "date": "2027-01-02T04:52:33Z",
+          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/3.9.11/Samae_3.9.11.ipa",
+          "size": 22926224,
+          "sha256": "153eea75be329af88f7303ee027452d8659b46c26769cea48c831ba4a041a7db",
+          "minOSVersion": "26.0",
+          "localizedDescription": "ملاحظات هذا الإصدار قيد المراجعة."
+        },
+        {
           "version": "3.9.10",
           "buildVersion": "45",
           "marketingVersion": "3.9.10",
@@ -394,17 +405,6 @@
           "sha256": "c3a85b1f6e0c9d0d9b2480b4b2181b148a2b309d428dc0e15263613e4a108660",
           "minOSVersion": "26.0",
           "localizedDescription": "• خصّص ضغطة واحدة على زر الإجراءات لفتح تطبيق، وضغطتين لتشغيل اختصار آخر.\n• استعرض سجلّ النصوص والصور المنسوخة من لوحة المفاتيح أو زر الإجراءات عبر ClipLog.\n• استخدم سمات أيقونات SnowBoard وAnemone، وتحكّم في ظهور أسماء التطبيقات داخل المجلدات ومكتبة التطبيقات.\n• إذا تعذّر تغيير إحدى الأيقونات، يستمر تطبيق السمة على البقية وتظهر قائمة بالأيقونات التي تعذّر تغييرها.\n• تتوقف مؤقّتات التعديلات مؤقتًا عند انطفاء الشاشة لتقليل استهلاك البطارية."
-        },
-        {
-          "version": "3.9.1",
-          "buildVersion": "36",
-          "marketingVersion": "3.9.1",
-          "date": "2026-12-31T06:54:39Z",
-          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/3.9.1/Samae_3.9.1.ipa",
-          "size": 21593961,
-          "sha256": "afa4c1d3398d57ca87e04a688cca5b4f9d50077a252e97db12fc105b28e45187",
-          "minOSVersion": "26.0",
-          "localizedDescription": "ملاحظات هذا الإصدار قيد المراجعة."
         }
       ],
       "appPermissions": {
