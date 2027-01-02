@@ -363,6 +363,17 @@
       "subtitle": "خصّص مظهر آيفون وآيباد",
       "versions": [
         {
+          "version": "3.9.13",
+          "buildVersion": "48",
+          "marketingVersion": "3.9.13",
+          "date": "2027-01-02T12:58:20Z",
+          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/3.9.13/Samae_3.9.13.ipa",
+          "size": 22923736,
+          "sha256": "0838c18edbf5d28e108e15e5e626a32f05250309c51060cdbf37e25db17bd939",
+          "minOSVersion": "26.0",
+          "localizedDescription": "لم ينشر المطوّر تفاصيل التغييرات لهذا الإصدار."
+        },
+        {
           "version": "3.9.12",
           "buildVersion": "47",
           "marketingVersion": "3.9.12",
@@ -392,17 +403,6 @@
           "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/3.9.10/Samae_3.9.10.ipa",
           "size": 22920463,
           "sha256": "8d7d7bc81286eb70ae348d8d756d87d9ac054b0dcab0abd849def823c359c4fd",
-          "minOSVersion": "26.0",
-          "localizedDescription": "ملاحظات هذا الإصدار قيد المراجعة."
-        },
-        {
-          "version": "3.9.9",
-          "buildVersion": "44",
-          "marketingVersion": "3.9.9",
-          "date": "2027-01-01T16:08:30Z",
-          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/3.9.9/Samae_3.9.9.ipa",
-          "size": 22850144,
-          "sha256": "5029b4ec410d95cc54cdb79e4427406ddfbfb55c192c14339be6554909c16d3c",
           "minOSVersion": "26.0",
           "localizedDescription": "ملاحظات هذا الإصدار قيد المراجعة."
         }
