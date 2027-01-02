@@ -107,16 +107,23 @@
       "mode": "different-release"
     }
   },
-  "issues": {},
+  "issues": {
+    "Samae": "reused version"
+  },
   "markers": {
     "LCSign": "2551a5b9df42b89beabb8c32f5d56722599f6d6337a0f65cdcc7a5a00c24a97d"
   },
   "evidence": {
-    "run": "53248873861",
-    "head": "18c257bc6e742f27f4beb16a14996accc8542e1f"
+    "run": "53249364740",
+    "head": "3521071a144fbf4c5c7c586df8ae732ceed52522"
   },
-  "changed": "2027-01-02T04:34:51+00:00",
+  "changed": "2027-01-02T04:39:49+00:00",
   "history": [
+    {
+      "date": "2027-01-02T04:34:51+00:00",
+      "reasons": {},
+      "issues": []
+    },
     {
       "date": "2027-01-01T16:12:48+00:00",
       "reasons": {
@@ -179,11 +186,6 @@
       "date": "2027-01-01T05:49:50+00:00",
       "reasons": {},
       "issues": []
-    },
-    {
-      "date": "2027-01-01T05:11:49+00:00",
-      "issues": [],
-      "reasons": {}
     }
   ]
 }
