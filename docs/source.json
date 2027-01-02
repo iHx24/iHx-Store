@@ -363,6 +363,17 @@
       "subtitle": "خصّص مظهر آيفون وآيباد",
       "versions": [
         {
+          "version": "3.9.10",
+          "buildVersion": "45",
+          "marketingVersion": "3.9.10",
+          "date": "2027-01-02T04:34:01Z",
+          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/3.9.10/Samae_3.9.10.ipa",
+          "size": 22920463,
+          "sha256": "8d7d7bc81286eb70ae348d8d756d87d9ac054b0dcab0abd849def823c359c4fd",
+          "minOSVersion": "26.0",
+          "localizedDescription": "ملاحظات هذا الإصدار قيد المراجعة."
+        },
+        {
           "version": "3.9.9",
           "buildVersion": "44",
           "marketingVersion": "3.9.9",
@@ -394,17 +405,6 @@
           "sha256": "afa4c1d3398d57ca87e04a688cca5b4f9d50077a252e97db12fc105b28e45187",
           "minOSVersion": "26.0",
           "localizedDescription": "ملاحظات هذا الإصدار قيد المراجعة."
-        },
-        {
-          "version": "3.7.1",
-          "buildVersion": "22",
-          "marketingVersion": "3.7.1",
-          "date": "2026-12-30T13:28:24Z",
-          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/3.7.1/Samae_3.7.1.ipa",
-          "size": 20912520,
-          "sha256": "2ed5a57ec3d251de9742b33d107405dd8137c36b5e1df4b834a97a2d33cae2c0",
-          "minOSVersion": "26.0",
-          "localizedDescription": "• أُزيلت تسعة مفاتيح مكرّرة من إعدادات الواجهة المخفية. ما زالت خياراتها متاحة ضمن تعديلات النظام.\n• عولج تعارض بين معرّفَي خياري إظهار مساعد الملاحظات وتتبّع الأداء مع الحفاظ على الإعدادات المحفوظة.\n• أضيفت اختبارات لاكتشاف تكرار المعرّفات والخيارات. يقتصر هذا الملخّص على تغييرات 3.7.1 من السجلّ المجمّع."
         }
       ],
       "appPermissions": {
